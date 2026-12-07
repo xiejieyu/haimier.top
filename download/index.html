@@ -108,18 +108,33 @@
       width: 70%; height: 5px; background: var(--primary); border-radius: 2px;
     }
 
+    /* 下载卡片：居中纵向长方形 */
     .download-card {
-      display: flex; gap: 2.5rem; align-items: center;
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 28px; padding: 2.5rem; box-shadow: var(--shadow);
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      box-shadow: var(--shadow);
       transition: background .4s, border .4s, transform .3s;
+      max-width: 900px;
+      margin: 0 auto;
     }
     .download-card:hover { transform: translateY(-4px); }
     .download-icon {
-      flex-shrink: 0; width: 180px; height: 180px;
-      border-radius: 24px; overflow: hidden;
-      border: 4px solid var(--primary); background: #fff;
-      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      width: 180px;
+      height: 180px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 4px solid var(--primary);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .download-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .download-info { flex: 1; min-width: 0; }
@@ -271,8 +286,9 @@
         <div class="footer-col">
           <h4>关注</h4>
           <ul>
-            <li><a href="#">微信公众号</a></li>
-            <li><a href="#">微博</a></li>
+            <li><a href="#">抖音</a></li>
+            <li><a href="#">快手</a></li>
+            <li><a href="#">小红书</a></li>
           </ul>
         </div>
       </div>
