@@ -295,7 +295,7 @@
 
   <header class="header">
     <nav class="nav-links" id="navLinks">
-      <a href="/english/" data-path="/english">Home</a>
+      <a href="/english" data-path="/english">Home</a>
       <a href="/english/announcementList" data-path="/english/announcementList">Announcements</a>
       <a href="/english/partners" data-path="/english/partners">Partners</a>
       <a href="/english/download" data-path="/english/download">Download</a>
@@ -346,7 +346,7 @@
       </section>
 
       <div class="download-cta slide-up">
-        <a href="/english/download/yellowfish/黄鱼体.zip" class="big-btn" download>Download Now</a>
+        <a href="/english/download/yellowfish/yellowfish.zip" class="big-btn" download>Download Now</a>
         <div class="hint">Please read the font license after downloading</div>
       </div>
 
@@ -359,7 +359,7 @@
         <div class="footer-col">
           <h4>Jilin Haimier</h4>
           <ul>
-            <li><a href="/english/">Home</a></li>
+            <li><a href="/english">Home</a></li>
             <li><a href="/english/announcementList">Announcements</a></li>
             <li><a href="/english/partners">Partners</a></li>
             <li><a href="/english/download">Download</a></li>
@@ -369,24 +369,24 @@
         <div class="footer-col">
           <h4>Business</h4>
           <ul>
-            <li><a href="/#">Intellectual Property Services</a></li>
-            <li><a href="/#">Original Production</a></li>
-            <li><a href="/#">Office Services</a></li>
+            <li><a href="/english">Intellectual Property Services</a></li>
+            <li><a href="/english">Original Production</a></li>
+            <li><a href="/english">Office Services</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Contact</h4>
           <ul>
             <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">Xianyu Store</a></li>
-            <li><a href="/#">Customer WeChat</a></li>
+            <li><a href="/english">Customer WeChat</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Follow</h4>
           <ul>
-            <li><a href="/#">抖音</a></li>
-            <li><a href="/#">快手</a></li>
-            <li><a href="/#">小红书</a></li>
+            <li><a href="/english">抖音</a></li>
+            <li><a href="/english">快手</a></li>
+            <li><a href="/english">小红书</a></li>
           </ul>
         </div>
       </div>
@@ -408,500 +408,6 @@
       <div class="lang-links">
         <a href="/english" class="current">English</a>
         <a href="/#">中文</a>
-        <a href="/traditional">繁體中文</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>Copyright © 2026 Jilin Haimier Information Technology Co., Ltd. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="12" y1="19" x2="12" y2="5"></line>
-      <polyline points="5 12 12 5 19 12"></polyline>
-    </svg>
-  </button>
-
-  <script>
-    (function() {
-      const slideElements = document.querySelectorAll('.slide-up');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      }, { threshold: 0.15 });
-      slideElements.forEach(el => observer.observe(el));
-
-      const themeToggle = document.getElementById('themeToggle');
-      const themeIcon = document.getElementById('themeIcon');
-      let isDark = localStorage.getItem('theme') === 'dark';
-      const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-      const sunSVG = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
-      function applyTheme() {
-        if (isDark) {
-          document.documentElement.classList.add('dark');
-          themeIcon.innerHTML = sunSVG;
-        } else {
-          document.documentElement.classList.remove('dark');
-          themeIcon.innerHTML = moonSVG;
-        }
-      }
-      applyTheme();
-      themeToggle.addEventListener('click', () => {
-        isDark = !isDark;
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        applyTheme();
-      });
-
-      const navLinks = document.querySelectorAll('#navLinks a');
-      function getCurrentPath() {
-        let path = window.location.pathname;
-        if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
-        if (path === '' || path === '/' || path === '/index.html') return '/';
-        const segments = path.split('/').filter(Boolean);
-        if (segments.length > 0) return '/' + segments[segments.length - 1];
-        return '/';
-      }
-      function highlightNavByPath() {
-        const currentPath = getCurrentPath();
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.dataset.path === currentPath);
-        });
-      }
-      highlightNavByPath();
-      window.addEventListener('hashchange', highlightNavByPath);
-      window.addEventListener('popstate', highlightNavByPath);
-
-      const backToTop = document.getElementById('backToTop');
-      function toggleBackToTop() {
-        backToTop.classList.toggle('show', window.scrollY > 400);
-      }
-      window.addEventListener('scroll', toggleBackToTop, { passive: true });
-      toggleBackToTop();
-      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-      const previewInput = document.getElementById('previewInput');
-      const previewBox = document.getElementById('previewBox');
-      if (previewInput && previewBox) {
-        previewInput.addEventListener('input', () => {
-          previewBox.textContent = previewInput.value || 'Every creation leaves a trace. YellowFish · Typeface';
-        });
-      }
-    })();
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="keywords" content="YellowFish, Lv Jianze, Jieyu, font download, Jilin Haimier">
-  <meta name="description" content="YellowFish - developed by Lv Jianze (Jieyu), online preview and font information.">
-  <link rel="icon" type="image/x-icon" href="../../海米尔信科白底logo_256x256.ico">
-  <title>YellowFish - Jilin Haimier Open Content Download</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --primary: #FBC500;
-      --bg: #ffffff; --bg-alt: #ffffff;
-      --text: #1e1e1e; --text-muted: #555555;
-      --card-bg: #f8f8f8; --card-border: #e6e6e6;
-      --page-glow: rgba(251,197,0,.08); --page-glow-2: rgba(251,197,0,.04);
-      --footer-bg: #1a1a1a; --footer-text: #cccccc;
-      --shadow: 0 4px 12px rgba(0,0,0,.06);
-      --btn-bg: #f0f0f0; --btn-text: #1e1e1e;
-      --nav-btn-bg: #ffffff; --nav-btn-border: rgba(0,0,0,.10);
-      --nav-btn-text: #1e1e1e; --nav-btn-shadow: 0 4px 12px rgba(0,0,0,.08);
-      --nav-btn-active-bg: #FBC500; --nav-btn-active-text: #1e1e1e;
-      --nav-btn-active-border: #FBC500; --nav-btn-active-shadow: 0 8px 20px rgba(251,197,0,.35);
-      --backtop-bg: #ffffff; --backtop-border: rgba(0,0,0,.10); --backtop-text: #1e1e1e;
-    }
-    html.dark {
-      --bg: #0a0a0a; --bg-alt: #0a0a0a;
-      --text: #f5f5f5; --text-muted: rgba(255,255,255,.55);
-      --card-bg: rgba(255,255,255,.02); --card-border: rgba(251,197,0,.10);
-      --page-glow: rgba(251,197,0,.10); --page-glow-2: rgba(251,197,0,.04);
-      --footer-bg: #050505; --footer-text: rgba(255,255,255,.45);
-      --shadow: 0 20px 40px -20px rgba(0,0,0,.8);
-      --btn-bg: rgba(255,255,255,.06); --btn-text: #f5f5f5;
-      --nav-btn-bg: rgba(255,255,255,.06); --nav-btn-border: rgba(251,197,0,.15);
-      --nav-btn-text: #f5f5f5; --nav-btn-shadow: 0 4px 14px rgba(0,0,0,.5);
-      --nav-btn-active-bg: #FBC500; --nav-btn-active-text: #1e1e1e;
-      --nav-btn-active-border: #FBC500; --nav-btn-active-shadow: 0 8px 22px rgba(251,197,0,.45);
-      --backtop-bg: rgba(255,255,255,.06); --backtop-border: rgba(251,197,0,.15); --backtop-text: #f5f5f5;
-    }
-
-    @font-face {
-      font-family: 'YellowFish';
-      src: url('yellowfish.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg); color: var(--text);
-      transition: background-color .4s, color .4s;
-      line-height: 1.6; overflow-x: hidden; position: relative;
-      padding-top: 70px;
-    }
-    body::before {
-      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse at 25% 20%, var(--page-glow) 0%, transparent 55%),
-        radial-gradient(ellipse at 80% 80%, var(--page-glow-2) 0%, transparent 50%);
-      transition: background .4s;
-    }
-    .slide-up { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
-    .slide-up.visible { opacity: 1; transform: translateY(0); }
-
-    .header {
-      position: fixed; top: 0; left: 0; z-index: 9998;
-      width: 100%; height: 70px; background: transparent;
-      display: flex; align-items: center; justify-content: center;
-      padding: 0 2rem; pointer-events: none;
-    }
-    .header .nav-links { pointer-events: auto; }
-    .nav-links { display: flex; gap: .9rem; align-items: center; justify-content: center; flex-wrap: wrap; }
-    .nav-links a {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: .6rem 1.6rem; border-radius: 12px;
-      background: var(--nav-btn-bg); border: 1px solid var(--nav-btn-border);
-      color: var(--nav-btn-text); text-decoration: none; font-weight: 500;
-      font-size: .95rem; white-space: nowrap; box-shadow: var(--nav-btn-shadow);
-      transition: background .25s, color .25s, border .25s, transform .2s, box-shadow .25s;
-    }
-    .nav-links a:hover {
-      background: var(--primary); color: #1e1e1e; border-color: var(--primary);
-      transform: translateY(-2px); box-shadow: 0 8px 18px rgba(251,197,0,.25);
-    }
-    .nav-links a.active {
-      background: var(--nav-btn-active-bg); color: var(--nav-btn-active-text);
-      border-color: var(--nav-btn-active-border);
-      box-shadow: var(--nav-btn-active-shadow); transform: translateY(-1px);
-    }
-
-    .back-to-top {
-      position: fixed; right: 28px; bottom: 28px; z-index: 99999;
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--backtop-bg); border: 1px solid var(--backtop-border);
-      color: var(--backtop-text); box-shadow: 0 8px 24px rgba(0,0,0,.15);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      opacity: 0; visibility: hidden; transform: translateY(16px);
-      transition: opacity .3s, transform .3s, background .25s, border .25s, color .25s;
-    }
-    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
-    .back-to-top:hover { background: var(--primary); color: #1e1e1e; border-color: var(--primary); transform: translateY(-2px); }
-    .back-to-top svg { width: 22px; height: 22px; display: block; }
-
-    .detail-page { min-height: 100vh; padding: 8rem 2rem 4rem; position: relative; z-index: 1; }
-    .detail-inner { max-width: 1280px; margin: 0 auto; }
-
-    .intro-row {
-      display: flex; gap: 3rem; align-items: center;
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 32px; padding: 3rem; box-shadow: var(--shadow);
-      margin-bottom: 3rem;
-    }
-    .intro-text { flex: 1.2; }
-    .intro-text h1 { font-size: 2.8rem; font-weight: 800; color: var(--primary); margin-bottom: .5rem; }
-    .intro-text .subtitle { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.2rem; }
-    .intro-text p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.9; }
-
-    .intro-preview {
-      flex: 1; text-align: center;
-      border-left: 2px solid var(--card-border);
-      padding-left: 3rem;
-      display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
-    }
-    .intro-preview .icon-box {
-      width: 140px; height: 140px; border-radius: 24px; overflow: hidden;
-      border: 4px solid var(--primary); background: #fff;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .intro-preview .icon-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .intro-preview .sample-text {
-      font-family: 'YellowFish', 'Inter', sans-serif;
-      font-size: 2rem; color: var(--text); line-height: 1.6;
-      word-break: break-all;
-    }
-
-    .preview-section {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 28px; padding: 2.5rem; box-shadow: var(--shadow);
-      margin-bottom: 3rem;
-    }
-    .preview-section h2 {
-      font-size: 1.6rem; font-weight: 700; color: var(--text);
-      margin-bottom: 1.5rem; display: flex; align-items: center; gap: .8rem;
-    }
-    .preview-section h2::before {
-      content: ''; width: 6px; height: 26px; background: var(--primary); border-radius: 3px;
-    }
-    .preview-box {
-      width: 100%; min-height: 200px; padding: 2rem;
-      background: var(--bg); border: 1px solid var(--card-border);
-      border-radius: 20px; font-family: 'YellowFish', 'Inter', sans-serif;
-      font-size: 2rem; line-height: 1.8; color: var(--text);
-      word-break: break-all; overflow: auto;
-    }
-    .preview-input {
-      margin-top: 1.2rem; display: flex; gap: 1rem; flex-wrap: wrap;
-    }
-    .preview-input input {
-      flex: 1; min-width: 200px; padding: .7rem 1.2rem;
-      border: 1px solid var(--card-border); border-radius: 12px;
-      background: var(--bg); color: var(--text);
-      font-size: 1rem; font-family: 'YellowFish', 'Inter', sans-serif;
-      outline: none; transition: border .2s;
-    }
-    .preview-input input:focus { border-color: var(--primary); }
-
-    .info-section {
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 28px; padding: 2.5rem; box-shadow: var(--shadow);
-      margin-bottom: 3rem;
-    }
-    .info-section h2 {
-      font-size: 1.6rem; font-weight: 700; color: var(--text);
-      margin-bottom: 1.8rem; display: flex; align-items: center; gap: .8rem;
-    }
-    .info-section h2::before {
-      content: ''; width: 6px; height: 26px; background: var(--primary); border-radius: 3px;
-    }
-    .info-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 0; border: 1px solid var(--card-border); border-radius: 16px;
-      overflow: hidden;
-    }
-    .info-item {
-      display: flex; border-bottom: 1px solid var(--card-border);
-      border-right: 1px solid var(--card-border);
-      font-size: .98rem;
-    }
-    .info-item:nth-child(2n) { border-right: none; }
-    .info-item .label {
-      width: 130px; flex-shrink: 0; padding: .9rem 1.1rem;
-      background: rgba(251,197,0,.06); color: var(--text-muted);
-      font-weight: 500; border-right: 1px solid var(--card-border);
-    }
-    .info-item .value { padding: .9rem 1.1rem; color: var(--text); flex: 1; word-break: break-all; }
-
-    .download-cta {
-      text-align: center; margin-bottom: 2rem;
-    }
-    .download-cta .big-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--primary); color: #1e1e1e; font-weight: 800;
-      font-size: 1.25rem; padding: 1.1rem 4rem; border-radius: 50px;
-      text-decoration: none; transition: transform .2s, box-shadow .2s;
-      box-shadow: 0 6px 0 rgba(0,0,0,.12);
-    }
-    .download-cta .big-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(251,197,0,.35); }
-    .download-cta .hint { margin-top: .8rem; font-size: .9rem; color: var(--text-muted); }
-
-    .mega-footer {
-      background: var(--footer-bg); color: var(--footer-text);
-      padding: 3rem 2rem 2rem; border-top: 4px solid var(--primary);
-      position: relative; z-index: 2;
-    }
-    .footer-main {
-      max-width: 1280px; margin: 0 auto;
-      display: flex; gap: 3rem; align-items: flex-start; justify-content: space-between;
-    }
-    .footer-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-    .footer-col h4 { color: #fff; margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 600; }
-    .footer-col ul { list-style: none; }
-    .footer-col ul li { margin-bottom: .8rem; }
-    .footer-col ul li a { color: var(--footer-text); text-decoration: none; transition: color .2s; }
-    .footer-col ul li a:hover { color: var(--primary); }
-
-    .footer-logo-wrap { flex-shrink: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: .2rem; }
-    .footer-logo {
-      background: #fff; padding: .8rem 1.2rem; border-radius: 16px;
-      box-shadow: 0 0 40px rgba(251,197,0,.12);
-      display: inline-flex; align-items: center; max-width: 360px;
-    }
-    .footer-logo img { width: 100%; max-width: 320px; height: auto; display: block; object-fit: contain; }
-
-    .footer-actions {
-      max-width: 1280px; margin: 2.5rem auto 0;
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 1.5rem;
-      padding: 1.2rem 0; border-top: 1px solid rgba(255,255,255,.10);
-    }
-    .theme-icon-btn {
-      background: var(--btn-bg); border: 1px solid var(--card-border);
-      border-radius: 50%; width: 44px; height: 44px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: background .3s, border .3s, color .3s;
-      color: var(--btn-text);
-    }
-    .theme-icon-btn:hover { background: var(--primary); border-color: var(--primary); color: #1e1e1e; }
-    .theme-icon-btn svg { width: 22px; height: 22px; display: block; }
-
-    .lang-links { display: flex; gap: .8rem; flex-wrap: wrap; }
-    .lang-links a {
-      color: var(--footer-text); text-decoration: none; font-size: .95rem;
-      padding: .35rem .9rem; border-radius: 20px;
-      border: 1px solid rgba(255,255,255,.12); transition: all .2s;
-    }
-    .lang-links a:hover { color: var(--primary); border-color: var(--primary); }
-    .lang-links a.current { color: var(--primary); border-color: var(--primary); font-weight: 600; }
-
-    .footer-bottom {
-      max-width: 1280px; margin: 0 auto; padding-top: 1.5rem;
-      text-align: center; font-size: .95rem; color: #888;
-    }
-
-    @media (max-width: 992px) {
-      .intro-row { flex-direction: column; }
-      .intro-preview { border-left: none; border-top: 2px solid var(--card-border); padding-left: 0; padding-top: 2rem; width: 100%; }
-      .info-grid { grid-template-columns: 1fr; }
-      .info-item:nth-child(2n) { border-right: 1px solid var(--card-border); }
-      .info-item { border-right: none; }
-      .footer-main { flex-direction: column; }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
-      .footer-logo-wrap { justify-content: center; width: 100%; }
-      .footer-logo img { max-width: 280px; }
-      .preview-box { font-size: 1.5rem; }
-    }
-    @media (max-width: 640px) {
-      body { padding-top: 60px; }
-      .header { height: auto; min-height: 60px; padding: .6rem 1rem; }
-      .nav-links { gap: .45rem; }
-      .nav-links a { padding: .4rem .8rem; font-size: .76rem; border-radius: 9px; }
-      .detail-page { padding: 6rem 1.2rem 3rem; }
-      .intro-text h1 { font-size: 2rem; }
-      .intro-preview .sample-text { font-size: 1.5rem; }
-      .preview-box { font-size: 1.3rem; padding: 1.2rem; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .footer-actions { justify-content: center; }
-      .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
-    }
-  </style>
-</head>
-<body>
-
-  <header class="header">
-    <nav class="nav-links" id="navLinks">
-      <a href="/english/" data-path="/english">Home</a>
-      <a href="/english/announcementList" data-path="/english/announcementList">Announcements</a>
-      <a href="/english/partners" data-path="/english/partners">Partners</a>
-      <a href="/english/download" data-path="/english/download">Download</a>
-      <a href="/english/about" data-path="/english/about">About</a>
-    </nav>
-  </header>
-
-  <main class="detail-page">
-    <div class="detail-inner">
-
-      <div class="intro-row slide-up">
-        <div class="intro-text">
-          <h1>YellowFish</h1>
-          <div class="subtitle">Developed by Lv Jianze (Jieyu)</div>
-          <p>Our founder Lv Jianze, upholding the spirit of original development, independently designed a brand-new typeface. After extensive discussion, it was named YellowFish.</p>
-        </div>
-        <div class="intro-preview">
-          <div class="icon-box">
-            <img src="黄鱼体图标.png" alt="YellowFish icon">
-          </div>
-          <div class="sample-text">YellowFish · Every creation leaves a trace</div>
-        </div>
-      </div>
-
-      <section class="preview-section slide-up">
-        <h2>Online Preview</h2>
-        <div class="preview-box" id="previewBox">Every creation leaves a trace. Jilin Haimier Information Technology Co., Ltd. YellowFish is an original typeface independently designed by Lv Jianze (Jieyu). ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div>
-        <div class="preview-input">
-          <input type="text" id="previewInput" placeholder="Type to preview YellowFish in real time..." value="Every creation leaves a trace. Jilin Haimier Information Technology Co., Ltd. YellowFish is an original typeface independently designed by Lv Jianze (Jieyu). ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789">
-        </div>
-      </section>
-
-      <section class="info-section slide-up">
-        <h2>Font Information</h2>
-        <div class="info-grid">
-          <div class="info-item"><span class="label">License</span><span class="value">Personal / Enterprise Commercial</span></div>
-          <div class="info-item"><span class="label">Platform</span><span class="value">Windows / Mac</span></div>
-          <div class="info-item"><span class="label">Type</span><span class="value">Creative Script</span></div>
-          <div class="info-item"><span class="label">Format</span><span class="value">TTF</span></div>
-          <div class="info-item"><span class="label">Release Date</span><span class="value">2019-03-06</span></div>
-          <div class="info-item"><span class="label">Version</span><span class="value">Version 9.0.3</span></div>
-          <div class="info-item"><span class="label">File Size</span><span class="value">12.98MB</span></div>
-          <div class="info-item"><span class="label">Glyph Count</span><span class="value">Approx. 7320</span></div>
-          <div class="info-item"><span class="label">Updated</span><span class="value">2022-02-21</span></div>
-          <div class="info-item"><span class="label">Language</span><span class="value">Simplified Chinese</span></div>
-          <div class="info-item"><span class="label">Copyright Reg.</span><span class="value">x作登字-202x-F-00000000</span></div>
-        </div>
-      </section>
-
-      <div class="download-cta slide-up">
-        <a href="/english/download/yellowfish/黄鱼体.zip" class="big-btn" download>Download Now</a>
-        <div class="hint">Please read the font license after downloading</div>
-      </div>
-
-    </div>
-  </main>
-
-  <footer class="mega-footer">
-    <div class="footer-main">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>Jilin Haimier</h4>
-          <ul>
-            <li><a href="/english/">Home</a></li>
-            <li><a href="/english/announcementList">Announcements</a></li>
-            <li><a href="/english/partners">Partners</a></li>
-            <li><a href="/english/download">Download</a></li>
-            <li><a href="/english/about">About</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Business</h4>
-          <ul>
-            <li><a href="#">Intellectual Property Services</a></li>
-            <li><a href="#">Original Production</a></li>
-            <li><a href="#">Office Services</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">Xianyu Store</a></li>
-            <li><a href="#">Customer WeChat</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Follow</h4>
-          <ul>
-            <li><a href="#">抖音</a></li>
-            <li><a href="#">快手</a></li>
-            <li><a href="#">小红书</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-logo-wrap">
-        <div class="footer-logo">
-          <img src="../../信科门头.png" alt="Jilin Haimier Information Technology Co., Ltd.">
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-actions">
-      <button class="theme-icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
-
-      <div class="lang-links">
-        <a href="/english" class="current">English</a>
-        <a href="#">中文</a>
         <a href="/traditional">繁體中文</a>
       </div>
     </div>
