@@ -21,15 +21,15 @@
       --card-border: #e6e6e6;
       --page-glow: rgba(251, 197, 0, 0.08);
       --page-glow-2: rgba(251, 197, 0, 0.04);
-      --nav-bg: rgba(255, 255, 255, 0.92);
       --footer-bg: #1a1a1a;
       --footer-text: #cccccc;
       --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
       --btn-bg: #f0f0f0;
       --btn-text: #1e1e1e;
-      --header-bg: linear-gradient(135deg, #1e2b3c 0%, #0f1a26 100%);
-      --header-text: #ffffff;
-      --header-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      --nav-btn-bg: #ffffff;
+      --nav-btn-border: rgba(0, 0, 0, 0.10);
+      --nav-btn-text: #1e1e1e;
+      --nav-btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     /* ===== 暗色 ===== */
@@ -42,15 +42,15 @@
       --card-border: rgba(251, 197, 0, 0.10);
       --page-glow: rgba(251, 197, 0, 0.10);
       --page-glow-2: rgba(251, 197, 0, 0.04);
-      --nav-bg: rgba(10, 10, 10, 0.92);
       --footer-bg: #050505;
       --footer-text: rgba(255, 255, 255, 0.45);
       --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
       --btn-bg: rgba(255, 255, 255, 0.06);
       --btn-text: #f5f5f5;
-      --header-bg: linear-gradient(135deg, #1a1a1a 0%, #050505 100%);
-      --header-text: #f5f5f5;
-      --header-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      --nav-btn-bg: rgba(255, 255, 255, 0.06);
+      --nav-btn-border: rgba(251, 197, 0, 0.15);
+      --nav-btn-text: #f5f5f5;
+      --nav-btn-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
     }
 
     body {
@@ -61,8 +61,7 @@
       line-height: 1.6;
       overflow-x: hidden;
       position: relative;
-      /* 顶部留出空间，让正方体突出页眉上方的部分可见 */
-      padding-top: 40px;
+      padding-top: 50px;
     }
 
     body::before {
@@ -84,15 +83,14 @@
     }
     .slide-up.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== 页眉：窄长条 + 悬浮正方形 logo ===== */
-    .header-strip {
+    /* ===== 页眉：透明容器，logo 左上悬浮，导航居中 ===== */
+    .header {
       position: sticky;
       top: 0;
       z-index: 9999;
       width: 100%;
       height: 70px;
-      background: var(--header-bg);
-      box-shadow: var(--header-shadow);
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -100,7 +98,6 @@
       transition: background 0.4s;
     }
 
-    /* 悬浮正方形 logo：1:1，垂直居中于页眉，上下突出 */
     .logo-cube {
       position: absolute;
       top: 50%;
@@ -111,8 +108,9 @@
       background: #ffffff;
       border-radius: 20px;
       box-shadow:
-        0 18px 30px -6px rgba(0, 0, 0, 0.55),
-        0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+        0 18px 30px -6px rgba(0, 0, 0, 0.25),
+        0 0 0 2px rgba(255, 255, 255, 0.6) inset,
+        0 0 0 1px rgba(0, 0, 0, 0.06);
       z-index: 20;
       display: flex;
       align-items: center;
@@ -129,26 +127,40 @@
     .logo-cube:hover {
       transform: translateY(-50%) scale(1.04);
       box-shadow:
-        0 24px 38px -8px rgba(0, 0, 0, 0.65),
-        0 0 0 2px rgba(251, 197, 0, 0.4) inset;
+        0 24px 38px -8px rgba(0, 0, 0, 0.35),
+        0 0 0 2px rgba(251, 197, 0, 0.5) inset;
     }
 
     .nav-links {
-      display: flex; gap: 2.2rem; align-items: center;
-      /* 左侧避开正方体宽度 + 间距 */
-      margin-left: 150px;
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
     }
     .nav-links a {
-      text-decoration: none; color: var(--header-text); font-weight: 500; font-size: 1.05rem;
-      transition: color 0.2s; position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.6rem;
+      border-radius: 12px;
+      background: var(--nav-btn-bg);
+      border: 1px solid var(--nav-btn-border);
+      color: var(--nav-btn-text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      box-shadow: var(--nav-btn-shadow);
+      transition: background 0.25s, color 0.25s, border 0.25s, transform 0.2s, box-shadow 0.25s;
     }
-    .nav-links a:hover { color: var(--primary); }
-    .nav-links a::after {
-      content: ''; position: absolute; left: 0; bottom: -6px;
-      width: 0; height: 2px; background: var(--primary);
-      transition: width 0.25s ease;
+    .nav-links a:hover {
+      background: var(--primary);
+      color: #1e1e1e;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(251, 197, 0, 0.25);
     }
-    .nav-links a:hover::after { width: 100%; }
 
     /* ===== 一屏一模块 ===== */
     .section-full {
@@ -262,10 +274,15 @@
       border-radius: 16px; display: flex; align-items: center; justify-content: center;
       color: var(--text-muted); font-size: 1rem; text-align: center; padding: 2rem;
       border: 2px dashed var(--primary); transition: background 0.4s, color 0.4s;
+      overflow: hidden;
     }
-    .business-image span {
-      background: var(--bg); padding: 0.5rem 1rem; border-radius: 12px;
-      font-weight: 500; color: var(--text); transition: background 0.4s, color 0.4s;
+    /* 业务插图：填充容器，圆角与容器一致 */
+    .business-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
     }
 
     /* ===== 店铺 ===== */
@@ -291,11 +308,15 @@
       padding: 1.5rem; border-radius: 20px; border: 1px solid var(--card-border);
       transition: background 0.4s, border 0.4s;
     }
-    .qr-placeholder {
-      width: 150px; height: 150px; background: var(--bg-alt);
-      margin: 0 auto 1rem; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; color: var(--text-muted); transition: background 0.4s, color 0.4s;
+    /* 二维码图片 */
+    .qr-code img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0 auto 1rem;
+      display: block;
+      background: var(--bg-alt);
     }
     .qr-note { font-size: 0.9rem; color: var(--text-muted); transition: color 0.4s; }
 
@@ -313,11 +334,14 @@
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       transition: background 0.4s;
     }
-    .double-view-placeholder {
-      width: 100%; height: 180px; background: var(--bg-alt); border-radius: 16px;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text-muted); font-size: 0.9rem;
-      transition: background 0.4s, color 0.4s;
+    /* 吉祥物双视图图片：填满边框内区域 */
+    .mascot-view img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+      background: var(--bg-alt);
     }
     .mascot-name { margin-top: 1rem; font-weight: 500; color: var(--text); transition: color 0.4s; }
     .mascot-intro { flex: 1; }
@@ -347,6 +371,14 @@
       color: var(--text-muted); font-size: 0.9rem; flex-shrink: 0;
       border: 1px solid var(--primary);
       transition: background 0.4s, color 0.4s;
+      overflow: hidden;
+    }
+    /* 案例图片：填满卡片 */
+    .case-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .cases-desc {
       flex: 1; background: var(--card-bg); border: 1px solid var(--card-border);
@@ -443,10 +475,14 @@
     }
 
     /* ===== 响应式 ===== */
+    @media (max-width: 1100px) {
+      .nav-links { gap: 0.6rem; }
+      .nav-links a { padding: 0.55rem 1.2rem; font-size: 0.88rem; }
+    }
     @media (max-width: 992px) {
-      .nav-links { gap: 1.2rem; margin-left: 120px; }
-      .nav-links a { font-size: 0.9rem; }
       .logo-cube { width: 110px; height: 110px; left: 24px; border-radius: 16px; padding: 10px; }
+      .nav-links { gap: 0.5rem; flex-wrap: wrap; padding-left: 120px; }
+      .nav-links a { padding: 0.5rem 1rem; font-size: 0.84rem; border-radius: 10px; }
       .business-item { flex-direction: column !important; text-align: center; }
       .store-section, .mascot-section, .cases-section { flex-direction: column; }
       .footer-main { flex-direction: column; }
@@ -456,17 +492,17 @@
       .hero-slogan { font-size: 1.8rem; letter-spacing: 3px; }
     }
     @media (max-width: 640px) {
-      body { padding-top: 30px; }
-      .header-strip { height: 60px; padding: 0 1rem; justify-content: flex-end; }
-      .logo-cube { width: 96px; height: 96px; left: 16px; border-radius: 14px; padding: 8px; }
-      .nav-links { gap: 0.8rem; margin-left: 0; flex-wrap: wrap; justify-content: center; }
-      .nav-links a { font-size: 0.8rem; }
+      body { padding-top: 40px; }
+      .header { height: auto; min-height: 60px; padding: 0.6rem 1rem; justify-content: flex-end; }
+      .logo-cube { width: 90px; height: 90px; left: 12px; border-radius: 14px; padding: 8px; }
+      .nav-links { gap: 0.45rem; flex-wrap: wrap; justify-content: center; width: 100%; padding-left: 80px; }
+      .nav-links a { padding: 0.4rem 0.8rem; font-size: 0.76rem; border-radius: 9px; }
     }
     @media (max-width: 480px) {
-      .header-strip { height: 54px; }
-      .logo-cube { width: 80px; height: 80px; left: 12px; border-radius: 12px; padding: 6px; }
-      .nav-links { gap: 0.6rem; }
-      .nav-links a { font-size: 0.72rem; }
+      .header { padding-left: 80px; }
+      .logo-cube { width: 72px; height: 72px; left: 10px; border-radius: 12px; padding: 6px; }
+      .nav-links { padding-left: 0; }
+      .nav-links a { padding: 0.35rem 0.7rem; font-size: 0.7rem; }
       .section-full, .hero-section { padding: 5rem 1.2rem 3rem; }
       .hero-slogan { font-size: 1.4rem; letter-spacing: 2px; }
       .section-title { font-size: 1.8rem; }
@@ -478,18 +514,18 @@
 </head>
 <body>
 
-  <!-- ===== 页眉：窄长条 + 悬浮正方形 logo ===== -->
-  <header class="header-strip">
+  <!-- ===== 页眉：透明容器，logo 左上悬浮，导航居中 ===== -->
+  <header class="header">
     <div class="logo-cube" aria-label="海米尔信科 logo">
       <img src="海米尔信科logo.png" alt="海米尔信科">
     </div>
-    <div class="nav-links">
+    <nav class="nav-links">
       <a href="haimier.top/">首页</a>
       <a href="haimier.top/announcementList">公告</a>
       <a href="haimier.top/translate">合作伙伴</a>
       <a href="haimier.top/download">下载</a>
       <a href="haimier.top/about">关于</a>
-    </div>
+    </nav>
   </header>
 
   <!-- 第一屏：门头 -->
@@ -510,21 +546,27 @@
             <h3>知识产权服务</h3>
             <p>在公司设立之初，就已然决定“与创作者同行”这一关键理念，为此，公司不断拓展学习、交流合作，完善为创作者的服务，专注于服务版权登记以及区块链存证，并且提供维权登记一站式服务。</p>
           </div>
-          <div class="business-image"><span>【知识产权服务插图】</span></div>
+          <div class="business-image">
+            <img src="知识产权服务插图.jpg" alt="知识产权服务插图">
+          </div>
         </div>
         <div class="business-item">
           <div class="business-text">
             <h3>原创制作</h3>
             <p>公司前身为文化传播公司，因而拥有原创创作基础，为制作原创设计，还衍生出“黄鱼体”字体，并承接字体定制、原创设计等业务。</p>
           </div>
-          <div class="business-image"><span>【原创制作插图】</span></div>
+          <div class="business-image">
+            <img src="原创制作插图.jpg" alt="原创制作插图">
+          </div>
         </div>
         <div class="business-item">
           <div class="business-text">
             <h3>办公服务</h3>
             <p>公司拥有专业服务人员，深耕吉林省本地营业执照注销、年检等问题（涉税问题除外）。</p>
           </div>
-          <div class="business-image"><span>【办公服务插图】</span></div>
+          <div class="business-image">
+            <img src="办公服务插图.jpg" alt="办公服务插图">
+          </div>
         </div>
       </div>
     </div>
@@ -540,7 +582,7 @@
           <a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank" rel="noopener" class="store-link">前往店铺 →</a>
         </div>
         <div class="qr-code">
-          <div class="qr-placeholder">客服微信二维码<br>（请设计二维码）</div>
+          <img src="客服微信二维码.jpg" alt="客服微信二维码">
           <p class="qr-note">扫码添加客服</p>
         </div>
       </div>
@@ -552,7 +594,7 @@
     <div class="content-inner slide-up">
       <div class="mascot-section">
         <div class="mascot-view">
-          <div class="double-view-placeholder">吉祥物双视图（正面/侧面）<br>边框已用主题色包围</div>
+          <img src="吉祥物双视图.jpg" alt="吉祥物双视图（正面/侧面）">
           <p class="mascot-name">海米尔吉祥物</p>
         </div>
         <div class="mascot-intro">
@@ -569,16 +611,17 @@
       <div class="cases-section">
         <div class="cases-scroll">
           <div class="cases-track">
-            <div class="case-item">案例1</div>
-            <div class="case-item">案例2</div>
-            <div class="case-item">案例3</div>
-            <div class="case-item">案例4</div>
-            <div class="case-item">案例5</div>
-            <div class="case-item">案例1</div>
-            <div class="case-item">案例2</div>
-            <div class="case-item">案例3</div>
-            <div class="case-item">案例4</div>
-            <div class="case-item">案例5</div>
+            <div class="case-item"><img src="案例1.jpg" alt="案例1"></div>
+            <div class="case-item"><img src="案例2.jpg" alt="案例2"></div>
+            <div class="case-item"><img src="案例3.jpg" alt="案例3"></div>
+            <div class="case-item"><img src="案例4.jpg" alt="案例4"></div>
+            <div class="case-item"><img src="案例5.jpg" alt="案例5"></div>
+            <!-- 重复一遍保证无缝滚动 -->
+            <div class="case-item"><img src="案例1.jpg" alt="案例1"></div>
+            <div class="case-item"><img src="案例2.jpg" alt="案例2"></div>
+            <div class="case-item"><img src="案例3.jpg" alt="案例3"></div>
+            <div class="case-item"><img src="案例4.jpg" alt="案例4"></div>
+            <div class="case-item"><img src="案例5.jpg" alt="案例5"></div>
           </div>
         </div>
         <div class="cases-desc">
