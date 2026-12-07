@@ -83,11 +83,11 @@
     }
     .slide-up.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== 页眉：透明容器，logo 左上悬浮，导航居中 ===== */
+    /* ===== 页眉：透明容器，导航居中 ===== */
     .header {
       position: sticky;
       top: 0;
-      z-index: 9999;
+      z-index: 9998;
       width: 100%;
       height: 70px;
       background: transparent;
@@ -98,11 +98,11 @@
       transition: background 0.4s;
     }
 
+    /* ===== 左上角 logo：固定不随页面滚动 ===== */
     .logo-cube {
-      position: absolute;
-      top: 50%;
+      position: fixed;
+      top: 35px;                 /* 与页面顶部间距，保持原视觉位置 */
       left: 36px;
-      transform: translateY(-50%);
       width: 140px;
       height: 140px;
       background: #ffffff;
@@ -111,7 +111,7 @@
         0 18px 30px -6px rgba(0, 0, 0, 0.25),
         0 0 0 2px rgba(255, 255, 255, 0.6) inset,
         0 0 0 1px rgba(0, 0, 0, 0.06);
-      z-index: 20;
+      z-index: 10000;            /* 高于页眉与内容 */
       display: flex;
       align-items: center;
       justify-content: center;
@@ -125,7 +125,7 @@
       display: block;
     }
     .logo-cube:hover {
-      transform: translateY(-50%) scale(1.04);
+      transform: scale(1.04);
       box-shadow:
         0 24px 38px -8px rgba(0, 0, 0, 0.35),
         0 0 0 2px rgba(251, 197, 0, 0.5) inset;
@@ -276,7 +276,6 @@
       border: 2px dashed var(--primary); transition: background 0.4s, color 0.4s;
       overflow: hidden;
     }
-    /* 业务插图：填充容器，圆角与容器一致 */
     .business-image img {
       width: 100%;
       height: 100%;
@@ -308,7 +307,6 @@
       padding: 1.5rem; border-radius: 20px; border: 1px solid var(--card-border);
       transition: background 0.4s, border 0.4s;
     }
-    /* 二维码图片 */
     .qr-code img {
       width: 150px;
       height: 150px;
@@ -334,7 +332,6 @@
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       transition: background 0.4s;
     }
-    /* 吉祥物双视图图片：填满边框内区域 */
     .mascot-view img {
       width: 100%;
       height: 180px;
@@ -373,7 +370,6 @@
       transition: background 0.4s, color 0.4s;
       overflow: hidden;
     }
-    /* 案例图片：填满卡片 */
     .case-item img {
       width: 100%;
       height: 100%;
@@ -480,7 +476,7 @@
       .nav-links a { padding: 0.55rem 1.2rem; font-size: 0.88rem; }
     }
     @media (max-width: 992px) {
-      .logo-cube { width: 110px; height: 110px; left: 24px; border-radius: 16px; padding: 10px; }
+      .logo-cube { width: 110px; height: 110px; left: 24px; top: 30px; border-radius: 16px; padding: 10px; }
       .nav-links { gap: 0.5rem; flex-wrap: wrap; padding-left: 120px; }
       .nav-links a { padding: 0.5rem 1rem; font-size: 0.84rem; border-radius: 10px; }
       .business-item { flex-direction: column !important; text-align: center; }
@@ -494,13 +490,13 @@
     @media (max-width: 640px) {
       body { padding-top: 40px; }
       .header { height: auto; min-height: 60px; padding: 0.6rem 1rem; justify-content: flex-end; }
-      .logo-cube { width: 90px; height: 90px; left: 12px; border-radius: 14px; padding: 8px; }
+      .logo-cube { width: 90px; height: 90px; left: 12px; top: 24px; border-radius: 14px; padding: 8px; }
       .nav-links { gap: 0.45rem; flex-wrap: wrap; justify-content: center; width: 100%; padding-left: 80px; }
       .nav-links a { padding: 0.4rem 0.8rem; font-size: 0.76rem; border-radius: 9px; }
     }
     @media (max-width: 480px) {
       .header { padding-left: 80px; }
-      .logo-cube { width: 72px; height: 72px; left: 10px; border-radius: 12px; padding: 6px; }
+      .logo-cube { width: 72px; height: 72px; left: 10px; top: 18px; border-radius: 12px; padding: 6px; }
       .nav-links { padding-left: 0; }
       .nav-links a { padding: 0.35rem 0.7rem; font-size: 0.7rem; }
       .section-full, .hero-section { padding: 5rem 1.2rem 3rem; }
@@ -514,11 +510,13 @@
 </head>
 <body>
 
-  <!-- ===== 页眉：透明容器，logo 左上悬浮，导航居中 ===== -->
+  <!-- ===== 左上角 logo：position: fixed，不随页面滚动 ===== -->
+  <div class="logo-cube" aria-label="海米尔信科 logo">
+    <img src="海米尔信科logo.png" alt="海米尔信科">
+  </div>
+
+  <!-- ===== 页眉：透明容器，导航居中 ===== -->
   <header class="header">
-    <div class="logo-cube" aria-label="海米尔信科 logo">
-      <img src="海米尔信科logo.png" alt="海米尔信科">
-    </div>
     <nav class="nav-links">
       <a href="haimier.top/">首页</a>
       <a href="haimier.top/announcementList">公告</a>
@@ -616,7 +614,6 @@
             <div class="case-item"><img src="案例3.jpg" alt="案例3"></div>
             <div class="case-item"><img src="案例4.jpg" alt="案例4"></div>
             <div class="case-item"><img src="案例5.jpg" alt="案例5"></div>
-            <!-- 重复一遍保证无缝滚动 -->
             <div class="case-item"><img src="案例1.jpg" alt="案例1"></div>
             <div class="case-item"><img src="案例2.jpg" alt="案例2"></div>
             <div class="case-item"><img src="案例3.jpg" alt="案例3"></div>
