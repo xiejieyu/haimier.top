@@ -61,8 +61,8 @@
       line-height: 1.6;
       overflow-x: hidden;
       position: relative;
-      /* 为 fixed 页眉与 logo 留出空间 */
-      padding-top: 120px;
+      /* 为 fixed 页眉留出空间 */
+      padding-top: 70px;
     }
 
     body::before {
@@ -98,42 +98,9 @@
       justify-content: center;
       padding: 0 2rem;
       transition: background 0.4s;
-      pointer-events: none;          /* 让空白区域不拦截点击，按钮自身恢复可点 */
+      pointer-events: none;          /* 空白区域不拦截点击 */
     }
     .header .nav-links { pointer-events: auto; }
-
-    /* ===== 左上角 logo：fixed 固定不随页面滚动 ===== */
-    .logo-cube {
-      position: fixed;
-      top: 35px;
-      left: 36px;
-      width: 140px;
-      height: 140px;
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow:
-        0 18px 30px -6px rgba(0, 0, 0, 0.25),
-        0 0 0 2px rgba(255, 255, 255, 0.6) inset,
-        0 0 0 1px rgba(0, 0, 0, 0.06);
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .logo-cube img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .logo-cube:hover {
-      transform: scale(1.04);
-      box-shadow:
-        0 24px 38px -8px rgba(0, 0, 0, 0.35),
-        0 0 0 2px rgba(251, 197, 0, 0.5) inset;
-    }
 
     .nav-links {
       display: flex;
@@ -480,9 +447,8 @@
       .nav-links a { padding: 0.55rem 1.2rem; font-size: 0.88rem; }
     }
     @media (max-width: 992px) {
-      body { padding-top: 110px; }
-      .logo-cube { width: 110px; height: 110px; left: 24px; top: 30px; border-radius: 16px; padding: 10px; }
-      .nav-links { gap: 0.5rem; flex-wrap: wrap; padding-left: 120px; }
+      body { padding-top: 64px; }
+      .nav-links { gap: 0.5rem; flex-wrap: wrap; }
       .nav-links a { padding: 0.5rem 1rem; font-size: 0.84rem; border-radius: 10px; }
       .business-item { flex-direction: column !important; text-align: center; }
       .store-section, .mascot-section, .cases-section { flex-direction: column; }
@@ -493,17 +459,13 @@
       .hero-slogan { font-size: 1.8rem; letter-spacing: 3px; }
     }
     @media (max-width: 640px) {
-      body { padding-top: 100px; }
-      .header { height: auto; min-height: 60px; padding: 0.6rem 1rem; justify-content: flex-end; }
-      .logo-cube { width: 90px; height: 90px; left: 12px; top: 24px; border-radius: 14px; padding: 8px; }
-      .nav-links { gap: 0.45rem; flex-wrap: wrap; justify-content: center; width: 100%; padding-left: 80px; }
+      body { padding-top: 60px; }
+      .header { height: auto; min-height: 60px; padding: 0.6rem 1rem; }
+      .nav-links { gap: 0.45rem; flex-wrap: wrap; justify-content: center; width: 100%; }
       .nav-links a { padding: 0.4rem 0.8rem; font-size: 0.76rem; border-radius: 9px; }
     }
     @media (max-width: 480px) {
-      body { padding-top: 90px; }
-      .header { padding-left: 80px; }
-      .logo-cube { width: 72px; height: 72px; left: 10px; top: 18px; border-radius: 12px; padding: 6px; }
-      .nav-links { padding-left: 0; }
+      body { padding-top: 56px; }
       .nav-links a { padding: 0.35rem 0.7rem; font-size: 0.7rem; }
       .section-full, .hero-section { padding: 5rem 1.2rem 3rem; }
       .hero-slogan { font-size: 1.4rem; letter-spacing: 2px; }
@@ -516,12 +478,7 @@
 </head>
 <body>
 
-  <!-- ===== 左上角 logo：fixed 固定不随页面滚动 ===== -->
-  <div class="logo-cube" aria-label="海米尔信科 logo">
-    <img src="海米尔信科logo.png" alt="海米尔信科">
-  </div>
-
-  <!-- ===== 页眉：fixed 固定，导航模块也不随页面滚动 ===== -->
+  <!-- ===== 页眉：fixed 固定，导航模块不随页面滚动 ===== -->
   <header class="header">
     <nav class="nav-links">
       <a href="haimier.top/">首页</a>
