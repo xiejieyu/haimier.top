@@ -14,12 +14,12 @@
     :root {
       --primary: #FBC500;
       --bg: #ffffff;
-      --bg-alt: #ffffff;              /* 与 bg 一致，取消板块底色差 */
+      --bg-alt: #ffffff;
       --text: #1e1e1e;
       --text-muted: #555555;
       --card-bg: #f8f8f8;
       --card-border: #e6e6e6;
-      --page-glow: rgba(251, 197, 0, 0.08);   /* 整页统一光晕 */
+      --page-glow: rgba(251, 197, 0, 0.08);
       --page-glow-2: rgba(251, 197, 0, 0.04);
       --nav-bg: rgba(255, 255, 255, 0.92);
       --footer-bg: #1a1a1a;
@@ -27,17 +27,19 @@
       --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
       --btn-bg: #f0f0f0;
       --btn-text: #1e1e1e;
+      --logo-area-bg: #ffffff;
+      --logo-area-border: #e6e6e6;
     }
 
-    /* ===== 暗色：统一底色，整页连续光晕 ===== */
+    /* ===== 暗色 ===== */
     html.dark {
       --bg: #0a0a0a;
-      --bg-alt: #0a0a0a;              /* 与 bg 一致 */
+      --bg-alt: #0a0a0a;
       --text: #f5f5f5;
       --text-muted: rgba(255, 255, 255, 0.55);
       --card-bg: rgba(255, 255, 255, 0.02);
       --card-border: rgba(251, 197, 0, 0.10);
-      --page-glow: rgba(251, 197, 0, 0.10);   /* 暗色下整页光晕也保持克制 */
+      --page-glow: rgba(251, 197, 0, 0.10);
       --page-glow-2: rgba(251, 197, 0, 0.04);
       --nav-bg: rgba(10, 10, 10, 0.92);
       --footer-bg: #050505;
@@ -45,6 +47,8 @@
       --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
       --btn-bg: rgba(255, 255, 255, 0.06);
       --btn-text: #f5f5f5;
+      --logo-area-bg: rgba(255, 255, 255, 0.04);
+      --logo-area-border: rgba(251, 197, 0, 0.12);
     }
 
     body {
@@ -57,7 +61,7 @@
       position: relative;
     }
 
-    /* 整页唯一背景光晕层：fixed，滚动时连续不割裂 */
+    /* 整页唯一背景光晕层 */
     body::before {
       content: '';
       position: fixed;
@@ -77,7 +81,7 @@
     }
     .slide-up.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== 一屏一模块（背景透明，让整页光晕透出） ===== */
+    /* ===== 一屏一模块 ===== */
     .section-full {
       min-height: 100vh;
       display: flex;
@@ -161,66 +165,83 @@
     }
     @keyframes fadeInSlogan { to { opacity: 1; } }
 
-    /* ===== 导航 ===== */
-    .navbar {
-      position: fixed; top: 0; left: 0; width: 100%;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.8rem 2rem; background: var(--nav-bg);
-      backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-      z-index: 9999; transition: background 0.4s;
-    }
-
-    /* ===== Logo Area（左上角品牌区域）===== */
-    .logo-area {
+    /* ===== Logo Area 独立横幅（页眉上方）===== */
+    .logo-area-banner {
+      width: 100%;
+      background: var(--logo-area-bg);
+      border-bottom: 1px solid var(--logo-area-border);
+      padding: 1.5rem 2rem;
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      background: #ffffff;
-      padding: 0.4rem 1rem 0.4rem 0.5rem;
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
-      height: 72px;
+      justify-content: flex-start;
+      transition: background 0.4s, border 0.4s;
+      position: relative;
+      z-index: 10000;
     }
-    .logo-area .logo-img {
-      width: 56px;
-      height: 56px;
+    .logo-area-banner .logo-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .logo-area-banner .logo-img {
+      width: 96px;
+      height: 96px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .logo-area .logo-img img {
+    .logo-area-banner .logo-img img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
     }
-    .logo-area .logo-text {
+    .logo-area-banner .logo-text {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      line-height: 1.25;
-      white-space: nowrap;
+      line-height: 1.3;
     }
-    .logo-area .logo-text .name {
-      font-size: 1.15rem;
+    .logo-area-banner .logo-text .name {
+      font-size: 1.6rem;
       font-weight: 700;
-      color: #1e1e1e;
-      letter-spacing: 1px;
-    }
-    .logo-area .logo-text .sub {
-      font-size: 0.7rem;
-      color: #666666;
+      color: var(--text);
       letter-spacing: 2px;
+      transition: color 0.4s;
+    }
+    .logo-area-banner .logo-text .sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 3px;
+      transition: color 0.4s;
     }
 
-    .nav-links { display: flex; gap: 1.8rem; align-items: center; }
+    /* ===== 导航 ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      display: flex; justify-content: center; align-items: center;
+      padding: 0.8rem 2rem; background: var(--nav-bg);
+      backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      z-index: 9999; transition: background 0.4s;
+    }
+    .nav-links { display: flex; gap: 2.2rem; align-items: center; }
     .nav-links a {
-      text-decoration: none; color: var(--text); font-weight: 500; font-size: 1rem;
-      transition: color 0.2s;
+      text-decoration: none; color: var(--text); font-weight: 500; font-size: 1.05rem;
+      transition: color 0.2s; position: relative;
     }
     .nav-links a:hover { color: var(--primary); }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -6px;
+      width: 0; height: 2px; background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
 
     /* ===== 标题 ===== */
     .section-title {
@@ -432,8 +453,9 @@
 
     /* ===== 响应式 ===== */
     @media (max-width: 992px) {
-      .navbar { padding: 0.6rem 1rem; flex-wrap: wrap; }
-      .nav-links { display: none; }
+      .navbar { padding: 0.6rem 1rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.9rem; }
       .business-item { flex-direction: column !important; text-align: center; }
       .store-section, .mascot-section, .cases-section { flex-direction: column; }
       .footer-main { flex-direction: column; }
@@ -441,10 +463,10 @@
       .footer-logo-wrap { justify-content: center; width: 100%; }
       .footer-logo img { max-width: 280px; }
       .hero-slogan { font-size: 1.8rem; letter-spacing: 3px; }
-      .logo-area { height: 64px; padding: 0.3rem 0.8rem 0.3rem 0.4rem; }
-      .logo-area .logo-img { width: 48px; height: 48px; }
-      .logo-area .logo-text .name { font-size: 1rem; }
-      .logo-area .logo-text .sub { font-size: 0.62rem; letter-spacing: 1px; }
+      .logo-area-banner { padding: 1rem 1.2rem; }
+      .logo-area-banner .logo-img { width: 72px; height: 72px; }
+      .logo-area-banner .logo-text .name { font-size: 1.3rem; }
+      .logo-area-banner .logo-text .sub { font-size: 0.7rem; letter-spacing: 2px; }
     }
     @media (max-width: 576px) {
       .section-full, .hero-section { padding: 5rem 1.2rem 3rem; }
@@ -453,26 +475,32 @@
       .final-cta h2 { font-size: 2rem; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-actions { justify-content: center; }
-      .logo-area { height: 56px; }
-      .logo-area .logo-img { width: 42px; height: 42px; }
-      .logo-area .logo-text .name { font-size: 0.9rem; }
-      .logo-area .logo-text .sub { font-size: 0.56rem; letter-spacing: 0.5px; }
+      .nav-links { gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+      .logo-area-banner { padding: 0.8rem 1rem; }
+      .logo-area-banner .logo-inner { gap: 0.8rem; }
+      .logo-area-banner .logo-img { width: 56px; height: 56px; }
+      .logo-area-banner .logo-text .name { font-size: 1.1rem; }
+      .logo-area-banner .logo-text .sub { font-size: 0.6rem; letter-spacing: 1px; }
     }
   </style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <!-- Logo Area：左侧 logo 图 + 右侧两行公司名 -->
-    <div class="logo-area">
+  <!-- ===== Logo Area：页眉上方独立品牌横幅 ===== -->
+  <div class="logo-area-banner">
+    <div class="logo-inner">
       <div class="logo-img">
-        <img src="信科门头.png" alt="吉林海米尔信科logo">
+        <img src="海米尔信科logo.png" alt="吉林海米尔信科logo">
       </div>
       <div class="logo-text">
         <span class="name">吉林海米尔</span>
         <span class="sub">信息科技有限公司</span>
       </div>
     </div>
+  </div>
+
+  <!-- ===== 页眉导航（位于 Logo Area 下方）===== -->
+  <nav class="navbar">
     <div class="nav-links">
       <a href="haimier.top/">首页</a>
       <a href="haimier.top/announcementList">公告</a>
@@ -603,17 +631,25 @@
           </ul>
         </div>
         <div class="footer-col">
+          <h4>业务</h4>
+          <ul>
+            <li><a href="#">知识产权服务</a></li>
+            <li><a href="#">原创制作</a></li>
+            <li><a href="#">办公服务</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
           <h4>联系</h4>
           <ul>
             <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
+            <li><a href="#">客服微信</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>关注</h4>
           <ul>
-            <li><a href="#">抖音</a></li>
-            <li><a href="#">快手</a></li>
-            <li><a href="">小红书<</a></li>
+            <li><a href="#">微信公众号</a></li>
+            <li><a href="#">微博</a></li>
           </ul>
         </div>
       </div>
