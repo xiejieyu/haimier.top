@@ -30,6 +30,11 @@
       --nav-btn-border: rgba(0, 0, 0, 0.10);
       --nav-btn-text: #1e1e1e;
       --nav-btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      /* 当前模块高亮 */
+      --nav-btn-active-bg: #FBC500;
+      --nav-btn-active-text: #1e1e1e;
+      --nav-btn-active-border: #FBC500;
+      --nav-btn-active-shadow: 0 8px 20px rgba(251, 197, 0, 0.35);
       --backtop-bg: #ffffff;
       --backtop-border: rgba(0, 0, 0, 0.10);
       --backtop-text: #1e1e1e;
@@ -54,6 +59,10 @@
       --nav-btn-border: rgba(251, 197, 0, 0.15);
       --nav-btn-text: #f5f5f5;
       --nav-btn-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      --nav-btn-active-bg: #FBC500;
+      --nav-btn-active-text: #1e1e1e;
+      --nav-btn-active-border: #FBC500;
+      --nav-btn-active-shadow: 0 8px 22px rgba(251, 197, 0, 0.45);
       --backtop-bg: rgba(255, 255, 255, 0.06);
       --backtop-border: rgba(251, 197, 0, 0.15);
       --backtop-text: #f5f5f5;
@@ -136,6 +145,14 @@
       border-color: var(--primary);
       transform: translateY(-2px);
       box-shadow: 0 8px 18px rgba(251, 197, 0, 0.25);
+    }
+    /* 当前模块高亮 */
+    .nav-links a.active {
+      background: var(--nav-btn-active-bg);
+      color: var(--nav-btn-active-text);
+      border-color: var(--nav-btn-active-border);
+      box-shadow: var(--nav-btn-active-shadow);
+      transform: translateY(-1px);
     }
 
     /* ===== 一键回到顶端按钮 ===== */
@@ -526,17 +543,17 @@
 
   <!-- ===== 页眉：fixed 固定，导航居中 ===== -->
   <header class="header">
-    <nav class="nav-links">
-      <a href="#">首页</a>
-      <a href="/announcementList">公告</a>
-      <a href="/translate">合作伙伴</a>
-      <a href="/download">下载</a>
-      <a href="/about">关于</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#hero" data-target="hero" class="active">首页</a>
+      <a href="#business" data-target="business">公告</a>
+      <a href="#store" data-target="store">合作伙伴</a>
+      <a href="#mascot" data-target="mascot">下载</a>
+      <a href="#final" data-target="final">关于</a>
     </nav>
   </header>
 
   <!-- 第一屏：门头 -->
-  <section class="hero-section">
+  <section class="hero-section" id="hero">
     <div class="hero-image-wrap">
       <img src="信科门头.png" alt="吉林海米尔信息科技有限公司门头" class="hero-image">
     </div>
@@ -544,7 +561,7 @@
   </section>
 
   <!-- 第二屏：业务 -->
-  <section class="section-full">
+  <section class="section-full" id="business">
     <div class="content-inner slide-up">
       <h2 class="section-title">核心业务</h2>
       <div class="business-grid">
@@ -580,7 +597,7 @@
   </section>
 
   <!-- 第三屏：店铺 -->
-  <section class="section-full">
+  <section class="section-full" id="store">
     <div class="content-inner slide-up">
       <div class="store-section">
         <div class="store-info">
@@ -597,7 +614,7 @@
   </section>
 
   <!-- 第四屏：吉祥物 -->
-  <section class="section-full">
+  <section class="section-full" id="mascot">
     <div class="content-inner slide-up">
       <div class="mascot-section">
         <div class="mascot-view">
@@ -613,7 +630,7 @@
   </section>
 
   <!-- 第五屏：案例 -->
-  <section class="section-full">
+  <section class="section-full" id="cases">
     <div class="content-inner slide-up">
       <div class="cases-section">
         <div class="cases-scroll">
@@ -639,7 +656,7 @@
   </section>
 
   <!-- 第六屏：最终 CTA -->
-  <section class="section-full">
+  <section class="section-full" id="final">
     <div class="final-cta slide-up">
       <h2>与创作者同行</h2>
       <p>让创作有迹可循，吉林海米尔信息科技有限公司愿成为您最可靠的伙伴。</p>
@@ -757,6 +774,67 @@
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
         applyTheme();
       });
+
+      /* ---------- 当前模块高亮 ---------- */
+      const navLinks = document.querySelectorAll('#navLinks a');
+      const sectionMap = {
+        hero: document.getElementById('hero'),
+        business: document.getElementById('business'),
+        store: document.getElementById('store'),
+        mascot: document.getElementById('mascot'),
+        cases: document.getElementById('cases'),
+        final: document.getElementById('final')
+      };
+      // 导航五个按钮对应的目标板块（案例板块归入"下载"按钮高亮范围）
+      const navTargetMap = {
+        hero: 'hero',
+        business: 'business',
+        store: 'store',
+        mascot: 'mascot',
+        final: 'final'
+      };
+
+      function setActiveNav(targetKey) {
+        navLinks.forEach(link => {
+          if (link.dataset.target === targetKey) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      // 点击导航：平滑滚动 + 立即高亮
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const key = link.dataset.target;
+          const section = sectionMap[key];
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveNav(key);
+          }
+        });
+      });
+
+      // 滚动监听：根据当前视口位置更新高亮
+      function updateActiveOnScroll() {
+        const scrollPos = window.scrollY + window.innerHeight * 0.35;
+        let current = 'hero';
+
+        // 按页面顺序依次判断
+        if (scrollPos >= sectionMap.business.offsetTop) current = 'business';
+        if (scrollPos >= sectionMap.store.offsetTop) current = 'store';
+        if (scrollPos >= sectionMap.mascot.offsetTop) current = 'mascot';
+        if (scrollPos >= sectionMap.cases.offsetTop) current = 'mascot'; // 案例板块归入"下载"按钮
+        if (scrollPos >= sectionMap.final.offsetTop) current = 'final';
+
+        setActiveNav(current);
+      }
+
+      window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+      window.addEventListener('resize', updateActiveOnScroll);
+      updateActiveOnScroll();
 
       /* ---------- 一键回到顶端 ---------- */
       const backToTop = document.getElementById('backToTop');
