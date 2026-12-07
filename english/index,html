@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="Jilin Haimier, Haimier Information Technology, Haimier, hmic">
+  <meta name="description" content="Jilin Haimier Information Technology Co., Ltd. - Walking with creators, every creation leaves a trace.">
+  <link rel="icon" type="image/x-icon" href="海米尔信科白底logo_256x256.ico">
+  <title>Jilin Haimier - Walking with Creators</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== Light (default) ===== */
+    :root {
+      --primary: #FBC500;
+      --bg: #ffffff;
+      --bg-alt: #ffffff;
+      --text: #1e1e1e;
+      --text-muted: #555555;
+      --card-bg: #f8f8f8;
+      --card-border: #e6e6e6;
+      --page-glow: rgba(251, 197, 0, 0.08);
+      --page-glow-2: rgba(251, 197, 0, 0.04);
+      --footer-bg: #1a1a1a;
+      --footer-text: #cccccc;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --btn-bg: #f0f0f0;
+      --btn-text: #1e1e1e;
+      --nav-btn-bg: #ffffff;
+      --nav-btn-border: rgba(0, 0, 0, 0.10);
+      --nav-btn-text: #1e1e1e;
+      --nav-btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --nav-btn-active-bg: #FBC500;
+      --nav-btn-active-text: #1e1e1e;
+      --nav-btn-active-border: #FBC500;
+      --nav-btn-active-shadow: 0 8px 20px rgba(251, 197, 0, 0.35);
+      --backtop-bg: #ffffff;
+      --backtop-border: rgba(0, 0, 0, 0.10);
+      --backtop-text: #1e1e1e;
+    }
+
+    /* ===== Dark ===== */
+    html.dark {
+      --bg: #0a0a0a;
+      --bg-alt: #0a0a0a;
+      --text: #f5f5f5;
+      --text-muted: rgba(255, 255, 255, 0.55);
+      --card-bg: rgba(255, 255, 255, 0.02);
+      --card-border: rgba(251, 197, 0, 0.10);
+      --page-glow: rgba(251, 197, 0, 0.10);
+      --page-glow-2: rgba(251, 197, 0, 0.04);
+      --footer-bg: #050505;
+      --footer-text: rgba(255, 255, 255, 0.45);
+      --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+      --btn-bg: rgba(255, 255, 255, 0.06);
+      --btn-text: #f5f5f5;
+      --nav-btn-bg: rgba(255, 255, 255, 0.06);
+      --nav-btn-border: rgba(251, 197, 0, 0.15);
+      --nav-btn-text: #f5f5f5;
+      --nav-btn-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      --nav-btn-active-bg: #FBC500;
+      --nav-btn-active-text: #1e1e1e;
+      --nav-btn-active-border: #FBC500;
+      --nav-btn-active-shadow: 0 8px 22px rgba(251, 197, 0, 0.45);
+      --backtop-bg: rgba(255, 255, 255, 0.06);
+      --backtop-border: rgba(251, 197, 0, 0.15);
+      --backtop-text: #f5f5f5;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.4s, color 0.4s;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      padding-top: 70px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 20%, var(--page-glow) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, var(--page-glow-2) 0%, transparent 50%);
+      transition: background 0.4s;
+    }
+
+    .slide-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .slide-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== Header ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9998;
+      width: 100%;
+      height: 70px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2rem;
+      transition: background 0.4s;
+      pointer-events: none;
+    }
+    .header .nav-links { pointer-events: auto; }
+
+    .nav-links {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.6rem;
+      border-radius: 12px;
+      background: var(--nav-btn-bg);
+      border: 1px solid var(--nav-btn-border);
+      color: var(--nav-btn-text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      box-shadow: var(--nav-btn-shadow);
+      transition: background 0.25s, color 0.25s, border 0.25s, transform 0.2s, box-shadow 0.25s;
+    }
+    .nav-links a:hover {
+      background: var(--primary);
+      color: #1e1e1e;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(251, 197, 0, 0.25);
+    }
+    .nav-links a.active {
+      background: var(--nav-btn-active-bg);
+      color: var(--nav-btn-active-text);
+      border-color: var(--nav-btn-active-border);
+      box-shadow: var(--nav-btn-active-shadow);
+      transform: translateY(-1px);
+    }
+
+    /* ===== Back to top ===== */
+    .back-to-top {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 99999;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--backtop-bg);
+      border: 1px solid var(--backtop-border);
+      color: var(--backtop-text);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: opacity 0.3s ease, transform 0.3s ease, background 0.25s, border 0.25s, color 0.25s;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      background: var(--primary);
+      color: #1e1e1e;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .back-to-top svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    /* ===== One screen per section ===== */
+    .section-full {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+      z-index: 1;
+    }
+
+    .content-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== Hero ===== */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 6rem 2rem 4rem;
+      perspective: 1200px;
+      overflow: hidden;
+      background: transparent;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-image-wrap {
+      width: 100%;
+      max-width: 1134px;
+      display: flex;
+      justify-content: center;
+      transform-origin: center bottom;
+      transform: rotateX(90deg);
+      animation: enter3D 1.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+      opacity: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 1134px;
+      height: auto;
+      aspect-ratio: 1134 / 283;
+      object-fit: contain;
+      display: block;
+      border-radius: 24px;
+      border: 4px solid var(--primary);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    @keyframes enter3D {
+      0% { transform: rotateX(90deg); opacity: 0; }
+      60% { opacity: 0.8; }
+      100% { transform: rotateX(0deg); opacity: 1; }
+    }
+
+    .hero-slogan {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--text);
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeInSlogan 1.2s ease 1.8s forwards;
+      position: relative;
+      z-index: 2;
+      transition: color 0.4s;
+    }
+    @keyframes fadeInSlogan { to { opacity: 1; } }
+
+    /* ===== Section title ===== */
+    .section-title {
+      font-size: 2.4rem; font-weight: 700; margin-bottom: 3rem;
+      position: relative; display: inline-block; color: var(--text);
+      transition: color 0.4s;
+    }
+    .section-title::after {
+      content: ''; position: absolute; left: 0; bottom: -10px;
+      width: 60%; height: 4px; background: var(--primary); border-radius: 2px;
+    }
+
+    /* ===== Business ===== */
+    .business-grid { display: flex; flex-direction: column; gap: 2.5rem; }
+    .business-item {
+      display: flex; gap: 2.5rem; align-items: center;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 2rem; box-shadow: var(--shadow);
+      transition: background 0.4s, border 0.4s;
+    }
+    .business-item:nth-child(even) { flex-direction: row-reverse; }
+    .business-text { flex: 1; }
+    .business-text h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--primary); }
+    .business-text p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; transition: color 0.4s; }
+    .business-image {
+      flex: 1; min-height: 200px; background: var(--bg-alt);
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 1rem; text-align: center; padding: 2rem;
+      border: 2px dashed var(--primary); transition: background 0.4s, color 0.4s;
+      overflow: hidden;
+    }
+    .business-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    /* ===== Store ===== */
+    .store-section {
+      display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: center;
+      justify-content: center; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 24px;
+      padding: 2.5rem; box-shadow: var(--shadow); width: 100%;
+      transition: background 0.4s, border 0.4s;
+    }
+    .store-info { flex: 2; min-width: 280px; }
+    .store-info h3 { font-size: 2rem; margin-bottom: 1rem; color: var(--text); transition: color 0.4s; }
+    .store-info p { margin-bottom: 1.5rem; font-size: 1.1rem; color: var(--text-muted); transition: color 0.4s; }
+    .store-link {
+      display: inline-block; background: var(--primary); color: #1e1e1e;
+      font-weight: 700; padding: 0.8rem 2rem; border-radius: 40px;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    }
+    .store-link:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(251,197,0,0.3); }
+    .qr-code {
+      flex: 1; min-width: 180px; text-align: center; background: var(--bg);
+      padding: 1.5rem; border-radius: 20px; border: 1px solid var(--card-border);
+      transition: background 0.4s, border 0.4s;
+    }
+    .qr-code img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0 auto 1rem;
+      display: block;
+      background: var(--bg-alt);
+    }
+    .qr-note { font-size: 0.9rem; color: var(--text-muted); transition: color 0.4s; }
+
+    /* ===== Mascot ===== */
+    .mascot-section {
+      display: flex; gap: 3rem; align-items: center;
+      padding: 2rem; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 24px;
+      box-shadow: var(--shadow); width: 100%;
+      transition: background 0.4s, border 0.4s;
+    }
+    .mascot-view {
+      flex: 1; border: 4px solid var(--primary); border-radius: 24px;
+      padding: 1rem; background: var(--bg); text-align: center; min-height: 280px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      transition: background 0.4s;
+    }
+    .mascot-view img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+      background: var(--bg-alt);
+    }
+    .mascot-name { margin-top: 1rem; font-weight: 500; color: var(--text); transition: color 0.4s; }
+    .mascot-intro { flex: 1; }
+    .mascot-intro h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--text); transition: color 0.4s; }
+    .mascot-intro p { font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); transition: color 0.4s; }
+
+    /* ===== Cases ===== */
+    .cases-section { display: flex; gap: 2rem; align-items: stretch; width: 100%; }
+    .cases-scroll {
+      flex: 3; overflow: hidden; position: relative; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 24px;
+      padding: 1.5rem; box-shadow: var(--shadow);
+      transition: background 0.4s, border 0.4s;
+    }
+    .cases-track {
+      display: flex; gap: 1.5rem; animation: scrollLeft 20s linear infinite;
+      width: max-content;
+    }
+    .cases-track:hover { animation-play-state: paused; }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .case-item {
+      width: 200px; height: 140px; background: var(--bg-alt); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 0.9rem; flex-shrink: 0;
+      border: 1px solid var(--primary);
+      transition: background 0.4s, color 0.4s;
+      overflow: hidden;
+    }
+    .case-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cases-desc {
+      flex: 1; background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 2rem; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: center;
+      transition: background 0.4s, border 0.4s;
+    }
+    .cases-desc h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--primary); }
+    .cases-desc p { font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); transition: color 0.4s; }
+
+    /* ===== Final CTA ===== */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, #ffd966 100%);
+      border-radius: 48px; padding: 4rem 2rem; text-align: center;
+      color: #1e1e1e; width: 100%; max-width: 1000px;
+    }
+    .final-cta h2 { font-size: 2.8rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: 2px; }
+    .final-cta p { font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem; font-weight: 500; }
+    .final-cta .cta-button {
+      display: inline-block; background: #1e1e1e; color: #ffffff;
+      padding: 1rem 3rem; border-radius: 40px; text-decoration: none;
+      font-weight: 700; font-size: 1.2rem; transition: transform 0.2s;
+    }
+    .final-cta .cta-button:hover { transform: scale(1.05); }
+
+    /* ===== Footer ===== */
+    .mega-footer {
+      background: var(--footer-bg); color: var(--footer-text);
+      padding: 3rem 2rem 2rem; border-top: 4px solid var(--primary);
+      transition: background 0.4s, color 0.4s;
+      position: relative; z-index: 2;
+    }
+
+    .footer-main {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; gap: 3rem; align-items: flex-start;
+      justify-content: space-between;
+    }
+    .footer-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .footer-col h4 { color: #ffffff; margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.8rem; }
+    .footer-col ul li a { color: var(--footer-text); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--primary); }
+
+    .footer-logo-wrap {
+      flex-shrink: 0;
+      display: flex; justify-content: flex-end; align-items: flex-start;
+      padding-top: 0.2rem;
+    }
+    .footer-logo {
+      background: #ffffff; padding: 0.8rem 1.2rem; border-radius: 16px;
+      box-shadow: 0 0 40px rgba(251, 197, 0, 0.12);
+      display: inline-flex; align-items: center;
+      max-width: 360px;
+    }
+    .footer-logo img {
+      width: 100%; max-width: 320px; height: auto;
+      display: block; object-fit: contain;
+    }
+
+    .footer-actions {
+      max-width: 1280px; margin: 2.5rem auto 0;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1.5rem;
+      padding: 1.2rem 0; border-top: 1px solid rgba(255,255,255,0.10);
+    }
+    .theme-icon-btn {
+      background: var(--btn-bg); border: 1px solid var(--card-border);
+      border-radius: 50%; width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.3s, border 0.3s, color 0.3s;
+      color: var(--btn-text);
+    }
+    .theme-icon-btn:hover { background: var(--primary); border-color: var(--primary); color: #1e1e1e; }
+    .theme-icon-btn svg { width: 22px; height: 22px; display: block; }
+
+    .lang-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .lang-links a {
+      color: var(--footer-text); text-decoration: none; font-size: 0.95rem;
+      padding: 0.35rem 0.9rem; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.12); transition: all 0.2s;
+    }
+    .lang-links a:hover { color: var(--primary); border-color: var(--primary); }
+    .lang-links a.current { color: var(--primary); border-color: var(--primary); font-weight: 600; }
+
+    .footer-bottom {
+      max-width: 1280px; margin: 0 auto; padding-top: 1.5rem;
+      text-align: center; font-size: 0.95rem; color: #888;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1100px) {
+      .nav-links { gap: 0.6rem; }
+      .nav-links a { padding: 0.55rem 1.2rem; font-size: 0.88rem; }
+    }
+    @media (max-width: 992px) {
+      body { padding-top: 64px; }
+      .nav-links { gap: 0.5rem; flex-wrap: wrap; }
+      .nav-links a { padding: 0.5rem 1rem; font-size: 0.84rem; border-radius: 10px; }
+      .business-item { flex-direction: column !important; text-align: center; }
+      .store-section, .mascot-section, .cases-section { flex-direction: column; }
+      .footer-main { flex-direction: column; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
+      .footer-logo-wrap { justify-content: center; width: 100%; }
+      .footer-logo img { max-width: 280px; }
+      .hero-slogan { font-size: 1.8rem; letter-spacing: 2px; }
+    }
+    @media (max-width: 640px) {
+      body { padding-top: 60px; }
+      .header { height: auto; min-height: 60px; padding: 0.6rem 1rem; }
+      .nav-links { gap: 0.45rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+      .nav-links a { padding: 0.4rem 0.8rem; font-size: 0.76rem; border-radius: 9px; }
+      .back-to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+    }
+    @media (max-width: 480px) {
+      body { padding-top: 56px; }
+      .nav-links a { padding: 0.35rem 0.7rem; font-size: 0.7rem; }
+      .section-full, .hero-section { padding: 5rem 1.2rem 3rem; }
+      .hero-slogan { font-size: 1.4rem; letter-spacing: 1.5px; }
+      .section-title { font-size: 1.8rem; }
+      .final-cta h2 { font-size: 2rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-actions { justify-content: center; }
+      .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <nav class="nav-links" id="navLinks">
+      <a href="haimier.top/english/" data-path="/english">Home</a>
+      <a href="haimier.top/english/announcementList" data-path="/english/announcementList">Announcements</a>
+      <a href="haimier.top/english/partners" data-path="/english/partners">Partners</a>
+      <a href="haimier.top/english/download" data-path="/english/download">Download</a>
+      <a href="haimier.top/english/about" data-path="/english/about">About</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="hero-image-wrap">
+      <img src="信科门头.png" alt="Jilin Haimier Information Technology Co., Ltd." class="hero-image">
+    </div>
+    <div class="hero-slogan">Every creation leaves a trace</div>
+  </section>
+
+  <!-- Core Business -->
+  <section class="section-full">
+    <div class="content-inner slide-up">
+      <h2 class="section-title">Core Business</h2>
+      <div class="business-grid">
+        <div class="business-item">
+          <div class="business-text">
+            <h3>Intellectual Property Services</h3>
+            <p>Since our founding, we have held the core principle of "walking with creators". We continuously learn, exchange and cooperate to improve services for creators, focusing on copyright registration and blockchain notarization, and providing one-stop rights protection registration.</p>
+          </div>
+          <div class="business-image">
+            <img src="知识产权服务插图.jpg" alt="Intellectual Property Services">
+          </div>
+        </div>
+        <div class="business-item">
+          <div class="business-text">
+            <h3>Original Production</h3>
+            <p>Our predecessor was a cultural communication company, giving us a solid foundation in original creation. We have developed the "Huangyu" typeface and also undertake font customization and original design.</p>
+          </div>
+          <div class="business-image">
+            <img src="原创制作插图.jpg" alt="Original Production">
+          </div>
+        </div>
+        <div class="business-item">
+          <div class="business-text">
+            <h3>Office Services</h3>
+            <p>With professional staff, we focus on local business license cancellation and annual inspection in Jilin Province (excluding tax-related matters).</p>
+          </div>
+          <div class="business-image">
+            <img src="办公服务插图.jpg" alt="Office Services">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store -->
+  <section class="section-full">
+    <div class="content-inner slide-up">
+      <div class="store-section">
+        <div class="store-info">
+          <h3>Official Xianyu Store</h3>
+          <p>Our store is now on the Xianyu platform, offering convenient online consultation and services. Click the link below to visit our store and see more details.</p>
+          <a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank" rel="noopener" class="store-link">Visit Store →</a>
+        </div>
+        <div class="qr-code">
+          <img src="客服微信二维码.jpg" alt="Customer Service WeChat QR Code">
+          <p class="qr-note">Scan to add customer service</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mascot -->
+  <section class="section-full">
+    <div class="content-inner slide-up">
+      <div class="mascot-section">
+        <div class="mascot-view">
+          <img src="吉祥物双视图.jpg" alt="Mascot front and side view">
+          <p class="mascot-name">Haimier Mascot</p>
+        </div>
+        <div class="mascot-intro">
+          <h3>Mascot Introduction</h3>
+          <p>(Template) The Haimier mascot symbolizes creativity and vitality, accompanying every creator with an agile image. Inspired by "Hai" and "Mier", it represents openness and inclusiveness. The story and personality will be further developed in the future. Stay tuned.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section class="section-full">
+    <div class="content-inner slide-up">
+      <div class="cases-section">
+        <div class="cases-scroll">
+          <div class="cases-track">
+            <div class="case-item"><img src="案例1.jpg" alt="Case 1"></div>
+            <div class="case-item"><img src="案例2.jpg" alt="Case 2"></div>
+            <div class="case-item"><img src="案例3.jpg" alt="Case 3"></div>
+            <div class="case-item"><img src="案例4.jpg" alt="Case 4"></div>
+            <div class="case-item"><img src="案例5.jpg" alt="Case 5"></div>
+            <div class="case-item"><img src="案例1.jpg" alt="Case 1"></div>
+            <div class="case-item"><img src="案例2.jpg" alt="Case 2"></div>
+            <div class="case-item"><img src="案例3.jpg" alt="Case 3"></div>
+            <div class="case-item"><img src="案例4.jpg" alt="Case 4"></div>
+            <div class="case-item"><img src="案例5.jpg" alt="Case 5"></div>
+          </div>
+        </div>
+        <div class="cases-desc">
+          <h3>Service Cases</h3>
+          <p>We have provided intellectual property, original design and office services to many creators, covering copyright registration, font application, business cancellation and more. Every case is a testimony of walking with creators.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section-full">
+    <div class="final-cta slide-up">
+      <h2>Walking with Creators</h2>
+      <p>Every creation leaves a trace. Jilin Haimier Information Technology Co., Ltd. is your most reliable partner.</p>
+      <a href="haimier.top/english/about" class="cta-button">Learn More</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="mega-footer">
+    <div class="footer-main">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Jilin Haimier</h4>
+          <ul>
+            <li><a href="haimier.top/english/">Home</a></li>
+            <li><a href="haimier.top/english/announcementList">Announcements</a></li>
+            <li><a href="haimier.top/english/partners">Partners</a></li>
+            <li><a href="haimier.top/english/download">Download</a></li>
+            <li><a href="haimier.top/english/about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Business</h4>
+          <ul>
+            <li><a href="#">Intellectual Property Services</a></li>
+            <li><a href="#">Original Production</a></li>
+            <li><a href="#">Office Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">Xianyu Store</a></li>
+            <li><a href="#">Customer WeChat</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow</h4>
+          <ul>
+            <li><a href="#">WeChat Official Account</a></li>
+            <li><a href="#">Weibo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-logo-wrap">
+        <div class="footer-logo">
+          <img src="信科门头.png" alt="Jilin Haimier Information Technology Co., Ltd.">
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="theme-icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <div class="lang-links">
+        <a href="haimier.top/english" class="current">English</a>
+        <a href="haimier.top/">中文</a>
+        <a href="haimier.top/traditional">繁體中文</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright © 2026 Jilin Haimier Information Technology Co., Ltd. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Back to top ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    (function() {
+      /* ---------- Slide up ---------- */
+      const slideElements = document.querySelectorAll('.slide-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15 });
+      slideElements.forEach(el => observer.observe(el));
+
+      /* ---------- Dark mode ---------- */
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      let isDark = localStorage.getItem('theme') === 'dark';
+
+      const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      const sunSVG = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+
+      function applyTheme() {
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          themeIcon.innerHTML = sunSVG;
+        } else {
+          document.documentElement.classList.remove('dark');
+          themeIcon.innerHTML = moonSVG;
+        }
+      }
+
+      applyTheme();
+
+      themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        applyTheme();
+      });
+
+      /* ---------- Highlight current page nav ---------- */
+      const navLinks = document.querySelectorAll('#navLinks a');
+
+      function getCurrentPath() {
+        let path = window.location.pathname;
+        if (path.length > 1 && path.endsWith('/')) {
+          path = path.slice(0, -1);
+        }
+        if (path === '' || path === '/' || path === '/index.html') {
+          return '/';
+        }
+        const segments = path.split('/').filter(Boolean);
+        if (segments.length > 0) {
+          return '/' + segments[segments.length - 1];
+        }
+        return '/';
+      }
+
+      function highlightNavByPath() {
+        const currentPath = getCurrentPath();
+        navLinks.forEach(link => {
+          if (link.dataset.path === currentPath) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      if (window.location.hash === '#' || window.location.hash === '') {
+        if (window.location.href.endsWith('#')) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+
+      highlightNavByPath();
+      window.addEventListener('hashchange', highlightNavByPath);
+      window.addEventListener('popstate', highlightNavByPath);
+
+      /* ---------- Back to top ---------- */
+      const backToTop = document.getElementById('backToTop');
+
+      function toggleBackToTop() {
+        if (window.scrollY > 400) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      }
+
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
