@@ -543,18 +543,18 @@
   <!-- ===== Header ===== -->
   <header class="header">
     <nav class="nav-links" id="navLinks">
-      <a href="haimier.top/english/" data-path="/english">Home</a>
-      <a href="haimier.top/english/announcementList" data-path="/english/announcementList">Announcements</a>
-      <a href="haimier.top/english/partners" data-path="/english/partners">Partners</a>
-      <a href="haimier.top/english/download" data-path="/english/download">Download</a>
-      <a href="haimier.top/english/about" data-path="/english/about">About</a>
+      <a href="/english/" data-path="/english">Home</a>
+      <a href="/english/announcementList" data-path="/english/announcementList">Announcements</a>
+      <a href="/english/partners" data-path="/english/partners">Partners</a>
+      <a href="/english/download" data-path="/english/download">Download</a>
+      <a href="/english/about" data-path="/english/about">About</a>
     </nav>
   </header>
 
   <!-- Hero -->
   <section class="hero-section">
     <div class="hero-image-wrap">
-      <img src="信科门头.png" alt="Jilin Haimier Information Technology Co., Ltd." class="hero-image">
+      <img src="../信科门头.png" alt="Jilin Haimier Information Technology Co., Ltd." class="hero-image">
     </div>
     <div class="hero-slogan">Every creation leaves a trace</div>
   </section>
@@ -570,7 +570,7 @@
             <p>Since our founding, we have held the core principle of "walking with creators". We continuously learn, exchange and cooperate to improve services for creators, focusing on copyright registration and blockchain notarization, and providing one-stop rights protection registration.</p>
           </div>
           <div class="business-image">
-            <img src="知识产权服务插图.jpg" alt="Intellectual Property Services">
+            <img src="../知识产权服务插图.jpg" alt="Intellectual Property Services">
           </div>
         </div>
         <div class="business-item">
@@ -579,7 +579,7 @@
             <p>Our predecessor was a cultural communication company, giving us a solid foundation in original creation. We have developed the "Huangyu" typeface and also undertake font customization and original design.</p>
           </div>
           <div class="business-image">
-            <img src="原创制作插图.jpg" alt="Original Production">
+            <img src="../原创制作插图.jpg" alt="Original Production">
           </div>
         </div>
         <div class="business-item">
@@ -588,7 +588,7 @@
             <p>With professional staff, we focus on local business license cancellation and annual inspection in Jilin Province (excluding tax-related matters).</p>
           </div>
           <div class="business-image">
-            <img src="办公服务插图.jpg" alt="Office Services">
+            <img src="../办公服务插图.jpg" alt="Office Services">
           </div>
         </div>
       </div>
@@ -605,7 +605,7 @@
           <a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank" rel="noopener" class="store-link">Visit Store →</a>
         </div>
         <div class="qr-code">
-          <img src="客服微信二维码.jpg" alt="Customer Service WeChat QR Code">
+          <img src="../客服微信二维码.jpg" alt="Customer Service WeChat QR Code">
           <p class="qr-note">Scan to add customer service</p>
         </div>
       </div>
@@ -617,7 +617,7 @@
     <div class="content-inner slide-up">
       <div class="mascot-section">
         <div class="mascot-view">
-          <img src="吉祥物双视图.jpg" alt="Mascot front and side view">
+          <img src="../吉祥物双视图.jpg" alt="Mascot front and side view">
           <p class="mascot-name">Haimier Mascot</p>
         </div>
         <div class="mascot-intro">
@@ -634,16 +634,16 @@
       <div class="cases-section">
         <div class="cases-scroll">
           <div class="cases-track">
-            <div class="case-item"><img src="案例1.jpg" alt="Case 1"></div>
-            <div class="case-item"><img src="案例2.jpg" alt="Case 2"></div>
-            <div class="case-item"><img src="案例3.jpg" alt="Case 3"></div>
-            <div class="case-item"><img src="案例4.jpg" alt="Case 4"></div>
-            <div class="case-item"><img src="案例5.jpg" alt="Case 5"></div>
-            <div class="case-item"><img src="案例1.jpg" alt="Case 1"></div>
-            <div class="case-item"><img src="案例2.jpg" alt="Case 2"></div>
-            <div class="case-item"><img src="案例3.jpg" alt="Case 3"></div>
-            <div class="case-item"><img src="案例4.jpg" alt="Case 4"></div>
-            <div class="case-item"><img src="案例5.jpg" alt="Case 5"></div>
+            <div class="case-item"><img src="../案例1.jpg" alt="Case 1"></div>
+            <div class="case-item"><img src="../案例2.jpg" alt="Case 2"></div>
+            <div class="case-item"><img src="../案例3.jpg" alt="Case 3"></div>
+            <div class="case-item"><img src="../案例4.jpg" alt="Case 4"></div>
+            <div class="case-item"><img src="../案例5.jpg" alt="Case 5"></div>
+            <div class="case-item"><img src="../案例1.jpg" alt="Case 1"></div>
+            <div class="case-item"><img src="../案例2.jpg" alt="Case 2"></div>
+            <div class="case-item"><img src="../案例3.jpg" alt="Case 3"></div>
+            <div class="case-item"><img src="../案例4.jpg" alt="Case 4"></div>
+            <div class="case-item"><img src="../案例5.jpg" alt="Case 5"></div>
           </div>
         </div>
         <div class="cases-desc">
@@ -670,40 +670,40 @@
         <div class="footer-col">
           <h4>Jilin Haimier</h4>
           <ul>
-            <li><a href="haimier.top/english/">Home</a></li>
-            <li><a href="haimier.top/english/announcementList">Announcements</a></li>
-            <li><a href="haimier.top/english/partners">Partners</a></li>
-            <li><a href="haimier.top/english/download">Download</a></li>
-            <li><a href="haimier.top/english/about">About</a></li>
+            <li><a href="/english/">Home</a></li>
+            <li><a href="/english/announcementList">Announcements</a></li>
+            <li><a href="/english/partners">Partners</a></li>
+            <li><a href="/english/download">Download</a></li>
+            <li><a href="/english/about">About</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Business</h4>
           <ul>
-            <li><a href="#">Intellectual Property Services</a></li>
-            <li><a href="#">Original Production</a></li>
-            <li><a href="#">Office Services</a></li>
+            <li><a href="/english/#">Intellectual Property Services</a></li>
+            <li><a href="/english/#">Original Production</a></li>
+            <li><a href="/english/#">Office Services</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Contact</h4>
           <ul>
             <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">Xianyu Store</a></li>
-            <li><a href="#">Customer WeChat</a></li>
+            <li><a href="/english/#">Customer WeChat</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Follow</h4>
           <ul>
-            <li><a href="#">WeChat Official Account</a></li>
-            <li><a href="#">Weibo</a></li>
+            <li><a href="/english/#">WeChat Official Account</a></li>
+            <li><a href="/english/#">Weibo</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-logo-wrap">
         <div class="footer-logo">
-          <img src="信科门头.png" alt="Jilin Haimier Information Technology Co., Ltd.">
+          <img src="../信科门头.png" alt="Jilin Haimier Information Technology Co., Ltd.">
         </div>
       </div>
     </div>
@@ -716,9 +716,9 @@
       </button>
 
       <div class="lang-links">
-        <a href="haimier.top/english" class="current">English</a>
-        <a href="haimier.top/">中文</a>
-        <a href="haimier.top/traditional">繁體中文</a>
+        <a href="/english" class="current">English</a>
+        <a href="#">中文</a>
+        <a href="/traditional">繁體中文</a>
       </div>
     </div>
 
