@@ -14,13 +14,13 @@
     :root {
       --primary: #FBC500;
       --bg: #ffffff;
-      --bg-alt: #f7f7f7;
+      --bg-alt: #ffffff;              /* 与 bg 一致，取消板块底色差 */
       --text: #1e1e1e;
       --text-muted: #555555;
       --card-bg: #f8f8f8;
       --card-border: #e6e6e6;
-      --section-glow: rgba(251, 197, 0, 0.10);
-      --section-glow-2: rgba(251, 197, 0, 0.05);
+      --page-glow: rgba(251, 197, 0, 0.08);   /* 整页统一光晕 */
+      --page-glow-2: rgba(251, 197, 0, 0.04);
       --nav-bg: rgba(255, 255, 255, 0.92);
       --footer-bg: #1a1a1a;
       --footer-text: #cccccc;
@@ -29,16 +29,16 @@
       --btn-text: #1e1e1e;
     }
 
-    /* ===== 暗色：统一底色，光晕极淡，消除割裂 ===== */
+    /* ===== 暗色：统一底色，整页连续光晕 ===== */
     html.dark {
       --bg: #0a0a0a;
-      --bg-alt: #0a0a0a;          /* 与 bg 一致，去掉奇偶跳变 */
+      --bg-alt: #0a0a0a;              /* 与 bg 一致 */
       --text: #f5f5f5;
       --text-muted: rgba(255, 255, 255, 0.55);
       --card-bg: rgba(255, 255, 255, 0.02);
       --card-border: rgba(251, 197, 0, 0.10);
-      --section-glow: rgba(251, 197, 0, 0.10);   /* 大幅降低光晕强度 */
-      --section-glow-2: rgba(251, 197, 0, 0.04);
+      --page-glow: rgba(251, 197, 0, 0.10);   /* 暗色下整页光晕也保持克制 */
+      --page-glow-2: rgba(251, 197, 0, 0.04);
       --nav-bg: rgba(10, 10, 10, 0.92);
       --footer-bg: #050505;
       --footer-text: rgba(255, 255, 255, 0.45);
@@ -54,6 +54,20 @@
       transition: background-color 0.4s, color 0.4s;
       line-height: 1.6;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 整页唯一背景光晕层：fixed，滚动时连续不割裂 */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 20%, var(--page-glow) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, var(--page-glow-2) 0%, transparent 50%);
+      transition: background 0.4s;
     }
 
     .slide-up {
@@ -63,7 +77,7 @@
     }
     .slide-up.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== 一屏一模块 ===== */
+    /* ===== 一屏一模块（背景透明，让整页光晕透出） ===== */
     .section-full {
       min-height: 100vh;
       display: flex;
@@ -73,23 +87,9 @@
       padding: 6rem 2rem 4rem;
       position: relative;
       overflow: hidden;
-      transition: background 0.4s;
+      background: transparent;
+      z-index: 1;
     }
-
-    .section-full::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 25% 35%, var(--section-glow) 0%, transparent 55%),
-        radial-gradient(ellipse at 80% 75%, var(--section-glow-2) 0%, transparent 50%);
-      transition: background 0.4s;
-    }
-    /* 奇偶底色：浅色保持交替，暗色统一为同一色（由变量控制） */
-    .section-full:nth-of-type(even) { background: var(--bg-alt); }
-    .section-full:nth-of-type(odd) { background: var(--bg); }
 
     .content-inner {
       width: 100%;
@@ -109,17 +109,9 @@
       padding: 6rem 2rem 4rem;
       perspective: 1200px;
       overflow: hidden;
-      background: var(--bg);
+      background: transparent;
       position: relative;
-    }
-    .hero-section::before {
-      content: '';
-      position: absolute; inset: 0; z-index: 0;
-      background:
-        radial-gradient(ellipse at 30% 40%, var(--section-glow) 0%, transparent 60%),
-        radial-gradient(ellipse at 75% 65%, var(--section-glow-2) 0%, transparent 55%);
-      pointer-events: none;
-      transition: background 0.4s;
+      z-index: 1;
     }
 
     .hero-image-wrap {
@@ -177,25 +169,52 @@
       backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(0,0,0,0.08);
       z-index: 9999; transition: background 0.4s;
     }
-    /* 1:1 正方形 logo 容器（放大） */
-    .logo-container {
-      background-color: #ffffff;
-      width: 72px;
-      height: 72px;
-      border-radius: 14px;
+
+    /* ===== Logo Area（左上角品牌区域）===== */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #ffffff;
+      padding: 0.4rem 1rem 0.4rem 0.5rem;
+      border-radius: 16px;
       box-shadow: var(--shadow);
+      flex-shrink: 0;
+      height: 72px;
+    }
+    .logo-area .logo-img {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
-      flex-shrink: 0;
     }
-    .logo-container img {
+    .logo-area .logo-img img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
     }
+    .logo-area .logo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .logo-area .logo-text .name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1e1e1e;
+      letter-spacing: 1px;
+    }
+    .logo-area .logo-text .sub {
+      font-size: 0.7rem;
+      color: #666666;
+      letter-spacing: 2px;
+    }
+
     .nav-links { display: flex; gap: 1.8rem; align-items: center; }
     .nav-links a {
       text-decoration: none; color: var(--text); font-weight: 500; font-size: 1rem;
@@ -346,6 +365,7 @@
       background: var(--footer-bg); color: var(--footer-text);
       padding: 3rem 2rem 2rem; border-top: 4px solid var(--primary);
       transition: background 0.4s, color 0.4s;
+      position: relative; z-index: 2;
     }
 
     .footer-main {
@@ -421,6 +441,10 @@
       .footer-logo-wrap { justify-content: center; width: 100%; }
       .footer-logo img { max-width: 280px; }
       .hero-slogan { font-size: 1.8rem; letter-spacing: 3px; }
+      .logo-area { height: 64px; padding: 0.3rem 0.8rem 0.3rem 0.4rem; }
+      .logo-area .logo-img { width: 48px; height: 48px; }
+      .logo-area .logo-text .name { font-size: 1rem; }
+      .logo-area .logo-text .sub { font-size: 0.62rem; letter-spacing: 1px; }
     }
     @media (max-width: 576px) {
       .section-full, .hero-section { padding: 5rem 1.2rem 3rem; }
@@ -429,15 +453,25 @@
       .final-cta h2 { font-size: 2rem; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-actions { justify-content: center; }
-      .logo-container { width: 60px; height: 60px; border-radius: 12px; }
+      .logo-area { height: 56px; }
+      .logo-area .logo-img { width: 42px; height: 42px; }
+      .logo-area .logo-text .name { font-size: 0.9rem; }
+      .logo-area .logo-text .sub { font-size: 0.56rem; letter-spacing: 0.5px; }
     }
   </style>
 </head>
 <body>
 
   <nav class="navbar">
-    <div class="logo-container">
-      <img src="信科门头.png" alt="吉林海米尔信科logo">
+    <!-- Logo Area：左侧 logo 图 + 右侧两行公司名 -->
+    <div class="logo-area">
+      <div class="logo-img">
+        <img src="信科门头.png" alt="吉林海米尔信科logo">
+      </div>
+      <div class="logo-text">
+        <span class="name">吉林海米尔</span>
+        <span class="sub">信息科技有限公司</span>
+      </div>
     </div>
     <div class="nav-links">
       <a href="haimier.top/">首页</a>
@@ -557,7 +591,6 @@
   <!-- ===== 页脚 ===== -->
   <footer class="mega-footer">
     <div class="footer-main">
-      <!-- 左侧：四列链接 -->
       <div class="footer-grid">
         <div class="footer-col">
           <h4>吉林海米尔</h4>
@@ -570,30 +603,21 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>业务</h4>
-          <ul>
-            <li><a href="#">知识产权服务</a></li>
-            <li><a href="#">原创制作</a></li>
-            <li><a href="#">办公服务</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
           <h4>联系</h4>
           <ul>
             <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
-            <li><a href="#">客服微信</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>关注</h4>
           <ul>
-            <li><a href="#">微信公众号</a></li>
-            <li><a href="#">微博</a></li>
+            <li><a href="#">抖音</a></li>
+            <li><a href="#">快手</a></li>
+            <li><a href="">小红书<</a></li>
           </ul>
         </div>
       </div>
 
-      <!-- 右侧：门头 logo -->
       <div class="footer-logo-wrap">
         <div class="footer-logo">
           <img src="信科门头.png" alt="吉林海米尔信息科技有限公司">
@@ -622,7 +646,6 @@
 
   <script>
     (function() {
-      /* ---------- 滑动进入 ---------- */
       const slideElements = document.querySelectorAll('.slide-up');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -633,7 +656,6 @@
       }, { threshold: 0.15 });
       slideElements.forEach(el => observer.observe(el));
 
-      /* ---------- 暗色模式（黑黄交替） ---------- */
       const themeToggle = document.getElementById('themeToggle');
       const themeIcon = document.getElementById('themeIcon');
       let isDark = localStorage.getItem('theme') === 'dark';
