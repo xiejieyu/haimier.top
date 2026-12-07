@@ -30,6 +30,9 @@
       --nav-btn-border: rgba(0, 0, 0, 0.10);
       --nav-btn-text: #1e1e1e;
       --nav-btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --backtop-bg: #ffffff;
+      --backtop-border: rgba(0, 0, 0, 0.10);
+      --backtop-text: #1e1e1e;
     }
 
     /* ===== 暗色 ===== */
@@ -51,6 +54,9 @@
       --nav-btn-border: rgba(251, 197, 0, 0.15);
       --nav-btn-text: #f5f5f5;
       --nav-btn-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      --backtop-bg: rgba(255, 255, 255, 0.06);
+      --backtop-border: rgba(251, 197, 0, 0.15);
+      --backtop-text: #f5f5f5;
     }
 
     body {
@@ -61,7 +67,6 @@
       line-height: 1.6;
       overflow-x: hidden;
       position: relative;
-      /* 为 fixed 页眉留出空间 */
       padding-top: 70px;
     }
 
@@ -84,7 +89,7 @@
     }
     .slide-up.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== 页眉：fixed 固定，不随页面滚动，导航居中 ===== */
+    /* ===== 页眉：fixed 固定，导航居中 ===== */
     .header {
       position: fixed;
       top: 0;
@@ -98,7 +103,7 @@
       justify-content: center;
       padding: 0 2rem;
       transition: background 0.4s;
-      pointer-events: none;          /* 空白区域不拦截点击 */
+      pointer-events: none;
     }
     .header .nav-links { pointer-events: auto; }
 
@@ -131,6 +136,45 @@
       border-color: var(--primary);
       transform: translateY(-2px);
       box-shadow: 0 8px 18px rgba(251, 197, 0, 0.25);
+    }
+
+    /* ===== 一键回到顶端按钮 ===== */
+    .back-to-top {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 99999;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--backtop-bg);
+      border: 1px solid var(--backtop-border);
+      color: var(--backtop-text);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: opacity 0.3s ease, transform 0.3s ease, background 0.25s, border 0.25s, color 0.25s;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      background: var(--primary);
+      color: #1e1e1e;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .back-to-top svg {
+      width: 22px;
+      height: 22px;
+      display: block;
     }
 
     /* ===== 一屏一模块 ===== */
@@ -463,6 +507,7 @@
       .header { height: auto; min-height: 60px; padding: 0.6rem 1rem; }
       .nav-links { gap: 0.45rem; flex-wrap: wrap; justify-content: center; width: 100%; }
       .nav-links a { padding: 0.4rem 0.8rem; font-size: 0.76rem; border-radius: 9px; }
+      .back-to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
     }
     @media (max-width: 480px) {
       body { padding-top: 56px; }
@@ -473,15 +518,16 @@
       .final-cta h2 { font-size: 2rem; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-actions { justify-content: center; }
+      .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== 页眉：fixed 固定，导航模块不随页面滚动 ===== -->
+  <!-- ===== 页眉：fixed 固定，导航居中 ===== -->
   <header class="header">
     <nav class="nav-links">
-      <a href="haimier.top/">首页</a>
+      <a href="haimier.top/haimier.top">首页</a>
       <a href="haimier.top/announcementList">公告</a>
       <a href="haimier.top/translate">合作伙伴</a>
       <a href="haimier.top/download">下载</a>
@@ -608,7 +654,7 @@
         <div class="footer-col">
           <h4>吉林海米尔</h4>
           <ul>
-            <li><a href="haimier.top/">首页</a></li>
+            <li><a href="haimier.top/haimier.top">首页</a></li>
             <li><a href="haimier.top/announcementList">公告</a></li>
             <li><a href="haimier.top/translate">合作伙伴</a></li>
             <li><a href="haimier.top/download">下载</a></li>
@@ -665,8 +711,17 @@
     </div>
   </footer>
 
+  <!-- ===== 一键回到顶端按钮 ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="回到顶端" title="回到顶端">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
   <script>
     (function() {
+      /* ---------- 滑动进入 ---------- */
       const slideElements = document.querySelectorAll('.slide-up');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -677,6 +732,7 @@
       }, { threshold: 0.15 });
       slideElements.forEach(el => observer.observe(el));
 
+      /* ---------- 暗色模式 ---------- */
       const themeToggle = document.getElementById('themeToggle');
       const themeIcon = document.getElementById('themeIcon');
       let isDark = localStorage.getItem('theme') === 'dark';
@@ -700,6 +756,24 @@
         isDark = !isDark;
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
         applyTheme();
+      });
+
+      /* ---------- 一键回到顶端 ---------- */
+      const backToTop = document.getElementById('backToTop');
+
+      function toggleBackToTop() {
+        if (window.scrollY > 400) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      }
+
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     })();
   </script>
