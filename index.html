@@ -1,1100 +1,1749 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>海米尔文化 · 无限可能</title>
-    <!-- 强制升级所有HTTP请求为HTTPS -->
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <!-- 预加载资源（使用相对路径，自动跟随协议） -->
-    <link rel="preload" href="以年少之心敬未来无限可能.png" as="image">
-    <link rel="preload" href="新LOGO.png" as="image">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <style>
-        /* ===== 全局重置 ===== */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: "SF Pro Display", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-            overflow-x: hidden;
-            background: #0a0a0a;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO 优化：包含可搜索名称 -->
+  <meta name="keywords" content="吉林海米尔,海米尔信科,吉林海米尔信息科技有限公司,吉林海米尔信科,海米尔,hmic">
+  <meta name="description" content="吉林海米尔信息科技有限公司 - 与创作者同行，让创作有迹可循。知识产权服务、原创制作、办公服务。">
+  <!-- 标签页图标 (白底logo) -->
+  <link rel="icon" type="image/x-icon" href="海米尔信科白底logo_256x256.ico">
+  <!-- 最简朴的标题命名 -->
+  <title>吉林海米尔 - 与创作者同行</title>
+  <style>
+    /* ========== 全局重置 & 主题变量 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        /* ===== 每个全屏章节 ===== */
-        .section {
-            min-height: 100vh;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 60px 5%;
-            position: relative;
-            overflow: hidden;
-            will-change: transform, opacity;
-        }
+    :root {
+      --primary: #FBC500;
+      --bg: #ffffff;
+      --text: #1e1e1e;
+      --card-bg: #f8f8f8;
+      --border: #e0e0e0;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --footer-bg: #1a1a1a;
+      --footer-text: #cccccc;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
 
-        .section-inner {
-            width: 100%;
-            max-width: 1280px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
+    body.dark {
+      --bg: #121212;
+      --text: #f0f0f0;
+      --card-bg: #1e1e1e;
+      --border: #333333;
+      --nav-bg: rgba(18, 18, 18, 0.92);
+      --footer-bg: #0a0a0a;
+      --footer-text: #aaaaaa;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
 
-        /* ===== 视差背景层 ===== */
-        .section-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            will-change: transform, opacity;
-            transition: transform 0.1s linear;
-        }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.3s, color 0.3s;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-        /* ===== 第1屏：Hero ===== */
-        #hero {
-            background: #0a0a0a;
-            min-height: 100vh;
-        }
-        #hero .section-bg {
-            background: radial-gradient(ellipse at 30% 40%, #1a1200 0%, #0a0a0a 70%);
-        }
-        #hero .section-bg .glow-orbs {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-        #hero .section-bg .glow-orbs .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.4;
-            animation: orbFloat 8s ease-in-out infinite alternate;
-        }
-        #hero .section-bg .glow-orbs .orb:nth-child(1) {
-            width: 600px;
-            height: 600px;
-            background: #FBC500;
-            top: -100px;
-            right: -100px;
-            animation-delay: 0s;
-        }
-        #hero .section-bg .glow-orbs .orb:nth-child(2) {
-            width: 400px;
-            height: 400px;
-            background: #f5a623;
-            bottom: -50px;
-            left: -50px;
-            animation-delay: -3s;
-            opacity: 0.25;
-        }
-        @keyframes orbFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, -30px) scale(1.1); }
-        }
+    /* ========== 向上滑动进入特效 (全局) ========== */
+    .slide-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
 
-        #hero .section-inner {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            min-height: 80vh;
-            position: relative;
-            z-index: 2;
-        }
+    .slide-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        /* Hero区域：LOGO + 标题 + 图片 */
-        #hero .hero-badge {
-            display: inline-block;
-            background: rgba(251, 197, 0, 0.12);
-            color: #FBC500;
-            padding: 6px 28px;
-            border-radius: 60px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            border: 1px solid rgba(251, 197, 0, 0.1);
-            backdrop-filter: blur(8px);
-        }
-        #hero .hero-logo {
-            max-width: 300px;
-            width: 30%;
-            margin-bottom: 16px;
-            filter: drop-shadow(0 0 40px rgba(251, 197, 0, 0.15));
-            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        #hero .hero-logo:hover {
-            transform: scale(1.04);
-        }
-        #hero .hero-logo img {
-            width: 100%;
-            display: block;
-        }
-        #hero .hero-slogan {
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 2px;
-            margin-bottom: 6px;
-        }
-        #hero .hero-slogan .gold {
-            background: linear-gradient(135deg, #FBC500, #f5a623);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        #hero .hero-sub {
-            font-size: clamp(0.9rem, 1.5vw, 1.2rem);
-            color: rgba(255,255,255,0.4);
-            letter-spacing: 3px;
-            font-weight: 300;
-            margin-bottom: 24px;
-        }
+    /* ========== 门头3D入场 ========== */
+    .hero-3d {
+      perspective: 1200px;
+      overflow: hidden;
+      background: var(--bg);
+    }
 
-        #hero .hero-image-wrap {
-            max-width: 760px;
-            width: 94%;
-            border-radius: 32px;
-            overflow: hidden;
-            background: transparent !important;
-            box-shadow: 0 60px 120px -40px rgba(251, 197, 0, 0.15), 0 0 80px rgba(251, 197, 0, 0.05);
-            transform: perspective(1000px) rotateX(2deg);
-            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        #hero .hero-image-wrap:hover {
-            transform: perspective(1000px) rotateX(0deg) scale(1.01);
-        }
-        #hero .hero-image-wrap img {
-            width: 100%;
-            display: block;
-            border-radius: 32px;
-            background: transparent !important;
-        }
+    .hero-image {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: cover;
+      display: block;
+      transform-origin: center bottom;
+      transform: rotateX(90deg);
+      animation: enter3D 1.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+      opacity: 0;
+      border-bottom: 4px solid var(--primary);
+    }
 
-        /* ===== 第2屏：视频 ===== */
-        #video-section {
-            background: #0f0f0f;
-        }
-        #video-section .section-bg {
-            background: radial-gradient(ellipse at 70% 50%, #1a1200 0%, #0a0a0a 80%);
-        }
-        #video-section .section-bg .line-pattern {
-            position: absolute;
-            inset: 0;
-            background-image: 
-                linear-gradient(rgba(251, 197, 0, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(251, 197, 0, 0.02) 1px, transparent 1px);
-            background-size: 60px 60px;
-        }
-        .video-container {
-            background: rgba(255,255,255,0.03);
-            backdrop-filter: blur(20px);
-            border-radius: 32px;
-            overflow: hidden;
-            border: 1px solid rgba(251, 197, 0, 0.08);
-            box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8);
-        }
-        .video-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px 28px;
-            background: rgba(0,0,0,0.6);
-            border-bottom: 2px solid rgba(251, 197, 0, 0.2);
-        }
-        .video-header .title { font-weight: 700; color: #FBC500; letter-spacing: 2px; }
-        .video-header .hint { margin-left: auto; color: rgba(255,255,255,0.3); font-size: 0.8rem; letter-spacing: 1px; }
-        .video-footer {
-            padding: 14px 28px;
-            border-top: 1px solid rgba(255,255,255,0.03);
-            color: rgba(255,255,255,0.4);
-            font-size: 0.85rem;
-        }
-        .video-footer a { color: #FBC500; text-decoration: none; opacity: 0.6; transition: 0.3s; }
-        .video-footer a:hover { opacity: 1; }
+    @keyframes enter3D {
+      0% {
+        transform: rotateX(90deg);
+        opacity: 0;
+      }
+      60% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: rotateX(0deg);
+        opacity: 1;
+      }
+    }
 
-        /* ===== 第3屏：公告 ===== */
-        #announcement-section {
-            background: #0a0a0a;
-        }
-        #announcement-section .section-bg {
-            background: radial-gradient(ellipse at 30% 80%, #1a1200 0%, #0a0a0a 70%);
-        }
-        #announcement-section .section-bg .gold-ring {
-            position: absolute;
-            width: 800px;
-            height: 800px;
-            border-radius: 50%;
-            border: 1px solid rgba(251, 197, 0, 0.03);
-            top: -200px;
-            right: -200px;
-            animation: ringPulse 10s ease-in-out infinite;
-        }
-        #announcement-section .section-bg .gold-ring:nth-child(2) {
-            width: 600px;
-            height: 600px;
-            bottom: -150px;
-            left: -150px;
-            top: auto;
-            right: auto;
-            animation-delay: -5s;
-        }
-        @keyframes ringPulse {
-            0%, 100% { transform: scale(1); opacity: 0.3; }
-            50% { transform: scale(1.05); opacity: 0.6; }
-        }
+    /* 门头下方文字（图片加载后出现） */
+    .hero-slogan {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--text);
+      margin: 2rem 0 3rem;
+      opacity: 0;
+      animation: fadeInSlogan 1.2s ease 1.8s forwards;
+    }
 
-        .notice-board {
-            background: rgba(255,255,255,0.02);
-            backdrop-filter: blur(20px);
-            border-radius: 32px;
-            border: 1px solid rgba(251, 197, 0, 0.06);
-            overflow: hidden;
-            box-shadow: 0 40px 80px -30px rgba(0,0,0,0.6);
-        }
-        .notice-header {
-            padding: 18px 32px;
-            border-bottom: 1px solid rgba(251, 197, 0, 0.06);
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            background: rgba(251, 197, 0, 0.03);
-        }
-        .notice-icon {
-            background: #FBC500;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            color: #0a0a0a;
-            box-shadow: 0 0 40px rgba(251, 197, 0, 0.15);
-        }
-        .notice-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
-        .notice-list { padding: 8px 24px 16px 32px; }
-        .notice-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 18px;
-            padding: 16px 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-            transition: 0.4s;
-            border-radius: 16px;
-        }
-        .notice-item:last-child { border-bottom: none; }
-        .notice-item:hover { background: rgba(251, 197, 0, 0.04); transform: translateX(6px); }
-        .notice-badge {
-            background: #FBC500;
-            color: #0a0a0a;
-            font-size: 0.6rem;
-            font-weight: 700;
-            padding: 4px 14px;
-            border-radius: 40px;
-            white-space: nowrap;
-        }
-        .notice-content a {
-            color: rgba(255,255,255,0.85);
-            text-decoration: none;
-            font-weight: 500;
-            border-bottom: 1px solid transparent;
-            transition: 0.3s;
-        }
-        .notice-content a:hover { border-bottom-color: #FBC500; color: #FBC500; }
-        .notice-date { font-size: 0.8rem; color: rgba(255,255,255,0.3); margin-top: 4px; }
-        .notice-more-link { padding: 12px 32px 20px; text-align: right; }
-        .notice-more {
-            background: rgba(251, 197, 0, 0.05);
-            padding: 8px 28px;
-            border-radius: 40px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.4s;
-            border: 1px solid rgba(251, 197, 0, 0.1);
-            color: #FBC500;
-        }
-        .notice-more:hover {
-            background: #FBC500;
-            color: #0a0a0a;
-            box-shadow: 0 8px 40px rgba(251, 197, 0, 0.2);
-            transform: translateY(-2px);
-        }
+    @keyframes fadeInSlogan {
+      to {
+        opacity: 1;
+      }
+    }
 
-        /* ===== 第4屏：文章墙 ===== */
-        #articles-section {
-            background: #0f0f0f;
-        }
-        #articles-section .section-bg {
-            background: radial-gradient(ellipse at 60% 40%, #1a1200 0%, #0a0a0a 80%);
-        }
-        .section-label {
-            font-size: 0.7rem;
-            color: #FBC500;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            font-weight: 600;
-            margin-bottom: 8px;
-            opacity: 0.5;
-        }
-        .section-headline {
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            font-weight: 700;
-            margin-bottom: 30px;
-            color: #fff;
-        }
-        .article-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-        .article-card {
-            background: rgba(255,255,255,0.02);
-            backdrop-filter: blur(12px);
-            border-radius: 24px;
-            padding: 24px 28px;
-            border: 1px solid rgba(251, 197, 0, 0.04);
-            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            text-decoration: none;
-            color: #fff;
-        }
-        .article-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(251, 197, 0, 0.15);
-            box-shadow: 0 40px 80px -20px rgba(251, 197, 0, 0.04);
-        }
-        .article-card .article-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: rgba(255,255,255,0.85);
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
-        .article-card .article-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.25);
-            border-top: 1px solid rgba(255,255,255,0.03);
-            padding-top: 12px;
-        }
-        .article-more-wrap {
-            text-align: right;
-            margin-top: 28px;
-        }
-        .article-more {
-            background: rgba(251, 197, 0, 0.05);
-            padding: 10px 32px;
-            border-radius: 40px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.4s;
-            border: 1px solid rgba(251, 197, 0, 0.1);
-            color: #FBC500;
-            display: inline-block;
-        }
-        .article-more:hover {
-            background: #FBC500;
-            color: #0a0a0a;
-            box-shadow: 0 8px 40px rgba(251, 197, 0, 0.2);
-            transform: translateY(-2px);
-        }
+    /* ========== 悬浮导航栏 ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 2rem;
+      background: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      z-index: 9999;
+      transition: background 0.3s;
+    }
 
-      /* ===== 第5屏：合作伙伴 ===== */
-#partners-section {
-    background: #0a0a0a;
-}
-#partners-section .section-bg {
-    background: radial-gradient(ellipse at 50% 50%, #1a1200 0%, #0a0a0a 80%);
-}
-.partners-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 40px;
-    margin-top: 20px;
-}
-.partner-card {
-    background: rgba(255,255,255,0.02);
-    backdrop-filter: blur(12px);
-    border-radius: 28px;
-    padding: 36px 20px;
-    text-align: center;
-    border: 1px solid rgba(251, 197, 0, 0.04);
-    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
-    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 180px;
-}
-.partner-card:hover {
-    transform: translateY(-10px) scale(1.01);
-    border-color: rgba(251, 197, 0, 0.15);
-    box-shadow: 0 40px 80px -20px rgba(251, 197, 0, 0.04);
-}
-.partner-card img {
-    width: 100%;
-    max-width: 240px;
-    height: auto;
-    max-height: 100px;
-    object-fit: contain;
-    filter: brightness(0.7) saturate(0.5);
-    transition: all 0.5s;
-}
-.partner-card:hover img {
-    filter: brightness(1) saturate(1);
-    transform: scale(1.05);
-}
-.partner-card .partner-name {
-    color: rgba(255,255,255,0.3);
-    font-size: 0.8rem;
-    margin-top: 12px;
-    letter-spacing: 2px;
-    transition: color 0.4s;
-}
-.partner-card:hover .partner-name {
-    color: rgba(255,255,255,0.6);
-}
+    .logo-container {
+      background-color: #ffffff; /* logo背景白色 */
+      padding: 0.4rem 1rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      height: 56px;
+    }
 
-        /* ===== 第6屏：作品 ===== */
-        #works-section {
-            background: #0f0f0f;
-        }
-        #works-section .section-bg {
-            background: radial-gradient(ellipse at 50% 30%, #1a1200 0%, #0a0a0a 80%);
-        }
-        .works-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-        .works-grid a {
-            background: rgba(255,255,255,0.02);
-            backdrop-filter: blur(12px);
-            border-radius: 28px;
-            overflow: hidden;
-            border: 1px solid rgba(251, 197, 0, 0.05);
-            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            text-decoration: none;
-            color: #fff;
-            transform: perspective(800px) rotateX(0deg);
-        }
-        .works-grid a:hover {
-            transform: perspective(800px) rotateX(2deg) translateY(-16px) scale(1.01);
-            box-shadow: 0 40px 80px -20px rgba(251, 197, 0, 0.08);
-            border-color: rgba(251, 197, 0, 0.2);
-        }
-        .works-grid img {
-            width: 100%;
-            aspect-ratio: 16/9;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.8s;
-        }
-        .works-grid a:hover img { transform: scale(1.04); }
-        .works-grid .desc {
-            padding: 18px 20px;
-            font-weight: 600;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.03);
-            color: rgba(255,255,255,0.7);
-        }
+    .logo-container img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
 
-        /* ===== 第7屏：吉祥物 ===== */
-        #team-section {
-            background: #0a0a0a;
-        }
-        #team-section .section-bg {
-            background: radial-gradient(ellipse at 60% 60%, #1a1200 0%, #0a0a0a 80%);
-        }
-        .mascot-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 30px;
-        }
-        .mascot-card {
-            background: rgba(255,255,255,0.02);
-            backdrop-filter: blur(12px);
-            border-radius: 32px;
-            padding: 40px 24px 32px;
-            text-align: center;
-            border: 1px solid rgba(251, 197, 0, 0.04);
-            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        .mascot-card:hover {
-            transform: translateY(-12px);
-            border-color: rgba(251, 197, 0, 0.15);
-            box-shadow: 0 40px 80px -20px rgba(251, 197, 0, 0.04);
-        }
-        .mascot-card img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid rgba(251, 197, 0, 0.15);
-            margin-bottom: 16px;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-            transition: transform 0.6s, border-color 0.6s;
-        }
-        .mascot-card:hover img { transform: scale(1.04) rotate(-2deg); border-color: #FBC500; }
-        .mascot-card h4 { font-size: 1.3rem; margin-bottom: 6px; color: #fff; }
-        .mascot-card p { color: rgba(255,255,255,0.4); font-size: 0.9rem; line-height: 1.7; }
-        .mascot-card p strong { color: rgba(255,255,255,0.6); }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
 
-        /* ===== 第8屏：关于 ===== */
-        #about-section {
-            background: #0f0f0f;
-        }
-        #about-section .section-bg {
-            background: radial-gradient(ellipse at 40% 50%, #1a1200 0%, #0a0a0a 80%);
-        }
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-        @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
-        .about-card {
-            background: rgba(255,255,255,0.02);
-            backdrop-filter: blur(12px);
-            border-radius: 32px;
-            padding: 36px 32px;
-            border: 1px solid rgba(251, 197, 0, 0.04);
-            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
-            transition: all 0.6s;
-        }
-        .about-card:hover { border-color: rgba(251, 197, 0, 0.08); }
-        .about-card h3 { color: #fff; }
-        .about-card p { color: rgba(255,255,255,0.5); margin-bottom: 12px; line-height: 1.9; }
-        .about-card a { color: #FBC500; text-decoration: none; opacity: 0.6; transition: 0.3s; }
-        .about-card a:hover { opacity: 1; }
-        .gold-text { color: #FBC500; font-weight: 600; font-size: 1.05rem; margin-top: 16px; display: block; opacity: 0.7; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+      position: relative;
+    }
 
-        /* ===== 底部备案 ===== */
-        .footer-beian {
-            background: #050505;
-            padding: 32px 5% 28px;
-            text-align: center;
-            border-top: 1px solid rgba(251, 197, 0, 0.06);
-        }
-        .footer-beian .beian-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 24px 40px;
-        }
-        .footer-beian .copyright {
-            color: rgba(255,255,255,0.2);
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-        }
-        .footer-beian .beian-link {
-            color: rgba(255,255,255,0.15);
-            text-decoration: none;
-            font-size: 0.75rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.3s;
-            letter-spacing: 0.5px;
-        }
-        .footer-beian .beian-link:hover {
-            color: #FBC500;
-        }
-        .footer-beian .beian-link img {
-            width: 18px;
-            height: 18px;
-            opacity: 0.3;
-            transition: opacity 0.3s;
-        }
-        .footer-beian .beian-link:hover img {
-            opacity: 1;
-        }
-        .footer-beian .divider {
-            color: rgba(255,255,255,0.06);
-            font-size: 0.75rem;
-        }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
 
-        /* ===== 右侧导航 ===== */
-        .nav-dots {
-            position: fixed;
-            right: 30px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 999;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-        .nav-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.05);
-            cursor: pointer;
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-            position: relative;
-        }
-        .nav-dot:hover { transform: scale(1.4); background: rgba(251, 197, 0, 0.3); }
-        .nav-dot.active {
-            background: #FBC500;
-            border-color: #FBC500;
-            box-shadow: 0 0 30px rgba(251, 197, 0, 0.2);
-            transform: scale(1.3);
-        }
-        .nav-dot .tooltip {
-            position: absolute;
-            right: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(8px);
-            color: rgba(255,255,255,0.6);
-            padding: 4px 16px;
-            border-radius: 20px;
-            font-size: 0.65rem;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s;
-            border: 1px solid rgba(255,255,255,0.03);
-        }
-        .nav-dot:hover .tooltip { opacity: 1; }
+    .nav-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
 
-        /* ===== 主题切换 ===== */
-        .theme-fab {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 9999;
-            background: rgba(255,255,255,0.03);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 60px;
-            padding: 10px 24px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.4s;
-            color: rgba(255,255,255,0.5);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
-        .theme-fab:hover { background: #FBC500; color: #0a0a0a; border-color: #FBC500; }
+    .theme-toggle, .lang-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s, border 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
 
-        /* ===== 额外按钮组 (资质公示 & 代理案例) ===== */
-        .action-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 28px;
-        }
-        .action-btn {
-            background: rgba(251, 197, 0, 0.06);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(251, 197, 0, 0.15);
-            padding: 10px 32px;
-            border-radius: 60px;
-            font-weight: 500;
-            color: #FBC500;
-            text-decoration: none;
-            transition: all 0.4s;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .action-btn:hover {
-            background: #FBC500;
-            color: #0a0a0a;
-            box-shadow: 0 8px 40px rgba(251, 197, 0, 0.25);
-            transform: translateY(-3px);
-            border-color: #FBC500;
-        }
+    .theme-toggle:hover, .lang-toggle:hover {
+      background: var(--primary);
+      color: #1e1e1e;
+      border-color: var(--primary);
+    }
 
-        /* ===== 滚动驱动动画 ===== */
-        .section-inner {
-            opacity: 0;
-            transform: translateY(80px) scale(0.96);
-            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
-            will-change: transform, opacity;
-        }
-        .section-inner.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+    /* 移动端菜单按钮(隐藏) */
+    .menu-toggle {
+      display: none;
+    }
 
-        /* ===== 响应式 ===== */
-        @media (max-width: 768px) {
-            .section { padding: 40px 4%; }
-            .nav-dots { right: 14px; gap: 10px; }
-            .nav-dot { width: 8px; height: 8px; }
-            .theme-fab { bottom: 20px; right: 20px; padding: 8px 16px; font-size: 0.75rem; }
-            #hero .hero-image-wrap { width: 100%; }
-            #hero .hero-logo { width: 40%; }
-            .notice-header { padding: 14px 20px; }
-            .notice-list { padding: 8px 12px 12px 20px; }
-            .notice-item { padding: 12px 8px; gap: 12px; }
-            .article-grid { grid-template-columns: 1fr; }
-            .partners-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-            .footer-beian .beian-inner { flex-direction: column; gap: 12px; }
-            .footer-beian .divider { display: none; }
-            .action-bar { flex-direction: column; align-items: center; }
-            .action-btn { width: 80%; justify-content: center; }
-        }
-        @media (max-width: 480px) {
-            .works-grid { grid-template-columns: 1fr; }
-            .mascot-grid { grid-template-columns: 1fr; }
-            .partners-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
-            .partner-card { padding: 24px 12px; min-height: 120px; }
-            .partner-card img { max-width: 100px; max-height: 60px; }
-        }
-    </style>
+    /* ========== 主内容容器 ========== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* ========== 业务板块 ========== */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 60%;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .business-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .business-item {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .business-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .business-text {
+      flex: 1;
+    }
+
+    .business-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .business-text p {
+      font-size: 1.1rem;
+      color: var(--text);
+      opacity: 0.9;
+      line-height: 1.8;
+    }
+
+    .business-image {
+      flex: 1;
+      min-height: 220px;
+      background: var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 1rem;
+      text-align: center;
+      padding: 2rem;
+      border: 2px dashed var(--primary);
+    }
+
+    /* 图片占位符说明（实际图片由设计师提供） */
+    .business-image span {
+      background: var(--bg);
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    /* ========== 店铺板块 ========== */
+    .store-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2.5rem;
+      margin: 4rem 0;
+      box-shadow: var(--shadow);
+    }
+
+    .store-info {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    .store-info h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .store-info p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .store-link {
+      display: inline-block;
+      background: var(--primary);
+      color: #1e1e1e;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .store-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(251, 197, 0, 0.3);
+    }
+
+    .qr-code {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+      background: var(--bg);
+      padding: 1.5rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .qr-code .qr-placeholder {
+      width: 150px;
+      height: 150px;
+      background: var(--border);
+      margin: 0 auto 1rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    /* ========== 吉祥物板块 ========== */
+    .mascot-section {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      margin: 4rem 0;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .mascot-view {
+      flex: 1;
+      border: 4px solid var(--primary);
+      border-radius: 24px;
+      padding: 1rem;
+      background: var(--bg);
+      text-align: center;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .mascot-view .double-view-placeholder {
+      width: 100%;
+      height: 180px;
+      background: var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .mascot-intro {
+      flex: 1;
+    }
+
+    .mascot-intro h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .mascot-intro p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+
+    /* ========== 服务案例滚动 ========== */
+    .cases-section {
+      display: flex;
+      gap: 2rem;
+      margin: 4rem 0;
+      align-items: stretch;
+    }
+
+    .cases-scroll {
+      flex: 3;
+      overflow: hidden;
+      position: relative;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cases-track {
+      display: flex;
+      gap: 1.5rem;
+      animation: scrollLeft 20s linear infinite;
+      width: max-content;
+    }
+
+    .cases-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .case-item {
+      width: 200px;
+      height: 140px;
+      background: var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      border: 1px solid var(--primary);
+    }
+
+    .cases-desc {
+      flex: 1;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cases-desc h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .cases-desc p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    /* ========== 最终版块（自由发挥：品牌口号+联系邀请） ========== */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, #ffd966 100%);
+      border-radius: 48px;
+      padding: 4rem 2rem;
+      margin: 4rem 0 2rem;
+      text-align: center;
+      color: #1e1e1e;
+    }
+
+    .final-cta h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: 2px;
+    }
+
+    .final-cta p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      font-weight: 500;
+    }
+
+    .final-cta .cta-button {
+      display: inline-block;
+      background: #1e1e1e;
+      color: #ffffff;
+      padding: 1rem 3rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: transform 0.2s;
+    }
+
+    .final-cta .cta-button:hover {
+      transform: scale(1.05);
+    }
+
+    /* ========== Mega Footer ========== */
+    .mega-footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 3rem 2rem 2rem;
+      margin-top: 4rem;
+      border-top: 4px solid var(--primary);
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .footer-col h4 {
+      color: #ffffff;
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col ul li a {
+      color: var(--footer-text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid #333;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #888;
+    }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 992px) {
+      .navbar {
+        padding: 0.6rem 1rem;
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-controls {
+        margin-left: auto;
+      }
+      .business-item {
+        flex-direction: column !important;
+        text-align: center;
+      }
+      .store-section, .mascot-section, .cases-section {
+        flex-direction: column;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-slogan {
+        font-size: 1.5rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .final-cta h2 {
+        font-size: 2rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!-- ===== 导航点 ===== -->
-    <nav class="nav-dots" id="navDots">
-        <div class="nav-dot active" data-target="hero"><span class="tooltip">首页</span></div>
-        <div class="nav-dot" data-target="video-section"><span class="tooltip">视频</span></div>
-        <div class="nav-dot" data-target="announcement-section"><span class="tooltip">公告</span></div>
-        <div class="nav-dot" data-target="articles-section"><span class="tooltip">文章</span></div>
-        <div class="nav-dot" data-target="partners-section"><span class="tooltip">伙伴</span></div>
-        <div class="nav-dot" data-target="works-section"><span class="tooltip">作品</span></div>
-        <div class="nav-dot" data-target="team-section"><span class="tooltip">形象</span></div>
-        <div class="nav-dot" data-target="about-section"><span class="tooltip">关于</span></div>
-    </nav>
 
-    <!-- ===== 第1屏：Hero ===== -->
-    <section class="section" id="hero">
-        <div class="section-bg">
-            <div class="glow-orbs">
-                <div class="orb"></div>
-                <div class="orb"></div>
-            </div>
-        </div>
-        <div class="section-inner visible">
-             <div class="hero-logo">
-                <img src="新LOGO.png" alt="海米尔文化">
-            </div>
-            <div class="hero-badge">✦ 让创作有迹可循 ✦</div>
-              <div class="hero-image-wrap">
-                <img src="以年少之心敬未来无限可能.png" alt="海米尔文化">
-            </div>
-            <div class="hero-sub">海米尔文化 · 用创意与内容，重塑数字体验</div>
-            <!-- 新按钮组 -->
-            <div class="action-bar">
-                <a href="https://haimier.top/qualifications" target="_blank" rel="noopener noreferrer" class="action-btn">资质公示</a>
-                <a href="https://thoy.top/case" target="_blank" rel="noopener noreferrer" class="action-btn">代理案例</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 第2屏：视频 ===== -->
-    <section class="section" id="video-section">
-        <div class="section-bg">
-            <div class="line-pattern"></div>
-        </div>
-        <div class="section-inner">
-            <div class="video-container">
-                <div class="video-header">
-                    <span style="font-size:1.4rem;"></span>
-                    <span class="title">官方视频 · 让创作有迹可循</span>
-                    <span class="hint">▶ 点击播放</span>
-                </div>
-                <div style="position:relative; padding-bottom:56.25%; height:0;">
-                    <!-- 使用协议相对URL，自动适配HTTPS -->
-                    <iframe src="//player.bilibili.com/player.html?bvid=BV1qFdGBTEdr&high_quality=1&autoplay=0&danmaku=1" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen loading="lazy"></iframe>
-                </div>
-                <div class="video-footer">
-                    来源：<a href="https://www.bilibili.com/video/BV1qFdGBTEdr/" target="_blank" rel="noopener noreferrer">B站 海米尔文化</a> 
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 第3屏：公告 ===== -->
-    <section class="section" id="announcement-section">
-        <div class="section-bg">
-            <div class="gold-ring"></div>
-            <div class="gold-ring"></div>
-        </div>
-        <div class="section-inner">
-            <div class="notice-board">
-                <div class="notice-header">
-                    <div class="notice-title">最新公告</div>
-                </div>
-                <div class="notice-list">
-                    <div class="notice-item">
-                        <span class="notice-badge">最新</span>
-                        <div class="notice-content">
-                            <div><a href="https://haimier.top/announcementList/E260601001" target="_blank" rel="noopener noreferrer">关于版权免费登记服务的活动公告</a></div>
-                            <div class="notice-date">2026-05-19</div>
-                        </div>
-                    <div class="notice-item">
-                        <span class="notice-badge">普通</span>
-                        <div class="notice-content">
-                            <div><a href="https://haimier.top/announcementList/E260503001" target="_blank" rel="noopener noreferrer">关于海米尔文化更换LOGO的公告</a></div>
-                            <div class="notice-date">2026-05-03</div>
-                        </div>
-                        <div class="notice-list">
-                    <div class="notice-item">
-                        <span class="notice-badge">普通</span>
-                        <div class="notice-content">
-                            <div><a href="https://haimier.top/announcementList/E260424001/" target="_blank" rel="noopener noreferrer">关于海米尔文化于2026年6月1日起停用分支彩蛋页面、并更新网站的公告</a></div>
-                            <div class="notice-date">2026-05-19</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="notice-more-link">
-                    <a href="https://haimier.top/announcementList" target="_blank" rel="noopener noreferrer" class="notice-more">查看更多公告 →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 第4屏：文章墙 ===== -->
-    <section class="section" id="articles-section">
-        <div class="section-bg"></div>
-        <div class="section-inner">
-            <div class="section-label">✦ 品牌动态</div>
-            <h2 class="section-headline">文章墙</h2>
-            <div class="article-grid" id="articleContainer"></div>
-            <div class="article-more-wrap">
-                <a href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer" class="article-more">更多文章 →</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 第5屏：合作伙伴 ===== -->
-    <section class="section" id="partners-section">
-        <div class="section-bg"></div>
-        <div class="section-inner">
-            <div class="section-label">✦ 信任同行</div>
-            <h2 class="section-headline">合作伙伴</h2>
-            <div class="partners-grid">
-                <div class="partner-card">
-                    <img src="logo/白糖阿布.png" alt="白糖阿布" loading="lazy" onerror="this.style.display='none'">
-                    <span class="partner-name">白糖阿布</span>
-                </div>
-                <div class="partner-card">
-                    <img src="logo/吉天行.png" alt="吉天行律所" loading="lazy" onerror="this.style.display='none'">
-                    <span class="partner-name">吉天行律所</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 第6屏：作品 ===== -->
-    <section class="section" id="works-section">
-        <div class="section-bg"></div>
-        <div class="section-inner">
-            <div class="section-label">✦ 作品展示</div>
-            <h2 class="section-headline">代表作品</h2>
-            <div class="works-grid" id="worksContainer"></div>
-        </div>
-    </section>
-
-    <!-- ===== 第7屏：吉祥物 ===== -->
-    <section class="section" id="team-section">
-        <div class="section-bg"></div>
-        <div class="section-inner">
-            <div class="section-label">✦ 品牌形象</div>
-            <h2 class="section-headline">公司吉祥物</h2>
-            <div class="mascot-grid">
-                <div class="mascot-card">
-                    <img src="霂水.jpg" alt="霂水" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect fill=%22%23333%22 width=%22120%22 height=%22120%22/%3E%3Ctext x=%2220%22 y=%2260%22 fill=%22%23FBC500%22 font-size=%2220%22%3E霂水%3C/text%3E%3C/svg%3E'">
-                    <h4>霂水</h4>
-                    <p><strong>性别</strong>：中性<br><strong>类别</strong>：人类<br>代表公司精神面貌，朝气蓬勃</p>
-                </div>
-                <div class="mascot-card">
-                    <img src="板泉.jpg" alt="板泉" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect fill=%22%23333%22 width=%22120%22 height=%22120%22/%3E%3Ctext x=%2220%22 y=%2260%22 fill=%22%23FBC500%22 font-size=%2220%22%3E板泉%3C/text%3E%3C/svg%3E'">
-                    <h4>板泉</h4>
-                    <p><strong>性别</strong>：无性<br><strong>类别</strong>：机器人<br>公司业务形象的代名词</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 第8屏：关于 ===== -->
-    <section class="section" id="about-section">
-        <div class="section-bg"></div>
-        <div class="section-inner">
-            <div class="about-grid">
-                <div class="about-card">
-                    <h3 style="font-size:1.6rem; margin-bottom:16px;">关于我们</h3>
-                    <p>吉林海米尔文化传播有限公司（简称海米尔文化）是一家MCN与版权代理结合的公司，成立于2025年8月21日，创始人吕健泽。我们致力于用年轻视角创造无限内容价值，让创作有迹可循</p>
-                    <p>让创作者能放心创作、放心展示自己的作品，让版权出售者授权者能放心出售，让购买者能放心买</p>
-                    <p>与律师合作，实现登记维权一站式服务、与同行合作，共同服务好创作者，全面科普版权意识</p>
-                    <p>致力达到版权服务新高度、征求更多合作</p>
-                    <span class="gold-text">✦ 与海米尔同行，共创内容新生态 ✦</span>
-                </div>
-                <div class="about-card">
-                    <h3 style="font-size:1.6rem; margin-bottom:16px;">联系我们</h3>
-                    <p>电话：16617152404</p>
-                    <p>地址：吉林省长春市公主岭市铁北街兴华委第八中学家属楼7单元601室</p>
-                    <p>官方QQ：1463578852</p>
-                    <p>合作专线：18544198048</p>
-                    <p>客服微信：haimier_jieyu</p>
-                    <p>邮箱：<a href="mailto:us@haimier.top">us@haimier.top</a> ｜ <a href="mailto:haimier@qq.com">haimier@qq.com</a></p>
-                    <p>艺人合作：<a href="mailto:up@haimier.top">up@haimier.top</a></p>
-                    <span class="gold-text">海米尔文化期待与您合作</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 底部备案 ===== -->
-    <div class="footer-beian">
-        <div class="beian-inner">
-            <span class="copyright">©2025-2026 版权所有 吉林海米尔文化传播有限公司</span>
-            <span class="divider">|</span>
-            <a class="beian-link" href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank" rel="noopener noreferrer">
-                <img src="ICP.png" alt="ICP" loading="lazy" onerror="this.style.display='none'">吉ICP备2026000319号-1
-            </a>
-            <span class="divider">|</span>
-            <a class="beian-link" href="https://beian.mps.gov.cn/#/query/webSearch?code=22032302000081" target="_blank" rel="noopener noreferrer">
-                <img src="备案图标.png" alt="备案" loading="lazy" onerror="this.style.display='none'">吉公网安备22032302000081号
-            </a>
-        </div>
+  <!-- ========== 悬浮导航栏 ========== -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <!-- logo背景白色，使用 信科门头.png（目前作为logo占位） -->
+      <img src="信科门头.png" alt="吉林海米尔信科logo">
     </div>
+    <div class="nav-links">
+      <a href="haimier.top/#">首页</a>
+      <a href="haimier.top/announcementList">公告</a>
+      <a href="haimier.top/translate">合作伙伴</a>
+      <a href="haimier.top/download">下载</a>
+      <a href="haimier.top/about">关于</a>
+    </div>
+    <div class="nav-controls">
+      <!-- 暗色模式切换 -->
+      <button class="theme-toggle" id="themeToggle" aria-label="切换暗色模式">
+        <span class="toggle-text">🌙</span>
+      </button>
+      <!-- 中英文切换 -->
+      <button class="lang-toggle" id="langToggle" aria-label="切换语言">
+        <span class="lang-text">EN</span>
+      </button>
+    </div>
+  </nav>
 
-    <!-- ===== 主题切换 ===== -->
-    <button class="theme-fab" id="themeToggle">🌓 主题</button>
+  <!-- ========== 第一板块：门头图片3D进入 + 标语 ========== -->
+  <section class="hero-3d">
+    <!-- 门头图片：信科门头.png (设计logo+字体) -->
+    <img src="信科门头.png" alt="吉林海米尔信息科技有限公司门头" class="hero-image" id="heroImage">
+    <div class="hero-slogan" id="heroSlogan">让创作有迹可循</div>
+  </section>
 
-    <script>
-        // ===== 滚动触发动画 =====
-        const sections = document.querySelectorAll('.section-inner');
-        const navDots = document.querySelectorAll('.nav-dot');
+  <!-- ========== 主内容 ========== -->
+  <main class="container">
 
-        function checkVisibility() {
-            const windowHeight = window.innerHeight;
-            const triggerPoint = windowHeight * 0.8;
+    <!-- ========== 第二板块：业务内容 ========== -->
+    <section class="business-section slide-up">
+      <h2 class="section-title">核心业务</h2>
+      <div class="business-grid">
+        <!-- 业务1：知识产权服务 -->
+        <div class="business-item slide-up">
+          <div class="business-text">
+            <h3>知识产权服务</h3>
+            <p>在公司设立之初，就已然决定“与创作者同行”这一关键理念，为此，公司不断拓展学习、交流合作，完善为创作者的服务，专注于服务版权登记以及区块链存证，并且提供维权登记一站式服务。</p>
+          </div>
+          <div class="business-image">
+            <!-- 需要图片：知识产权/版权登记/区块链存证 相关插图，请设计师制作 -->
+            <span>【知识产权服务插图】</span>
+          </div>
+        </div>
+        <!-- 业务2：原创制作 -->
+        <div class="business-item slide-up">
+          <div class="business-text">
+            <h3>原创制作</h3>
+            <p>公司前身为文化传播公司，因而拥有原创创作基础，为制作原创设计，还衍生出“黄鱼体”字体，并承接字体定制、原创设计等业务。</p>
+          </div>
+          <div class="business-image">
+            <!-- 需要图片：原创设计/黄鱼体字体展示 相关插图 -->
+            <span>【原创制作插图】</span>
+          </div>
+        </div>
+        <!-- 业务3：办公服务 -->
+        <div class="business-item slide-up">
+          <div class="business-text">
+            <h3>办公服务</h3>
+            <p>公司拥有专业服务人员，深耕吉林省本地营业执照注销、年检等问题（涉税问题除外）。</p>
+          </div>
+          <div class="business-image">
+            <!-- 需要图片：办公服务/工商事务 相关插图 -->
+            <span>【办公服务插图】</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            sections.forEach((el, index) => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < triggerPoint) {
-                    el.classList.add('visible');
-                    navDots.forEach(d => d.classList.remove('active'));
-                    if (navDots[index]) navDots[index].classList.add('active');
-                }
-            });
+    <!-- ========== 第三板块：店铺 ========== -->
+    <section class="store-section slide-up">
+      <div class="store-info">
+        <h3>官方闲鱼店铺</h3>
+        <p>公司店铺已上线闲鱼平台，提供便捷的线上咨询与服务。点击下方链接直达店铺，查看更多服务详情。</p>
+        <a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank" rel="noopener" class="store-link">前往店铺 →</a>
+      </div>
+      <div class="qr-code">
+        <div class="qr-placeholder">客服微信二维码<br>（请设计二维码）</div>
+        <p style="font-size:0.9rem; opacity:0.7;">扫码添加客服</p>
+      </div>
+    </section>
+
+    <!-- ========== 第四板块：吉祥物 ========== -->
+    <section class="mascot-section slide-up">
+      <div class="mascot-view">
+        <div class="double-view-placeholder">吉祥物双视图（正面/侧面）<br>边框已用主题色包围</div>
+        <p style="margin-top:1rem; font-weight:500;">海米尔吉祥物</p>
+      </div>
+      <div class="mascot-intro">
+        <h3>吉祥物介绍</h3>
+        <p>（暂用模板）海米尔吉祥物象征着创造力与活力，以灵动的形象陪伴每一位创作者。设计灵感来源于“海”与“米尔”，寓意开放与包容。未来将逐步完善吉祥物的故事与个性，敬请期待。</p>
+      </div>
+    </section>
+
+    <!-- ========== 第五板块：服务案例（从右向左滚动） ========== -->
+    <section class="cases-section slide-up">
+      <div class="cases-scroll">
+        <div class="cases-track">
+          <!-- 重复两遍图片以保证无缝滚动，实际使用替换为案例图片 -->
+          <div class="case-item">案例1</div>
+          <div class="case-item">案例2</div>
+          <div class="case-item">案例3</div>
+          <div class="case-item">案例4</div>
+          <div class="case-item">案例5</div>
+          <div class="case-item">案例1</div>
+          <div class="case-item">案例2</div>
+          <div class="case-item">案例3</div>
+          <div class="case-item">案例4</div>
+          <div class="case-item">案例5</div>
+        </div>
+      </div>
+      <div class="cases-desc">
+        <h3>服务案例</h3>
+        <p>我们已为众多创作者提供知识产权、原创设计及办公服务，案例涵盖版权登记、字体应用、企业注销等。每一份案例都是我们与创作者同行的见证。</p>
+      </div>
+    </section>
+
+    <!-- ========== 最终版块（自由发挥） ========== -->
+    <section class="final-cta slide-up">
+      <h2>与创作者同行</h2>
+      <p>让创作有迹可循，吉林海米尔信息科技有限公司愿成为您最可靠的伙伴。</p>
+      <a href="haimier.top/about" class="cta-button">了解更多</a>
+    </section>
+
+  </main>
+
+  <!-- ========== Mega Footer ========== -->
+  <footer class="mega-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>吉林海米尔</h4>
+        <ul>
+          <li><a href="haimier.top/#">首页</a></li>
+          <li><a href="haimier.top/announcementList">公告</a></li>
+          <li><a href="haimier.top/translate">合作伙伴</a></li>
+          <li><a href="haimier.top/download">下载</a></li>
+          <li><a href="haimier.top/about">关于</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>业务</h4>
+        <ul>
+          <li><a href="#">知识产权服务</a></li>
+          <li><a href="#">原创制作</a></li>
+          <li><a href="#">办公服务</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>联系</h4>
+        <ul>
+          <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
+          <li><a href="#">客服微信</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关注</h4>
+        <ul>
+          <li><a href="#">微信公众号</a></li>
+          <li><a href="#">微博</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>版权所有 © 2026 吉林海米尔信息科技有限公司</p>
+    </div>
+  </footer>
+
+  <!-- ========== 脚本 ========== -->
+  <script>
+    (function() {
+      // ---------- 滑动进入特效 (Intersection Observer) ----------
+      const slideElements = document.querySelectorAll('.slide-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // 可选项：不再重复触发
+            // observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      slideElements.forEach(el => observer.observe(el));
+
+      // 立即显示第一个可见区域（首屏元素可能已进入）
+      // 但业务板块等在下方，交给observer即可
+
+      // ---------- 暗色模式切换 ----------
+      const themeToggle = document.getElementById('themeToggle');
+      const toggleText = themeToggle.querySelector('.toggle-text');
+      const body = document.body;
+
+      // 检查本地存储
+      if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark');
+        toggleText.textContent = '☀️'; // 切换为太阳图标
+      } else {
+        toggleText.textContent = '🌙';
+      }
+
+      themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        if (body.classList.contains('dark')) {
+          localStorage.setItem('theme', 'dark');
+          toggleText.textContent = '☀️';
+        } else {
+          localStorage.setItem('theme', 'light');
+          toggleText.textContent = '🌙';
         }
+      });
 
-        window.addEventListener('scroll', checkVisibility);
-        window.addEventListener('resize', checkVisibility);
-        setTimeout(checkVisibility, 100);
+      // ---------- 中英文切换 (简单切换，基于data属性) ----------
+      const langToggle = document.getElementById('langToggle');
+      const langText = langToggle.querySelector('.lang-text');
+      let currentLang = localStorage.getItem('lang') || 'zh';
+      langText.textContent = currentLang === 'zh' ? 'EN' : '中';
 
-        // ===== 导航点点击 =====
-        navDots.forEach(dot => {
-            dot.addEventListener('click', () => {
-                const target = document.getElementById(dot.dataset.target);
-                if (target) target.scrollIntoView({ behavior: 'smooth' });
-            });
-        });
-
-        // ===== 文章数据 =====
-        const articles = [
-            { title: "关于公众号问题修改的公告", link: "https://mp.weixin.qq.com/s/zjFEMJ12tHbDoQtj59noLw", date: "2026年6月9日", author: "海米尔文化" },
-            { title: "祝各位高考顺利", link: "https://mp.weixin.qq.com/s/3ULJfNHvio0Z0l6NFVC6sA", date: "2026年6月6日", author: "海米尔文化" },
-            { title: "关于版权免费登记服务的活动公告", link: "https://mp.weixin.qq.com/s/6pEMOM0ckA--aAfm4WLIJQ", date: "2026年6月1日", author: "海米尔文化" },
-            { title: "海米尔文化与白糖阿布达成合作", link: "https://mp.weixin.qq.com/s/aXnO6q4viacXdpi9En3pWg", date: "2026年5月16日", author: "海米尔文化" },
-            { title: "海米尔文化与吉天行律所达成合作", link: "https://mp.weixin.qq.com/s/Xsv0EeJT7ocrUBH-0JYMQw", date: "2026年5月7日", author: "海米尔文化" },
-            { title: "海米尔文化关于更换LOGO的公告", link: "https://mp.weixin.qq.com/s/peiWOeCvUjs510pa2-w43w", date: "2026年5月3日", author: "海米尔文化" },
-        ];
-
-        const articleContainer = document.getElementById('articleContainer');
-        articles.forEach(a => {
-            const div = document.createElement('a');
-            div.className = 'article-card';
-            div.href = a.link;
-            div.target = '_blank';
-            div.rel = 'noopener noreferrer';
-            div.innerHTML = `
-                <div class="article-title">${a.title}</div>
-                <div class="article-meta">
-                    <span> ${a.date}</span>
-                    <span> ${a.author}</span>
-                </div>
-            `;
-            articleContainer.appendChild(div);
-        });
-
-        // ===== 作品数据 =====
-        const worksData = [
-            { title: "2024amongus拜年祭", link: "https://www.bilibili.com/video/BV1Tx4y1f7Uw", image: "新封面.jpg", alt: "2024AmongUs拜年祭" },
-            { title: "2025amongus拜年纪", link: "https://www.bilibili.com/video/BV1gPFpezEZP", image: "封面.jpg", alt: "2025AmongUs拜年纪" },
-            { title: "2026amongus拜年纪", link: "https://www.bilibili.com/video/BV1WxcFzbEq9/", image: "二版封面.png", alt: "2026amongus拜年纪" },
-        ];
-
-        const worksContainer = document.getElementById('worksContainer');
-        worksData.forEach(w => {
-            const a = document.createElement('a');
-            a.href = w.link; 
-            a.target = "_blank"; 
-            a.rel = "noopener noreferrer";
-            a.innerHTML = `<img src="${w.image}" alt="${w.alt}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22180%22%3E%3Crect fill=%22%23222%22 width=%22320%22 height=%22180%22/%3E%3Ctext x=%2240%22 y=%2290%22 fill=%22%23FBC500%22 font-size=%2220%22%3E${w.title}%3C/text%3E%3C/svg%3E'"><p class="desc">${w.title}</p>`;
-            worksContainer.appendChild(a);
-        });
-
-        // ===== 主题切换 =====
-        const themeToggle = document.getElementById('themeToggle');
-        let darkMode = true;
-
-        function toggleTheme() {
-            darkMode = !darkMode;
-            if (darkMode) {
-                document.querySelectorAll('.section').forEach(s => { s.style.background = ''; });
-                document.querySelectorAll('.section-bg').forEach(bg => { bg.style.opacity = '1'; });
-                document.querySelectorAll('.section-inner').forEach(inr => { inr.style.color = ''; });
-                document.querySelectorAll('.notice-board, .video-container, .mascot-card, .about-card, .works-grid a, .article-card, .partner-card').forEach(el => {
-                    el.style.background = '';
-                    el.style.borderColor = '';
-                });
-                document.querySelectorAll('.notice-title, .section-headline, .mascot-card h4, .about-card h3, .article-card .article-title, .hero-slogan, .hero-sub, .hero-badge').forEach(el => {
-                    el.style.color = '';
-                });
-                document.querySelectorAll('.mascot-card p, .about-card p, .works-grid .desc, .article-card .article-meta, .partner-card .partner-name').forEach(el => {
-                    el.style.color = '';
-                });
-                document.querySelectorAll('.notice-content a').forEach(el => {
-                    el.style.color = '';
-                });
-                themeToggle.textContent = '🌓 主题';
-            } else {
-                document.querySelectorAll('.section').forEach(s => { s.style.background = '#f5f2eb'; });
-                document.querySelectorAll('.section-bg').forEach(bg => { bg.style.opacity = '0.15'; });
-                document.querySelectorAll('.section-inner').forEach(inr => { inr.style.color = '#1a1a1a'; });
-                document.querySelectorAll('.notice-board, .video-container, .mascot-card, .about-card, .works-grid a, .article-card, .partner-card').forEach(el => {
-                    el.style.background = 'rgba(255,255,255,0.7)';
-                    el.style.borderColor = 'rgba(0,0,0,0.04)';
-                });
-                document.querySelectorAll('.notice-title, .section-headline, .mascot-card h4, .about-card h3, .article-card .article-title, .hero-slogan, .hero-sub, .hero-badge').forEach(el => {
-                    el.style.color = '#1a1a1a';
-                });
-                document.querySelectorAll('.mascot-card p, .about-card p, .works-grid .desc, .article-card .article-meta, .partner-card .partner-name').forEach(el => {
-                    el.style.color = '#4a3f36';
-                });
-                document.querySelectorAll('.notice-content a').forEach(el => {
-                    el.style.color = '#1a1a1a';
-                });
-                themeToggle.textContent = '🌙 暗色';
-            }
+      // 需要翻译的元素 (为简化，仅对关键文本进行示例，实际项目中建议用JSON)
+      // 此处只做按钮文本切换的示意，因为完整国际化需要大量翻译，根据需求可后期补充
+      langToggle.addEventListener('click', () => {
+        if (currentLang === 'zh') {
+          currentLang = 'en';
+          langText.textContent = '中';
+          // 这里可以添加翻译逻辑，由于需求未提供英文翻译，暂不做翻译切换，仅切换按钮显示
+          // 但我们可以简单切换部分标题（演示）
+          document.querySelector('.hero-slogan').textContent = 'Every creation leaves a trace';
+          document.querySelector('.section-title').textContent = 'Core Business';
+          // 其他可继续扩展...
+        } else {
+          currentLang = 'zh';
+          langText.textContent = 'EN';
+          document.querySelector('.hero-slogan').textContent = '让创作有迹可循';
+          document.querySelector('.section-title').textContent = '核心业务';
         }
+        localStorage.setItem('lang', currentLang);
+      });
 
-        themeToggle.addEventListener('click', toggleTheme);
-    </script>
+      // 恢复语言状态（简单处理）
+      if (currentLang === 'en') {
+        langText.textContent = '中';
+        // 此处可恢复英文内容，但为了演示，暂不处理
+      }
+
+      // ---------- 门头图片加载后标语已通过CSS动画出现，确保图片加载完成（可监听） ----------
+      const heroImg = document.getElementById('heroImage');
+      // 动画由CSS驱动，无需额外操作
+
+      // 确保所有slide-up在首屏可见时正常显示（针对首屏业务标题等）
+      // 已经由observer处理
+    })();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO 优化：包含可搜索名称 -->
+  <meta name="keywords" content="吉林海米尔,海米尔信科,吉林海米尔信息科技有限公司,吉林海米尔信科,海米尔,hmic">
+  <meta name="description" content="吉林海米尔信息科技有限公司 - 与创作者同行，让创作有迹可循。知识产权服务、原创制作、办公服务。">
+  <!-- 标签页图标 (白底logo) -->
+  <link rel="icon" type="image/x-icon" href="海米尔信科白底logo_256x256.ico">
+  <!-- 最简朴的标题命名 -->
+  <title>吉林海米尔 - 与创作者同行</title>
+  <style>
+    /* ========== 全局重置 & 主题变量 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #FBC500;
+      --bg: #ffffff;
+      --text: #1e1e1e;
+      --card-bg: #f8f8f8;
+      --border: #e0e0e0;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --footer-bg: #1a1a1a;
+      --footer-text: #cccccc;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark {
+      --bg: #121212;
+      --text: #f0f0f0;
+      --card-bg: #1e1e1e;
+      --border: #333333;
+      --nav-bg: rgba(18, 18, 18, 0.92);
+      --footer-bg: #0a0a0a;
+      --footer-text: #aaaaaa;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.3s, color 0.3s;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ========== 向上滑动进入特效 (全局) ========== */
+    .slide-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .slide-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== 门头3D入场 ========== */
+    .hero-3d {
+      perspective: 1200px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: cover;
+      display: block;
+      transform-origin: center bottom;
+      transform: rotateX(90deg);
+      animation: enter3D 1.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+      opacity: 0;
+      border-bottom: 4px solid var(--primary);
+    }
+
+    @keyframes enter3D {
+      0% {
+        transform: rotateX(90deg);
+        opacity: 0;
+      }
+      60% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: rotateX(0deg);
+        opacity: 1;
+      }
+    }
+
+    /* 门头下方文字（图片加载后出现） */
+    .hero-slogan {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--text);
+      margin: 2rem 0 3rem;
+      opacity: 0;
+      animation: fadeInSlogan 1.2s ease 1.8s forwards;
+    }
+
+    @keyframes fadeInSlogan {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ========== 悬浮导航栏 ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 2rem;
+      background: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      z-index: 9999;
+      transition: background 0.3s;
+    }
+
+    .logo-container {
+      background-color: #ffffff; /* logo背景白色 */
+      padding: 0.4rem 1rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      height: 56px;
+    }
+
+    .logo-container img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .theme-toggle, .lang-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s, border 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .theme-toggle:hover, .lang-toggle:hover {
+      background: var(--primary);
+      color: #1e1e1e;
+      border-color: var(--primary);
+    }
+
+    /* 移动端菜单按钮(隐藏) */
+    .menu-toggle {
+      display: none;
+    }
+
+    /* ========== 主内容容器 ========== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* ========== 业务板块 ========== */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 60%;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .business-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .business-item {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .business-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .business-text {
+      flex: 1;
+    }
+
+    .business-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .business-text p {
+      font-size: 1.1rem;
+      color: var(--text);
+      opacity: 0.9;
+      line-height: 1.8;
+    }
+
+    .business-image {
+      flex: 1;
+      min-height: 220px;
+      background: var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 1rem;
+      text-align: center;
+      padding: 2rem;
+      border: 2px dashed var(--primary);
+    }
+
+    /* 图片占位符说明（实际图片由设计师提供） */
+    .business-image span {
+      background: var(--bg);
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    /* ========== 店铺板块 ========== */
+    .store-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2.5rem;
+      margin: 4rem 0;
+      box-shadow: var(--shadow);
+    }
+
+    .store-info {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    .store-info h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .store-info p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .store-link {
+      display: inline-block;
+      background: var(--primary);
+      color: #1e1e1e;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .store-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(251, 197, 0, 0.3);
+    }
+
+    .qr-code {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+      background: var(--bg);
+      padding: 1.5rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .qr-code .qr-placeholder {
+      width: 150px;
+      height: 150px;
+      background: var(--border);
+      margin: 0 auto 1rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    /* ========== 吉祥物板块 ========== */
+    .mascot-section {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      margin: 4rem 0;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .mascot-view {
+      flex: 1;
+      border: 4px solid var(--primary);
+      border-radius: 24px;
+      padding: 1rem;
+      background: var(--bg);
+      text-align: center;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .mascot-view .double-view-placeholder {
+      width: 100%;
+      height: 180px;
+      background: var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .mascot-intro {
+      flex: 1;
+    }
+
+    .mascot-intro h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .mascot-intro p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+
+    /* ========== 服务案例滚动 ========== */
+    .cases-section {
+      display: flex;
+      gap: 2rem;
+      margin: 4rem 0;
+      align-items: stretch;
+    }
+
+    .cases-scroll {
+      flex: 3;
+      overflow: hidden;
+      position: relative;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cases-track {
+      display: flex;
+      gap: 1.5rem;
+      animation: scrollLeft 20s linear infinite;
+      width: max-content;
+    }
+
+    .cases-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .case-item {
+      width: 200px;
+      height: 140px;
+      background: var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      border: 1px solid var(--primary);
+    }
+
+    .cases-desc {
+      flex: 1;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cases-desc h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .cases-desc p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    /* ========== 最终版块（自由发挥：品牌口号+联系邀请） ========== */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, #ffd966 100%);
+      border-radius: 48px;
+      padding: 4rem 2rem;
+      margin: 4rem 0 2rem;
+      text-align: center;
+      color: #1e1e1e;
+    }
+
+    .final-cta h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      letter-spacing: 2px;
+    }
+
+    .final-cta p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      font-weight: 500;
+    }
+
+    .final-cta .cta-button {
+      display: inline-block;
+      background: #1e1e1e;
+      color: #ffffff;
+      padding: 1rem 3rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: transform 0.2s;
+    }
+
+    .final-cta .cta-button:hover {
+      transform: scale(1.05);
+    }
+
+    /* ========== Mega Footer ========== */
+    .mega-footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 3rem 2rem 2rem;
+      margin-top: 4rem;
+      border-top: 4px solid var(--primary);
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .footer-col h4 {
+      color: #ffffff;
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col ul li a {
+      color: var(--footer-text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid #333;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #888;
+    }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 992px) {
+      .navbar {
+        padding: 0.6rem 1rem;
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-controls {
+        margin-left: auto;
+      }
+      .business-item {
+        flex-direction: column !important;
+        text-align: center;
+      }
+      .store-section, .mascot-section, .cases-section {
+        flex-direction: column;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-slogan {
+        font-size: 1.5rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .final-cta h2 {
+        font-size: 2rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 悬浮导航栏 ========== -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <!-- logo背景白色，使用 信科门头.png（目前作为logo占位） -->
+      <img src="信科门头.png" alt="吉林海米尔信科logo">
+    </div>
+    <div class="nav-links">
+      <a href="haimier.top/#">首页</a>
+      <a href="haimier.top/announcementList">公告</a>
+      <a href="haimier.top/translate">合作伙伴</a>
+      <a href="haimier.top/download">下载</a>
+      <a href="haimier.top/about">关于</a>
+    </div>
+    <div class="nav-controls">
+      <!-- 暗色模式切换 -->
+      <button class="theme-toggle" id="themeToggle" aria-label="切换暗色模式">
+        <span class="toggle-text">🌙</span>
+      </button>
+      <!-- 中英文切换 -->
+      <button class="lang-toggle" id="langToggle" aria-label="切换语言">
+        <span class="lang-text">EN</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== 第一板块：门头图片3D进入 + 标语 ========== -->
+  <section class="hero-3d">
+    <!-- 门头图片：信科门头.png (设计logo+字体) -->
+    <img src="信科门头.png" alt="吉林海米尔信息科技有限公司门头" class="hero-image" id="heroImage">
+    <div class="hero-slogan" id="heroSlogan">让创作有迹可循</div>
+  </section>
+
+  <!-- ========== 主内容 ========== -->
+  <main class="container">
+
+    <!-- ========== 第二板块：业务内容 ========== -->
+    <section class="business-section slide-up">
+      <h2 class="section-title">核心业务</h2>
+      <div class="business-grid">
+        <!-- 业务1：知识产权服务 -->
+        <div class="business-item slide-up">
+          <div class="business-text">
+            <h3>知识产权服务</h3>
+            <p>在公司设立之初，就已然决定“与创作者同行”这一关键理念，为此，公司不断拓展学习、交流合作，完善为创作者的服务，专注于服务版权登记以及区块链存证，并且提供维权登记一站式服务。</p>
+          </div>
+          <div class="business-image">
+            <!-- 需要图片：知识产权/版权登记/区块链存证 相关插图，请设计师制作 -->
+            <span>【知识产权服务插图】</span>
+          </div>
+        </div>
+        <!-- 业务2：原创制作 -->
+        <div class="business-item slide-up">
+          <div class="business-text">
+            <h3>原创制作</h3>
+            <p>公司前身为文化传播公司，因而拥有原创创作基础，为制作原创设计，还衍生出“黄鱼体”字体，并承接字体定制、原创设计等业务。</p>
+          </div>
+          <div class="business-image">
+            <!-- 需要图片：原创设计/黄鱼体字体展示 相关插图 -->
+            <span>【原创制作插图】</span>
+          </div>
+        </div>
+        <!-- 业务3：办公服务 -->
+        <div class="business-item slide-up">
+          <div class="business-text">
+            <h3>办公服务</h3>
+            <p>公司拥有专业服务人员，深耕吉林省本地营业执照注销、年检等问题（涉税问题除外）。</p>
+          </div>
+          <div class="business-image">
+            <!-- 需要图片：办公服务/工商事务 相关插图 -->
+            <span>【办公服务插图】</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 第三板块：店铺 ========== -->
+    <section class="store-section slide-up">
+      <div class="store-info">
+        <h3>官方闲鱼店铺</h3>
+        <p>公司店铺已上线闲鱼平台，提供便捷的线上咨询与服务。点击下方链接直达店铺，查看更多服务详情。</p>
+        <a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank" rel="noopener" class="store-link">前往店铺 →</a>
+      </div>
+      <div class="qr-code">
+        <div class="qr-placeholder">客服微信二维码<br>（请设计二维码）</div>
+        <p style="font-size:0.9rem; opacity:0.7;">扫码添加客服</p>
+      </div>
+    </section>
+
+    <!-- ========== 第四板块：吉祥物 ========== -->
+    <section class="mascot-section slide-up">
+      <div class="mascot-view">
+        <div class="double-view-placeholder">吉祥物双视图（正面/侧面）<br>边框已用主题色包围</div>
+        <p style="margin-top:1rem; font-weight:500;">海米尔吉祥物</p>
+      </div>
+      <div class="mascot-intro">
+        <h3>吉祥物介绍</h3>
+        <p>（暂用模板）海米尔吉祥物象征着创造力与活力，以灵动的形象陪伴每一位创作者。设计灵感来源于“海”与“米尔”，寓意开放与包容。未来将逐步完善吉祥物的故事与个性，敬请期待。</p>
+      </div>
+    </section>
+
+    <!-- ========== 第五板块：服务案例（从右向左滚动） ========== -->
+    <section class="cases-section slide-up">
+      <div class="cases-scroll">
+        <div class="cases-track">
+          <!-- 重复两遍图片以保证无缝滚动，实际使用替换为案例图片 -->
+          <div class="case-item">案例1</div>
+          <div class="case-item">案例2</div>
+          <div class="case-item">案例3</div>
+          <div class="case-item">案例4</div>
+          <div class="case-item">案例5</div>
+          <div class="case-item">案例1</div>
+          <div class="case-item">案例2</div>
+          <div class="case-item">案例3</div>
+          <div class="case-item">案例4</div>
+          <div class="case-item">案例5</div>
+        </div>
+      </div>
+      <div class="cases-desc">
+        <h3>服务案例</h3>
+        <p>我们已为众多创作者提供知识产权、原创设计及办公服务，案例涵盖版权登记、字体应用、企业注销等。每一份案例都是我们与创作者同行的见证。</p>
+      </div>
+    </section>
+
+    <!-- ========== 最终版块（自由发挥） ========== -->
+    <section class="final-cta slide-up">
+      <h2>与创作者同行</h2>
+      <p>让创作有迹可循，吉林海米尔信息科技有限公司愿成为您最可靠的伙伴。</p>
+      <a href="haimier.top/about" class="cta-button">了解更多</a>
+    </section>
+
+  </main>
+
+  <!-- ========== Mega Footer ========== -->
+  <footer class="mega-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>吉林海米尔</h4>
+        <ul>
+          <li><a href="haimier.top/#">首页</a></li>
+          <li><a href="haimier.top/announcementList">公告</a></li>
+          <li><a href="haimier.top/translate">合作伙伴</a></li>
+          <li><a href="haimier.top/download">下载</a></li>
+          <li><a href="haimier.top/about">关于</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>业务</h4>
+        <ul>
+          <li><a href="#">知识产权服务</a></li>
+          <li><a href="#">原创制作</a></li>
+          <li><a href="#">办公服务</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>联系</h4>
+        <ul>
+          <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
+          <li><a href="#">客服微信</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关注</h4>
+        <ul>
+          <li><a href="#">微信公众号</a></li>
+          <li><a href="#">微博</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>版权所有 © 2026 吉林海米尔信息科技有限公司</p>
+    </div>
+  </footer>
+
+  <!-- ========== 脚本 ========== -->
+  <script>
+    (function() {
+      // ---------- 滑动进入特效 (Intersection Observer) ----------
+      const slideElements = document.querySelectorAll('.slide-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // 可选项：不再重复触发
+            // observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      slideElements.forEach(el => observer.observe(el));
+
+      // 立即显示第一个可见区域（首屏元素可能已进入）
+      // 但业务板块等在下方，交给observer即可
+
+      // ---------- 暗色模式切换 ----------
+      const themeToggle = document.getElementById('themeToggle');
+      const toggleText = themeToggle.querySelector('.toggle-text');
+      const body = document.body;
+
+      // 检查本地存储
+      if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark');
+        toggleText.textContent = '☀️'; // 切换为太阳图标
+      } else {
+        toggleText.textContent = '🌙';
+      }
+
+      themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        if (body.classList.contains('dark')) {
+          localStorage.setItem('theme', 'dark');
+          toggleText.textContent = '☀️';
+        } else {
+          localStorage.setItem('theme', 'light');
+          toggleText.textContent = '🌙';
+        }
+      });
+
+      // ---------- 中英文切换 (简单切换，基于data属性) ----------
+      const langToggle = document.getElementById('langToggle');
+      const langText = langToggle.querySelector('.lang-text');
+      let currentLang = localStorage.getItem('lang') || 'zh';
+      langText.textContent = currentLang === 'zh' ? 'EN' : '中';
+
+      // 需要翻译的元素 (为简化，仅对关键文本进行示例，实际项目中建议用JSON)
+      // 此处只做按钮文本切换的示意，因为完整国际化需要大量翻译，根据需求可后期补充
+      langToggle.addEventListener('click', () => {
+        if (currentLang === 'zh') {
+          currentLang = 'en';
+          langText.textContent = '中';
+          // 这里可以添加翻译逻辑，由于需求未提供英文翻译，暂不做翻译切换，仅切换按钮显示
+          // 但我们可以简单切换部分标题（演示）
+          document.querySelector('.hero-slogan').textContent = 'Every creation leaves a trace';
+          document.querySelector('.section-title').textContent = 'Core Business';
+          // 其他可继续扩展...
+        } else {
+          currentLang = 'zh';
+          langText.textContent = 'EN';
+          document.querySelector('.hero-slogan').textContent = '让创作有迹可循';
+          document.querySelector('.section-title').textContent = '核心业务';
+        }
+        localStorage.setItem('lang', currentLang);
+      });
+
+      // 恢复语言状态（简单处理）
+      if (currentLang === 'en') {
+        langText.textContent = '中';
+        // 此处可恢复英文内容，但为了演示，暂不处理
+      }
+
+      // ---------- 门头图片加载后标语已通过CSS动画出现，确保图片加载完成（可监听） ----------
+      const heroImg = document.getElementById('heroImage');
+      // 动画由CSS驱动，无需额外操作
+
+      // 确保所有slide-up在首屏可见时正常显示（针对首屏业务标题等）
+      // 已经由observer处理
+    })();
+  </script>
 </body>
 </html>
