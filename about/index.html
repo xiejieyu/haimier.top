@@ -163,7 +163,6 @@
     .person-card:hover { transform: translateY(-3px); }
 
     .person-photo {
-      position: relative;
       flex-shrink: 0;
       width: 210px;
       aspect-ratio: 3 / 4;
@@ -174,26 +173,6 @@
       background: var(--bg-alt);
     }
     .person-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* 团徽：去红底、去白边，只保留图片叠加裁切 */
-    .league-emblem {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 1px 4px rgba(230,0,18,.35);
-      z-index: 2;
-      pointer-events: none;
-    }
-    .league-emblem img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
 
     .person-info { flex: 1; min-width: 0; }
     .person-info h3 { font-size: 1.7rem; font-weight: 800; color: var(--text); margin-bottom: .3rem; }
@@ -274,7 +253,6 @@
       .person-card { padding: 1.5rem; }
       .person-photo { width: 150px; }
       .person-info h3 { font-size: 1.4rem; }
-      .league-emblem { width: 22px; height: 22px; top: 6px; left: 6px; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-actions { justify-content: center; }
       .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
@@ -346,13 +324,10 @@
         <div class="person-card">
           <div class="person-photo">
             <img src="吕健泽.jpg" alt="吕健泽照片">
-            <span class="league-emblem" aria-label="中国共产主义青年团团徽">
-              <img src="团徽.png" alt="中国共产主义青年团团徽">
-            </span>
           </div>
           <div class="person-info">
             <h3>吕健泽</h3>
-            <div class="subtitle">共青团员、中国红十字会初级救护员</div>
+            <div class="subtitle">吉林海米尔信息科技有限公司创始人</div>
             <p>2010年生人，吉林海米尔信息科技有限公司创始人，在公司的战略发展、重大决策中起到绝对性作用，深耕学习知识产权内容及信息科技内容，坚守为人民服务核心理念，控制公司的发展走向，深受各员工爱戴，艺名杰鱼记忆有点差（杰鱼），扎根自媒体，发展公司及其个人媒体理念、博主账号制作。</p>
           </div>
         </div>
