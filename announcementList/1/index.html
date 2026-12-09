@@ -1,1 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="吉林海米尔,海米尔信科,公告,成立公告">
+  <meta name="description" content="吉林海米尔信息科技有限公司 - 公告详情：吉林海米尔信息科技有限公司正式成立。">
+  <link rel="icon" type="image/x-icon" href="../海米尔信科白底logo_256x256.ico">
+  <title>成立公告 - 吉林海米尔信息科技有限公司</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    :root {
+      --primary: #FBC500;
+      --bg: #ffffff;
+      --text: #1e1e1e; --text-muted: #555555;
+      --card-bg: #f8f8f8; --card-border: #e6e6e6;
+      --footer-bg: #1a1a1a; --footer-text: #cccccc;
+      --nav-btn-bg: #ffffff; --nav-btn-border: rgba(0,0,0,.10);
+      --nav-btn-text: #1e1e1e; --nav-btn-shadow: 0 4px 12px rgba(0,0,0,.08);
+      --nav-btn-active-bg: #FBC500; --nav-btn-active-text: #1e1e1e;
+      --nav-btn-active-border: #FBC500; --nav-btn-active-shadow: 0 8px 20px rgba(251,197,0,.35);
+      --btn-bg: #f0f0f0; --btn-text: #1e1e1e;
+      --backtop-bg: #ffffff; --backtop-border: rgba(0,0,0,.10); --backtop-text: #1e1e1e;
+    }
+    html.dark {
+      --bg: #0a0a0a;
+      --text: #f5f5f5; --text-muted: rgba(255,255,255,.55);
+      --card-bg: rgba(255,255,255,.02); --card-border: rgba(251,197,0,.10);
+      --footer-bg: #050505; --footer-text: rgba(255,255,255,.45);
+      --nav-btn-bg: rgba(255,255,255,.06); --nav-btn-border: rgba(251,197,0,.15);
+      --nav-btn-text: #f5f5f5; --nav-btn-shadow: 0 4px 14px rgba(0,0,0,.5);
+      --nav-btn-active-bg: #FBC500; --nav-btn-active-text: #1e1e1e;
+      --nav-btn-active-border: #FBC500; --nav-btn-active-shadow: 0 8px 22px rgba(251,197,0,.45);
+      --btn-bg: rgba(255,255,255,.06); --btn-text: #f5f5f5;
+      --backtop-bg: rgba(255,255,255,.06); --backtop-border: rgba(251,197,0,.15); --backtop-text: #f5f5f5;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg); color: var(--text);
+      transition: background-color .4s, color .4s;
+      line-height: 1.6; overflow-x: hidden;
+      padding-top: 70px;
+    }
+
+    .header {
+      position: fixed; top: 0; left: 0; z-index: 9998;
+      width: 100%; height: 70px; background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 2rem; pointer-events: none;
+    }
+    .header .nav-links { pointer-events: auto; }
+    .nav-links { display: flex; gap: .9rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .nav-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: .6rem 1.6rem; border-radius: 12px;
+      background: var(--nav-btn-bg); border: 1px solid var(--nav-btn-border);
+      color: var(--nav-btn-text); text-decoration: none; font-weight: 500;
+      font-size: .95rem; white-space: nowrap; box-shadow: var(--nav-btn-shadow);
+      transition: background .25s, color .25s, border .25s, transform .2s, box-shadow .25s;
+    }
+    .nav-links a:hover {
+      background: var(--primary); color: #1e1e1e; border-color: var(--primary);
+      transform: translateY(-2px); box-shadow: 0 8px 18px rgba(251,197,0,.25);
+    }
+    .nav-links a.active {
+      background: var(--nav-btn-active-bg); color: var(--nav-btn-active-text);
+      border-color: var(--nav-btn-active-border);
+      box-shadow: var(--nav-btn-active-shadow); transform: translateY(-1px);
+    }
+
+    .back-to-top {
+      position: fixed; right: 28px; bottom: 28px; z-index: 99999;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--backtop-bg); border: 1px solid var(--backtop-border);
+      color: var(--backtop-text); box-shadow: 0 8px 24px rgba(0,0,0,.15);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      opacity: 0; visibility: hidden; transform: translateY(16px);
+      transition: opacity .3s, transform .3s, background .25s, border .25s, color .25s;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: var(--primary); color: #1e1e1e; border-color: var(--primary); transform: translateY(-2px); }
+    .back-to-top svg { width: 22px; height: 22px; display: block; }
+
+    /* 详情页主体 */
+    .announcement-page { min-height: 100vh; padding: 8rem 2rem 4rem; }
+    .announcement-inner { max-width: 820px; margin: 0 auto; }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .95rem; font-weight: 600;
+      color: var(--text-muted); text-decoration: none;
+      margin-bottom: 1.8rem;
+      transition: color .2s, gap .2s;
+    }
+    .back-link:hover { color: var(--primary); gap: .7rem; }
+    .back-link svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* 详情卡片：朴素底 */
+    .notice-detail {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2.5rem 2.6rem;
+      transition: background .4s, border .4s;
+    }
+
+    .notice-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      transition: color .4s;
+    }
+
+    .notice-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: .95rem;
+      color: var(--text-muted);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 1.8rem;
+    }
+    .notice-tag {
+      display: inline-block;
+      background: rgba(251,197,0,.12);
+      color: var(--primary);
+      font-size: .85rem;
+      font-weight: 600;
+      padding: .25rem .9rem;
+      border-radius: 20px;
+      border: 1px solid rgba(251,197,0,.25);
+    }
+
+    /* 正文 */
+    .notice-body {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.95;
+      transition: color .4s;
+    }
+    .notice-body p { margin-bottom: 1.1rem; }
+    .notice-body p:last-child { margin-bottom: 0; }
+
+    /* 附件下载 */
+    .notice-attachment {
+      margin-top: 2rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--card-border);
+    }
+    .notice-attachment h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: .9rem;
+    }
+    .attachment-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .attachment-item {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      padding: .7rem 1rem;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-size: .95rem;
+      transition: border .2s, background .2s, color .2s;
+    }
+    .attachment-item:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .attachment-item svg {
+      width: 18px; height: 18px; flex-shrink: 0;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .attachment-item .file-name { flex: 1; min-width: 0; }
+    .attachment-item .file-size { font-size: .85rem; color: var(--text-muted); flex-shrink: 0; }
+
+    /* 页脚 */
+    .mega-footer {
+      background: var(--footer-bg); color: var(--footer-text);
+      padding: 3rem 2rem 2rem; border-top: 4px solid var(--primary);
+    }
+    .footer-main {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; gap: 3rem; align-items: flex-start; justify-content: space-between;
+    }
+    .footer-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .footer-col h4 { color: #fff; margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .8rem; }
+    .footer-col ul li a { color: var(--footer-text); text-decoration: none; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--primary); }
+    .footer-logo-wrap { flex-shrink: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: .2rem; }
+    .footer-logo {
+      background: #fff; padding: .8rem 1.2rem; border-radius: 16px;
+      box-shadow: 0 0 40px rgba(251,197,0,.12);
+      display: inline-flex; align-items: center; max-width: 360px;
+    }
+    .footer-logo img { width: 100%; max-width: 320px; height: auto; display: block; object-fit: contain; }
+    .footer-actions {
+      max-width: 1280px; margin: 2.5rem auto 0;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1.5rem;
+      padding: 1.2rem 0; border-top: 1px solid rgba(255,255,255,.10);
+    }
+    .theme-icon-btn {
+      background: var(--btn-bg); border: 1px solid var(--card-border);
+      border-radius: 50%; width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .3s, border .3s, color .3s;
+      color: var(--btn-text);
+    }
+    .theme-icon-btn:hover { background: var(--primary); border-color: var(--primary); color: #1e1e1e; }
+    .theme-icon-btn svg { width: 22px; height: 22px; display: block; }
+    .lang-links { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .lang-links a {
+      color: var(--footer-text); text-decoration: none; font-size: .95rem;
+      padding: .35rem .9rem; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.12); transition: all .2s;
+    }
+    .lang-links a:hover { color: var(--primary); border-color: var(--primary); }
+    .footer-bottom {
+      max-width: 1280px; margin: 0 auto; padding-top: 1.5rem;
+      text-align: center; font-size: .95rem; color: #888;
+    }
+
+    @media (max-width: 992px) {
+      .footer-main { flex-direction: column; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
+      .footer-logo-wrap { justify-content: center; width: 100%; }
+      .footer-logo img { max-width: 280px; }
+    }
+    @media (max-width: 640px) {
+      body { padding-top: 60px; }
+      .header { height: auto; min-height: 60px; padding: .6rem 1rem; }
+      .nav-links { gap: .45rem; }
+      .nav-links a { padding: .4rem .8rem; font-size: .76rem; border-radius: 9px; }
+      .announcement-page { padding: 6rem 1.2rem 3rem; }
+      .notice-detail { padding: 1.6rem 1.3rem; border-radius: 16px; }
+      .notice-title { font-size: 1.35rem; }
+      .notice-body { font-size: 1rem; line-height: 1.9; }
+      .attachment-item { flex-wrap: wrap; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-actions { justify-content: center; }
+      .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav-links" id="navLinks">
+      <a href="/" data-path="/">首页</a>
+      <a href="/announcementList" data-path="/announcementList">公告</a>
+      <a href="/translate" data-path="/translate">合作伙伴</a>
+      <a href="/download" data-path="/download">下载</a>
+      <a href="/about" data-path="/about">关于</a>
+    </nav>
+  </header>
+
+  <main class="announcement-page">
+    <div class="announcement-inner">
+
+      <a class="back-link" href="/announcementList">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        返回公告列表
+      </a>
+
+      <article class="notice-detail">
+
+        <h1 class="notice-title">吉林海米尔信息科技有限公司正式成立</h1>
+
+        <div class="notice-meta">
+          <span class="notice-tag" style="background: rgba(34,197,94,.12); color: #22c55e; border-color: rgba(34,197,94,.25);">成立公告</span>
+          <span>2026年11月5日</span>
+        </div>
+
+        <div class="notice-body">
+          <p>吉林海米尔信息科技有限公司（简称吉林海米尔、海米尔信科）于 2026 年 11 月正式落地成立，坐落于吉林 · 长春 · 公主岭。</p>
+          <p>公司是一家将科技发展、文化传播、知识产权服务相结合的企业，秉承「与创作者同行，让创作有迹可循」的核心理念，致力于用年轻视角创造无限内容价值。</p>
+          <p>公司围绕知识产权服务、原创制作、办公服务三大板块开展业务，并与律师合作，实现登记、维权一站式服务；与同行合作，共同服务好创作者，全面科普版权意识。</p>
+          <p>海米尔信科正式成立后，将持续深耕知识产权内容及信息科技内容，坚守为人民服务的核心理念，与创作者同行，共创内容新生态。</p>
+        </div>
+
+        <!-- 附件下载 -->
+        <div class="notice-attachment">
+          <h4>附件下载</h4>
+          <ul class="attachment-list">
+            <li>
+              <a class="attachment-item" href="../attachments/吉林海米尔信息科技有限公司成立公告.pdf" download>
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span class="file-name">吉林海米尔信息科技有限公司成立公告.pdf</span>
+                <span class="file-size">PDF · 120 KB</span>
+              </a>
+            </li>
+            <li>
+              <a class="attachment-item" href="../attachments/公司简介.docx" download>
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span class="file-name">公司简介.docx</span>
+                <span class="file-size">DOCX · 48 KB</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="mega-footer">
+    <div class="footer-main">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>吉林海米尔</h4>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/announcementList">公告</a></li>
+            <li><a href="/translate">合作伙伴</a></li>
+            <li><a href="/download">下载</a></li>
+            <li><a href="/about">关于</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>业务</h4>
+          <ul>
+            <li><a href="/#biz-ip">知识产权服务</a></li>
+            <li><a href="/#biz-original">原创制作</a></li>
+            <li><a href="/#biz-office">办公服务</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <ul>
+            <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
+            <li><a href="/wechat">客服微信</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>关注</h4>
+          <ul>
+            <li><a href="https://www.douyin.com/user/MS4wLjABAAAA8g2JYC4JtgK7QkcAaRiGKqLsrr3slQzxeoavjynNXTQC73FrioUT5c5Turex_g6J?from_tab_name=main">抖音</a></li>
+            <li><a href="https://www.kuaishou.com/profile/3xuivzyiw6u5cew">快手</a></li>
+            <li><a href="https://www.xiaohongshu.com/user/profile/68f8297e000000003702f299">小红书</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-logo-wrap">
+        <div class="footer-logo">
+          <img src="../信科门头.png" alt="吉林海米尔信息科技有限公司">
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="theme-icon-btn" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <div class="lang-links">
+        <a href="/english">English</a>
+        <a href="/">中文</a>
+        <a href="/traditional">繁體中文</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>版权所有 © 2026 吉林海米尔信息科技有限公司</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="回到顶端" title="回到顶端">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    (function() {
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      let isDark = localStorage.getItem('theme') === 'dark';
+      const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      const sunSVG = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      function applyTheme() {
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          themeIcon.innerHTML = sunSVG;
+        } else {
+          document.documentElement.classList.remove('dark');
+          themeIcon.innerHTML = moonSVG;
+        }
+      }
+      applyTheme();
+      themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        applyTheme();
+      });
+
+      const navLinks = document.querySelectorAll('#navLinks a');
+      function getCurrentPath() {
+        let path = window.location.pathname;
+        if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+        if (path === '' || path === '/' || path === '/index.html') return '/';
+        const segments = path.split('/').filter(Boolean);
+        if (segments.length > 0) return '/' + segments[segments.length - 1];
+        return '/';
+      }
+      function highlightNavByPath() {
+        const currentPath = getCurrentPath();
+        const pathname = window.location.pathname;
+        navLinks.forEach(link => {
+          let active = link.dataset.path === currentPath;
+          if (link.dataset.path === '/announcementList' && pathname.indexOf('/announcementList/') === 0) {
+            active = true;
+          }
+          link.classList.toggle('active', active);
+        });
+      }
+      highlightNavByPath();
+      window.addEventListener('hashchange', highlightNavByPath);
+      window.addEventListener('popstate', highlightNavByPath);
+
+      const backToTop = document.getElementById('backToTop');
+      function toggleBackToTop() {
+        backToTop.classList.toggle('show', window.scrollY > 400);
+      }
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+</body>
+</html>
