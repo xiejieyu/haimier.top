@@ -24,7 +24,7 @@
       --nav-btn-active-bg: #FBC500; --nav-btn-active-text: #1e1e1e;
       --nav-btn-active-border: #FBC500; --nav-btn-active-shadow: 0 8px 20px rgba(251,197,0,.35);
       --backtop-bg: #ffffff; --backtop-border: rgba(0,0,0,.10); --backtop-text: #1e1e1e;
-      --partner-photo-border: #8ec5ff;
+      --partner-photo-border: #FE6C28;
       --partner-photo-bg: #f2f8ff;
     }
     html.dark {
@@ -40,8 +40,8 @@
       --nav-btn-active-bg: #FBC500; --nav-btn-active-text: #1e1e1e;
       --nav-btn-active-border: #FBC500; --nav-btn-active-shadow: 0 8px 22px rgba(251,197,0,.45);
       --backtop-bg: rgba(255,255,255,.06); --backtop-border: rgba(251,197,0,.15); --backtop-text: #f5f5f5;
-      --partner-photo-border: #3b6fa0;
-      --partner-photo-bg: rgba(142,197,255,.08);
+      --partner-photo-border: #FE6C28;
+      --partner-photo-bg: rgba(254,108,40,.08);
     }
 
     body {
@@ -119,11 +119,33 @@
       letter-spacing: 2px; transition: color .4s;
     }
 
+    /* 合作专线 */
+    .partners-contact {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+      font-size: 1rem;
+      color: var(--text-muted);
+      letter-spacing: .5px;
+    }
+    .partners-contact span { display: inline-flex; align-items: center; gap: .35rem; }
+    .partners-contact strong { color: var(--primary); font-weight: 700; }
+    .partners-contact a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .partners-contact a:hover { color: var(--primary); }
+
+    /* 合作方模块：复制此段即可新增伙伴，图片边框颜色在卡片内联 style 中修改 */
     .partner-card {
       display: flex; gap: 2.5rem; align-items: stretch;
       background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 32px; padding: 2.5rem;
-      box-shadow: var(--shadow); max-width: 1100px; margin: 0 auto;
+      box-shadow: var(--shadow); max-width: 1100px; margin: 0 auto 2.5rem;
       transition: background .4s, border .4s, transform .3s;
     }
     .partner-card:hover { transform: translateY(-4px); }
@@ -137,7 +159,7 @@
       border-radius: 24px; overflow: hidden;
       border: 6px solid var(--partner-photo-border);
       background: var(--partner-photo-bg);
-      box-shadow: 0 0 0 3px rgba(142,197,255,.18);
+      box-shadow: 0 0 0 3px rgba(254,108,40,.18);
       transition: border .4s, background .4s;
     }
     .partner-photo img {
@@ -288,6 +310,7 @@
       .partners-page { padding: 6rem 1.2rem 3rem; }
       .partners-hero h1 { font-size: 2rem; }
       .partners-hero p { font-size: 1rem; letter-spacing: 1px; }
+      .partners-contact { flex-direction: column; gap: .6rem; font-size: .92rem; }
       .partner-photo-wrap { width: 180px; }
       .partner-photo { width: 180px; border-width: 5px; }
       .partner-info h2 { font-size: 1.6rem; }
@@ -304,7 +327,7 @@
 
   <header class="header">
     <nav class="nav-links" id="navLinks">
-      <a href="/#" data-path="/">首页</a>
+      <a href="/" data-path="/">首页</a>
       <a href="/announcementList" data-path="/announcementList">公告</a>
       <a href="/translate" data-path="/translate">合作伙伴</a>
       <a href="/download" data-path="/download">下载</a>
@@ -318,11 +341,18 @@
       <div class="partners-hero slide-up">
         <h1>合作 · 共创未来</h1>
         <p>与海米尔同行，共创内容新生态</p>
+        <div class="partners-contact">
+          <span>合作专线：<strong>16617152404</strong>（企业微信同步）</span>
+          <span>E-mail：<a href="mailto:up@haimier.top">up@haimier.top</a></span>
+          <span>QQ：<strong>1463578852</strong></span>
+        </div>
       </div>
 
+      <!-- ================= 合作方模块开始：复制此段即可新增伙伴 ================= -->
+      <!-- 换色：改下面 partner-photo 的 border-color 即可，当前为 #FE6C28；光晕同步改 box-shadow -->
       <div class="partner-card slide-up">
         <div class="partner-photo-wrap">
-          <div class="partner-photo">
+          <div class="partner-photo" style="border-color: #FE6C28; box-shadow: 0 0 0 3px rgba(254,108,40,.18);">
             <img src="白糖阿布.png" alt="白糖阿布画社">
           </div>
         </div>
@@ -343,6 +373,29 @@
           </div>
         </div>
       </div>
+      <!-- ================= 合作方模块结束 ================= -->
+
+      <!-- ================= 合作方模块2 ================= -->
+      <!-- 换色：改下面 partner-photo 的 border-color 即可，当前为 #FE6C28；光晕同步改 box-shadow -->
+      <div class="partner-card slide-up">
+        <div class="partner-photo-wrap">
+          <div class="partner-photo" style="border-color: #ED4845; box-shadow: 0 0 0 3px rgba(254,108,40,.18);">
+            <img src="厄.jpg" alt="理厄">
+          </div>
+        </div>
+        <div class="partner-info">
+          <h2>理厄QQ群</h2>
+          <span class="partner-tag">合作代理画师粉丝群</span>
+          <p>理厄作为知名消化食，在QQ群开通粉丝群，名为[今天饿了么]，人数79人，海米尔信科不看名气、不看背景，秉承与创作者同行理念，与其达成合作，实现“画师、服务互宣传”的合作理念。</p>
+          <div class="partner-links">
+            <a class="partner-link douyin" href="https://qun.qq.com/universal-share/share?ac=1&authKey=ybgYLcGW5lohT6DqRt9RUFM0lakAzUCNpJYT1jVWls7E2BQ1wZJqVbDFjhy2VoEV&busi_data=eyJncm91cENvZGUiOiIxMTA0NTk1NjcwIiwidG9rZW4iOiI3OWdKTFNnd21VWXhUbGFjOTlUVVI5QXlDVFZxem0wWm1PZksyK3YzMk5DbFEvM2tndVU3UWNmWmxYSUI3eTNNIiwidWluIjoiOTk3NjEwNTAifQ%3D%3D&data=sfLIPzULUVzbEcThxT7TpMYxoUBsp1k5jTLX60m4ny9U4bnlm0MMP1PO--6cRMlBznesd08peNXnuVGMo940ww&svctype=4&tempid=h5_group_infohttps://qun.qq.com/universal-share/share?ac=1&authKey=ybgYLcGW5lohT6DqRt9RUFM0lakAzUCNpJYT1jVWls7E2BQ1wZJqVbDFjhy2VoEV&busi_data=eyJncm91cENvZGUiOiIxMTA0NTk1NjcwIiwidG9rZW4iOiI3OWdKTFNnd21VWXhUbGFjOTlUVVI5QXlDVFZxem0wWm1PZksyK3YzMk5DbFEvM2tndVU3UWNmWmxYSUI3eTNNIiwidWluIjoiOTk3NjEwNTAifQ%3D%3D&data=sfLIPzULUVzbEcThxT7TpMYxoUBsp1k5jTLX60m4ny9U4bnlm0MMP1PO--6cRMlBznesd08peNXnuVGMo940ww&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener">
+              <img class="platform-icon" src="/logo/qq.png" alt="qq">
+              前往添加qq群
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- ================= 合作方模块2结束 ================= -->
 
     </div>
   </main>
