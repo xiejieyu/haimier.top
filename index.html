@@ -273,6 +273,7 @@
       background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 24px; padding: 2rem; box-shadow: var(--shadow);
       transition: background 0.4s, border 0.4s;
+      scroll-margin-top: 100px;       /* 顶部固定导航避让 */
     }
     .business-item:nth-child(even) { flex-direction: row-reverse; }
     .business-text { flex: 1; }
@@ -475,7 +476,7 @@
       body { padding-top: 64px; }
       .nav-links { gap: 0.5rem; flex-wrap: wrap; }
       .nav-links a { padding: 0.5rem 1rem; font-size: 0.84rem; border-radius: 10px; }
-      .business-item { flex-direction: column !important; text-align: center; }
+      .business-item { flex-direction: column !important; text-align: center; scroll-margin-top: 90px; }
       .store-section, .mascot-section, .cases-section { flex-direction: column; }
       .footer-main { flex-direction: column; }
       .footer-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
@@ -507,7 +508,7 @@
 
   <header class="header">
     <nav class="nav-links" id="navLinks">
-      <a href="#" data-path="/">首页</a>
+      <a href="/" data-path="/">首页</a>
       <a href="/announcementList" data-path="/announcementList">公告</a>
       <a href="/translate" data-path="/translate">合作伙伴</a>
       <a href="/download" data-path="/download">下载</a>
@@ -526,21 +527,21 @@
     <div class="content-inner slide-up">
       <h2 class="section-title">核心业务</h2>
       <div class="business-grid">
-        <div class="business-item">
+        <div class="business-item" id="biz-ip">
           <div class="business-text">
             <h3>知识产权服务</h3>
             <p>在公司设立之初，就已然决定“与创作者同行”这一关键理念，为此，公司不断拓展学习、交流合作，完善为创作者的服务，专注于服务版权登记以及区块链存证，并且提供维权登记一站式服务。</p>
           </div>
           <div class="business-image"><img src="知识产权服务插图.jpg" alt="知识产权服务插图"></div>
         </div>
-        <div class="business-item">
+        <div class="business-item" id="biz-original">
           <div class="business-text">
             <h3>原创制作</h3>
             <p>公司前身为文化传播公司，因而拥有原创创作基础，为制作原创设计，还衍生出“黄鱼体”字体，并承接字体定制、原创设计等业务。</p>
           </div>
           <div class="business-image"><img src="原创制作插图.jpg" alt="原创制作插图"></div>
         </div>
-        <div class="business-item">
+        <div class="business-item" id="biz-office">
           <div class="business-text">
             <h3>办公服务</h3>
             <p>公司拥有专业服务人员，深耕吉林省本地营业执照注销、年检等问题（涉税问题除外）。</p>
@@ -571,12 +572,12 @@
     <div class="content-inner slide-up">
       <div class="mascot-section">
         <div class="mascot-view">
-          <img src="吉祥物双视图.jpg" alt="吉祥物双视图（正面/侧面）">
+          <img src="吉祥物双视图.jpg" alt="吉祥物双视图">
           <p class="mascot-name">海米尔吉祥物</p>
         </div>
         <div class="mascot-intro">
-          <h3>吉祥物介绍</h3>
-          <p>（暂用模板）海米尔吉祥物象征着创造力与活力，以灵动的形象陪伴每一位创作者。设计灵感来源于“海”与“米尔”，寓意开放与包容。未来将逐步完善吉祥物的故事与个性，敬请期待。</p>
+          <h3>海米尔吉祥物</h3>
+          <p>海米尔吉祥物采用兔子为原型，象征着创造力与活力，以灵动的形象陪伴每一位创作者，未来将逐步完善吉祥物的故事与个性，敬请期待。</p>
         </div>
       </div>
     </div>
@@ -592,11 +593,11 @@
             <div class="case-item"><img src="案例3.jpg" alt="案例3"></div>
             <div class="case-item"><img src="案例4.jpg" alt="案例4"></div>
             <div class="case-item"><img src="案例5.jpg" alt="案例5"></div>
-            <div class="case-item"><img src="案例1.jpg" alt="案例1"></div>
-            <div class="case-item"><img src="案例2.jpg" alt="案例2"></div>
-            <div class="case-item"><img src="案例3.jpg" alt="案例3"></div>
-            <div class="case-item"><img src="案例4.jpg" alt="案例4"></div>
-            <div class="case-item"><img src="案例5.jpg" alt="案例5"></div>
+            <div class="case-item"><img src="案例6.jpg" alt="案例6"></div>
+            <div class="case-item"><img src="案例7.jpg" alt="案例7"></div>
+            <div class="case-item"><img src="案例8.jpg" alt="案例8"></div>
+            <div class="case-item"><img src="案例9.jpg" alt="案例9"></div>
+            <div class="case-item"><img src="案例10.jpg" alt="案例10"></div>
           </div>
         </div>
         <div class="cases-desc">
@@ -621,7 +622,7 @@
         <div class="footer-col">
           <h4>吉林海米尔</h4>
           <ul>
-            <li><a href="#">首页</a></li>
+            <li><a href="/">首页</a></li>
             <li><a href="/announcementList">公告</a></li>
             <li><a href="/translate">合作伙伴</a></li>
             <li><a href="/download">下载</a></li>
@@ -631,24 +632,24 @@
         <div class="footer-col">
           <h4>业务</h4>
           <ul>
-            <li><a href="#">知识产权服务</a></li>
-            <li><a href="#">原创制作</a></li>
-            <li><a href="#">办公服务</a></li>
+            <li><a href="#biz-ip">知识产权服务</a></li>
+            <li><a href="#biz-original">原创制作</a></li>
+            <li><a href="#biz-office">办公服务</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>联系</h4>
           <ul>
             <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
-            <li><a href="#">客服微信</a></li>
+            <li><a href="/wechat">客服微信</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>关注</h4>
           <ul>
-            <li><a href="#">抖音</a></li>
-            <li><a href="#">快手</a></li>
-            <li><a href="#">小红书</a></li>
+            <li><a href="https://www.douyin.com/user/MS4wLjABAAAA8g2JYC4JtgK7QkcAaRiGKqLsrr3slQzxeoavjynNXTQC73FrioUT5c5Turex_g6J?from_tab_name=main">抖音</a></li>
+            <li><a href="https://www.kuaishou.com/profile/3xuivzyiw6u5cew">快手</a></li>
+            <li><a href="https://www.xiaohongshu.com/user/profile/68f8297e0000000000000000">小红书</a></li>
           </ul>
         </div>
       </div>
@@ -668,7 +669,7 @@
       </button>
       <div class="lang-links">
         <a href="/english">English</a>
-        <a href="#">中文</a>
+        <a href="/">中文</a>
         <a href="/traditional">繁體中文</a>
       </div>
     </div>
@@ -742,6 +743,19 @@
       window.addEventListener('scroll', toggleBackToTop, { passive: true });
       toggleBackToTop();
       backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      /* ---------- 从其他页面带 hash 进入时平滑滚动到对应业务卡片 ---------- */
+      window.addEventListener('load', function() {
+        const hash = window.location.hash;
+        if (hash) {
+          const target = document.querySelector(hash);
+          if (target) {
+            setTimeout(() => {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+          }
+        }
+      });
     })();
   </script>
 </body>
