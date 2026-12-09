@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="吉林海米尔,海米尔信科,公告,通知,新闻">
+  <meta name="description" content="吉林海米尔信息科技有限公司 - 公告列表，查看公司最新动态与通知。">
+  <link rel="icon" type="image/x-icon" href="../海米尔信科白底logo_256x256.ico">
+  <title>公告 - 吉林海米尔信息科技有限公司</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #FBC500;
+      --bg: #ffffff; --bg-alt: #ffffff;
+      --text: #1e1e1e; --text-muted: #555555;
+      --card-bg: #f8f8f8; --card-border: #e6e6e6;
+      --page-glow: rgba(251,197,0,.08); --page-glow-2: rgba(251,197,0,.04);
+      --footer-bg: #1a1a1a; --footer-text: #cccccc;
+      --shadow: 0 4px 12px rgba(0,0,0,.06);
+      --btn-bg: #f0f0f0; --btn-text: #1e1e1e;
+      --nav-btn-bg: #ffffff; --nav-btn-border: rgba(0,0,0,.10);
+      --nav-btn-text: #1e1e1e; --nav-btn-shadow: 0 4px 12px rgba(0,0,0,.08);
+      --nav-btn-active-bg: #FBC500; --nav-btn-active-text: #1e1e1e;
+      --nav-btn-active-border: #FBC500; --nav-btn-active-shadow: 0 8px 20px rgba(251,197,0,.35);
+      --backtop-bg: #ffffff; --backtop-border: rgba(0,0,0,.10); --backtop-text: #1e1e1e;
+    }
+    html.dark {
+      --bg: #0a0a0a; --bg-alt: #0a0a0a;
+      --text: #f5f5f5; --text-muted: rgba(255,255,255,.55);
+      --card-bg: rgba(255,255,255,.02); --card-border: rgba(251,197,0,.10);
+      --page-glow: rgba(251,197,0,.10); --page-glow-2: rgba(251,197,0,.04);
+      --footer-bg: #050505; --footer-text: rgba(255,255,255,.45);
+      --shadow: 0 20px 40px -20px rgba(0,0,0,.8);
+      --btn-bg: rgba(255,255,255,.06); --btn-text: #f5f5f5;
+      --nav-btn-bg: rgba(255,255,255,.06); --nav-btn-border: rgba(251,197,0,.15);
+      --nav-btn-text: #f5f5f5; --nav-btn-shadow: 0 4px 14px rgba(0,0,0,.5);
+      --nav-btn-active-bg: #FBC500; --nav-btn-active-text: #1e1e1e;
+      --nav-btn-active-border: #FBC500; --nav-btn-active-shadow: 0 8px 22px rgba(251,197,0,.45);
+      --backtop-bg: rgba(255,255,255,.06); --backtop-border: rgba(251,197,0,.15); --backtop-text: #f5f5f5;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg); color: var(--text);
+      transition: background-color .4s, color .4s;
+      line-height: 1.6; overflow-x: hidden; position: relative;
+      padding-top: 70px;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 20%, var(--page-glow) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, var(--page-glow-2) 0%, transparent 50%);
+      transition: background .4s;
+    }
+    .slide-up { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+    .slide-up.visible { opacity: 1; transform: translateY(0); }
+
+    .header {
+      position: fixed; top: 0; left: 0; z-index: 9998;
+      width: 100%; height: 70px; background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 2rem; pointer-events: none;
+    }
+    .header .nav-links { pointer-events: auto; }
+    .nav-links { display: flex; gap: .9rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .nav-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: .6rem 1.6rem; border-radius: 12px;
+      background: var(--nav-btn-bg); border: 1px solid var(--nav-btn-border);
+      color: var(--nav-btn-text); text-decoration: none; font-weight: 500;
+      font-size: .95rem; white-space: nowrap; box-shadow: var(--nav-btn-shadow);
+      transition: background .25s, color .25s, border .25s, transform .2s, box-shadow .25s;
+    }
+    .nav-links a:hover {
+      background: var(--primary); color: #1e1e1e; border-color: var(--primary);
+      transform: translateY(-2px); box-shadow: 0 8px 18px rgba(251,197,0,.25);
+    }
+    .nav-links a.active {
+      background: var(--nav-btn-active-bg); color: var(--nav-btn-active-text);
+      border-color: var(--nav-btn-active-border);
+      box-shadow: var(--nav-btn-active-shadow); transform: translateY(-1px);
+    }
+
+    .back-to-top {
+      position: fixed; right: 28px; bottom: 28px; z-index: 99999;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--backtop-bg); border: 1px solid var(--backtop-border);
+      color: var(--backtop-text); box-shadow: 0 8px 24px rgba(0,0,0,.15);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      opacity: 0; visibility: hidden; transform: translateY(16px);
+      transition: opacity .3s, transform .3s, background .25s, border .25s, color .25s;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: var(--primary); color: #1e1e1e; border-color: var(--primary); transform: translateY(-2px); }
+    .back-to-top svg { width: 22px; height: 22px; display: block; }
+
+    /* 公告页主体 */
+    .announcement-page { min-height: 100vh; padding: 8rem 2rem 4rem; position: relative; z-index: 1; }
+    .announcement-inner { max-width: 1000px; margin: 0 auto; }
+
+    /* 居中主标题 + 副标题 */
+    .announcement-hero { text-align: center; margin-bottom: 3.5rem; }
+    .announcement-hero h1 {
+      font-size: 3rem; font-weight: 800; color: var(--text);
+      letter-spacing: 2px; margin-bottom: 1rem;
+      position: relative; display: inline-block;
+      transition: color .4s;
+    }
+    .announcement-hero h1::after {
+      content: ''; position: absolute; left: 50%; bottom: -12px;
+      transform: translateX(-50%); width: 60%; height: 5px;
+      background: var(--primary); border-radius: 3px;
+    }
+    .announcement-hero p {
+      font-size: 1.15rem; color: var(--text-muted);
+      letter-spacing: 2px; transition: color .4s;
+    }
+
+    /* 公告列表容器 */
+    .notice-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    /* 单条公告卡片 */
+    .notice-card {
+      display: flex; gap: 2rem; align-items: stretch;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow);
+      transition: background .4s, border .4s, transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .notice-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--primary);
+      border-radius: 5px 0 0 5px;
+      opacity: .8;
+    }
+    .notice-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.10);
+    }
+    html.dark .notice-card:hover {
+      box-shadow: 0 12px 32px rgba(0,0,0,.5);
+    }
+
+    /* 左侧日期块 */
+    .notice-date {
+      flex-shrink: 0;
+      width: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .2rem;
+      padding-right: 1.8rem;
+      border-right: 1px dashed var(--card-border);
+    }
+    .notice-date .day {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .notice-date .year-month {
+      font-size: .85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+
+    /* 右侧内容 */
+    .notice-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: .6rem;
+    }
+    .notice-content h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      transition: color .4s;
+    }
+    .notice-content p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .notice-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: .2rem;
+    }
+    .notice-tag {
+      display: inline-block;
+      background: rgba(251,197,0,.12);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 600;
+      padding: .25rem .9rem;
+      border-radius: 20px;
+      border: 1px solid rgba(251,197,0,.25);
+    }
+    .notice-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      transition: gap .2s, opacity .2s;
+    }
+    .notice-link:hover { gap: .7rem; opacity: .8; }
+    .notice-link svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform .2s;
+    }
+    .notice-link:hover svg { transform: translateX(2px); }
+
+    /* 空状态 */
+    .notice-empty {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* 页脚 */
+    .mega-footer {
+      background: var(--footer-bg); color: var(--footer-text);
+      padding: 3rem 2rem 2rem; border-top: 4px solid var(--primary);
+      position: relative; z-index: 2;
+    }
+    .footer-main {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; gap: 3rem; align-items: flex-start; justify-content: space-between;
+    }
+    .footer-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .footer-col h4 { color: #fff; margin-bottom: 1.2rem; font-size: 1.2rem; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .8rem; }
+    .footer-col ul li a { color: var(--footer-text); text-decoration: none; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--primary); }
+    .footer-logo-wrap { flex-shrink: 0; display: flex; justify-content: flex-end; align-items: flex-start; padding-top: .2rem; }
+    .footer-logo {
+      background: #fff; padding: .8rem 1.2rem; border-radius: 16px;
+      box-shadow: 0 0 40px rgba(251,197,0,.12);
+      display: inline-flex; align-items: center; max-width: 360px;
+    }
+    .footer-logo img { width: 100%; max-width: 320px; height: auto; display: block; object-fit: contain; }
+    .footer-actions {
+      max-width: 1280px; margin: 2.5rem auto 0;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1.5rem;
+      padding: 1.2rem 0; border-top: 1px solid rgba(255,255,255,.10);
+    }
+    .theme-icon-btn {
+      background: var(--btn-bg); border: 1px solid var(--card-border);
+      border-radius: 50%; width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .3s, border .3s, color .3s;
+      color: var(--btn-text);
+    }
+    .theme-icon-btn:hover { background: var(--primary); border-color: var(--primary); color: #1e1e1e; }
+    .theme-icon-btn svg { width: 22px; height: 22px; display: block; }
+    .lang-links { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .lang-links a {
+      color: var(--footer-text); text-decoration: none; font-size: .95rem;
+      padding: .35rem .9rem; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.12); transition: all .2s;
+    }
+    .lang-links a:hover { color: var(--primary); border-color: var(--primary); }
+    .footer-bottom {
+      max-width: 1280px; margin: 0 auto; padding-top: 1.5rem;
+      text-align: center; font-size: .95rem; color: #888;
+    }
+
+    @media (max-width: 992px) {
+      .footer-main { flex-direction: column; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); width: 100%; }
+      .footer-logo-wrap { justify-content: center; width: 100%; }
+      .footer-logo img { max-width: 280px; }
+      .announcement-hero h1 { font-size: 2.4rem; }
+    }
+    @media (max-width: 640px) {
+      body { padding-top: 60px; }
+      .header { height: auto; min-height: 60px; padding: .6rem 1rem; }
+      .nav-links { gap: .45rem; }
+      .nav-links a { padding: .4rem .8rem; font-size: .76rem; border-radius: 9px; }
+      .announcement-page { padding: 6rem 1.2rem 3rem; }
+      .announcement-hero h1 { font-size: 2rem; }
+      .announcement-hero p { font-size: 1rem; letter-spacing: 1px; }
+      .notice-card {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.6rem 1.4rem;
+      }
+      .notice-card::before {
+        width: 4px;
+      }
+      .notice-date {
+        flex-direction: row;
+        width: auto;
+        padding-right: 0;
+        padding-bottom: .8rem;
+        border-right: none;
+        border-bottom: 1px dashed var(--card-border);
+        gap: .5rem;
+        justify-content: flex-start;
+      }
+      .notice-date .day { font-size: 1.8rem; }
+      .notice-date .year-month { font-size: .8rem; }
+      .notice-content h2 { font-size: 1.15rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-actions { justify-content: center; }
+      .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav-links" id="navLinks">
+      <a href="/" data-path="/">首页</a>
+      <a href="/announcementList" data-path="/announcementList">公告</a>
+      <a href="/translate" data-path="/translate">合作伙伴</a>
+      <a href="/download" data-path="/download">下载</a>
+      <a href="/about" data-path="/about">关于</a>
+    </nav>
+  </header>
+
+  <main class="announcement-page">
+    <div class="announcement-inner">
+
+      <!-- 居中主标题 + 副标题 -->
+      <div class="announcement-hero slide-up">
+        <h1>公告板 · 实时信息</h1>
+        <p>了解海米尔最新资讯与通知</p>
+      </div>
+
+      <!-- 公告列表 -->
+      <div class="notice-list">
+
+        <!-- 公告卡片 1 -->
+        <article class="notice-card slide-up">
+          <div class="notice-date">
+            <span class="day">5</span>
+    <span class="year-month">2026年11月</span>
+  </div>
+  <div class="notice-content">
+    <h2>吉林海米尔信息科技有限公司正式成立</h2>
+    <p>吉林海米尔信息科技有限公司正式落地成立</p>
+    <div class="notice-meta">
+      <span class="notice-tag" style="background: rgba(34,197,94,.12); color: #22c55e; border-color: rgba(34,197,94,.25);">成立公告</span>
+      <a class="notice-link" href="/announcementList/1">
+        查看详情
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </div>
+  </div>
+</article>
+        
+        <!-- 公告卡片 2 -->
+<article class="notice-card slide-up">
+  <div class="notice-date">
+    <span class="day">10</span>
+    <span class="year-month">2026年12月</span>
+  </div>
+  <div class="notice-content">
+    <h2>官网全新改版上线，明暗主题与移动端体验优化</h2>
+    <p>海米尔信科官方网站完成全新改版，新增暗色模式、一键回顶、滑动进入等交互体验，并针网站全面进行深度优化，欢迎体验。</p>
+    <div class="notice-meta">
+      <span class="notice-tag" style="background: rgba(59,130,246,.12); color: #3b82f6; border-color: rgba(59,130,246,.25);">网站公告</span>
+      <a class="notice-link" href="/announcementList/2">
+        返回首页
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </div>
+  </div>
+</article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="mega-footer">
+    <div class="footer-main">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>吉林海米尔</h4>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/announcementList">公告</a></li>
+            <li><a href="/translate">合作伙伴</a></li>
+            <li><a href="/download">下载</a></li>
+            <li><a href="/about">关于</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>业务</h4>
+          <ul>
+            <li><a href="/#biz-ip">知识产权服务</a></li>
+            <li><a href="/#biz-original">原创制作</a></li>
+            <li><a href="/#biz-office">办公服务</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <ul>
+            <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
+            <li><a href="/wechat">客服微信</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>关注</h4>
+          <ul>
+            <li><a href="https://www.douyin.com/user/MS4wLjABAAAA8g2JYC4JtgK7QkcAaRiGKqLsrr3slQzxeoavjynNXTQC73FrioUT5c5Turex_g6J?from_tab_name=main">抖音</a></li>
+            <li><a href="https://www.kuaishou.com/profile/3xuivzyiw6u5cew">快手</a></li>
+            <li><a href="https://www.xiaohongshu.com/user/profile/68f8297e000000003702f299">小红书</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-logo-wrap">
+        <div class="footer-logo">
+          <img src="../信科门头.png" alt="吉林海米尔信息科技有限公司">
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="theme-icon-btn" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <div class="lang-links">
+        <a href="/english">English</a>
+        <a href="/">中文</a>
+        <a href="/traditional">繁體中文</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>版权所有 © 2026 吉林海米尔信息科技有限公司</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="回到顶端" title="回到顶端">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    (function() {
+      // 滑动进入
+      const slideElements = document.querySelectorAll('.slide-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.15 });
+      slideElements.forEach(el => observer.observe(el));
+
+      // 主题切换
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      let isDark = localStorage.getItem('theme') === 'dark';
+      const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      const sunSVG = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      function applyTheme() {
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          themeIcon.innerHTML = sunSVG;
+        } else {
+          document.documentElement.classList.remove('dark');
+          themeIcon.innerHTML = moonSVG;
+        }
+      }
+      applyTheme();
+      themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        applyTheme();
+      });
+
+      // 导航高亮
+      const navLinks = document.querySelectorAll('#navLinks a');
+      function getCurrentPath() {
+        let path = window.location.pathname;
+        if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+        if (path === '' || path === '/' || path === '/index.html') return '/';
+        const segments = path.split('/').filter(Boolean);
+        if (segments.length > 0) return '/' + segments[segments.length - 1];
+        return '/';
+      }
+      function highlightNavByPath() {
+        const currentPath = getCurrentPath();
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.path === currentPath);
+        });
+      }
+      highlightNavByPath();
+      window.addEventListener('hashchange', highlightNavByPath);
+      window.addEventListener('popstate', highlightNavByPath);
+
+      // 回到顶部
+      const backToTop = document.getElementById('backToTop');
+      function toggleBackToTop() {
+        backToTop.classList.toggle('show', window.scrollY > 400);
+      }
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+</body>
+</html>
