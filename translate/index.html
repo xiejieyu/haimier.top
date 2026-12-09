@@ -167,6 +167,20 @@
       display: block; border-radius: 18px;
     }
 
+    /* 渐变边框图片：用背景渐变 + 内层遮罩模拟 6px 渐变边框 */
+    .partner-photo.partner-photo-grad {
+      position: relative;
+      border: none;
+      background: linear-gradient(180deg, #ED4845 0%, #FF6F6F 100%);
+      padding: 6px;
+      box-shadow: 0 0 0 3px rgba(237,72,69,.18);
+      overflow: visible;
+    }
+    .partner-photo.partner-photo-grad img {
+      border-radius: 18px;
+      background: var(--partner-photo-bg);
+    }
+
     .partner-info {
       flex: 1; min-width: 0;
       display: flex; flex-direction: column; justify-content: center;
@@ -218,6 +232,14 @@
     }
     .partner-link.douyin:hover { background: #333; }
 
+    /* QQ 群按钮：QQ 蓝 */
+    .partner-link.qq {
+      color: #ffffff;
+      background: #12B7F5;
+      border-color: #12B7F5;
+    }
+    .partner-link.qq:hover { background: #0da6e0; }
+
     html.dark .partner-link.kuaishou {
       color: #1e1e1e;
       background: #FFD9A6;
@@ -227,6 +249,11 @@
       color: #1e1e1e;
       background: #f5f5f5;
       border-color: #f5f5f5;
+    }
+    html.dark .partner-link.qq {
+      color: #ffffff;
+      background: #12B7F5;
+      border-color: #12B7F5;
     }
 
     /* 图标 */
@@ -313,6 +340,7 @@
       .partners-contact { flex-direction: column; gap: .6rem; font-size: .92rem; }
       .partner-photo-wrap { width: 180px; }
       .partner-photo { width: 180px; border-width: 5px; }
+      .partner-photo.partner-photo-grad { padding: 5px; }
       .partner-info h2 { font-size: 1.6rem; }
       .partner-links { flex-direction: column; width: 100%; }
       .partner-link { width: 100%; }
@@ -349,10 +377,10 @@
       </div>
 
       <!-- ================= 合作方模块开始：复制此段即可新增伙伴 ================= -->
-      <!-- 换色：改下面 partner-photo 的 border-color 即可，当前为 #FE6C28；光晕同步改 box-shadow -->
+      <!-- 换色：改下面 partner-photo 的 border-color 和 background 即可，当前为 #FE6C28 边框 + 浅橙背景 -->
       <div class="partner-card slide-up">
         <div class="partner-photo-wrap">
-          <div class="partner-photo" style="border-color: #FE6C28; box-shadow: 0 0 0 3px rgba(254,108,40,.18);">
+          <div class="partner-photo" style="border-color: #FE6C28; background: #FFF4EE; box-shadow: 0 0 0 3px rgba(254,108,40,.18);">
             <img src="白糖阿布.png" alt="白糖阿布画社">
           </div>
         </div>
@@ -376,10 +404,10 @@
       <!-- ================= 合作方模块结束 ================= -->
 
       <!-- ================= 合作方模块2 ================= -->
-      <!-- 换色：改下面 partner-photo 的 border-color 即可，当前为 #FE6C28；光晕同步改 box-shadow -->
+      <!-- 渐变边框：上 #ED4845 → 下 #FF6F6F；换色改 .partner-photo-grad 的 background 即可 -->
       <div class="partner-card slide-up">
         <div class="partner-photo-wrap">
-          <div class="partner-photo" style="border-color: #ED4845; box-shadow: 0 0 0 3px rgba(254,108,40,.18);">
+          <div class="partner-photo partner-photo-grad">
             <img src="厄.jpg" alt="理厄">
           </div>
         </div>
@@ -388,9 +416,9 @@
           <span class="partner-tag">合作代理画师粉丝群</span>
           <p>理厄作为知名消化食，在QQ群开通粉丝群，名为[今天饿了么]，人数79人，海米尔信科不看名气、不看背景，秉承与创作者同行理念，与其达成合作，实现“画师、服务互宣传”的合作理念。</p>
           <div class="partner-links">
-            <a class="partner-link douyin" href="https://qun.qq.com/universal-share/share?ac=1&authKey=ybgYLcGW5lohT6DqRt9RUFM0lakAzUCNpJYT1jVWls7E2BQ1wZJqVbDFjhy2VoEV&busi_data=eyJncm91cENvZGUiOiIxMTA0NTk1NjcwIiwidG9rZW4iOiI3OWdKTFNnd21VWXhUbGFjOTlUVVI5QXlDVFZxem0wWm1PZksyK3YzMk5DbFEvM2tndVU3UWNmWmxYSUI3eTNNIiwidWluIjoiOTk3NjEwNTAifQ%3D%3D&data=sfLIPzULUVzbEcThxT7TpMYxoUBsp1k5jTLX60m4ny9U4bnlm0MMP1PO--6cRMlBznesd08peNXnuVGMo940ww&svctype=4&tempid=h5_group_infohttps://qun.qq.com/universal-share/share?ac=1&authKey=ybgYLcGW5lohT6DqRt9RUFM0lakAzUCNpJYT1jVWls7E2BQ1wZJqVbDFjhy2VoEV&busi_data=eyJncm91cENvZGUiOiIxMTA0NTk1NjcwIiwidG9rZW4iOiI3OWdKTFNnd21VWXhUbGFjOTlUVVI5QXlDVFZxem0wWm1PZksyK3YzMk5DbFEvM2tndVU3UWNmWmxYSUI3eTNNIiwidWluIjoiOTk3NjEwNTAifQ%3D%3D&data=sfLIPzULUVzbEcThxT7TpMYxoUBsp1k5jTLX60m4ny9U4bnlm0MMP1PO--6cRMlBznesd08peNXnuVGMo940ww&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener">
-              <img class="platform-icon" src="/logo/qq.png" alt="qq">
-              前往添加qq群
+            <a class="partner-link qq" href="https://qun.qq.com/universal-share/share?ac=1&authKey=ybgYLcGW5lohT6DqRt9RUFM0lakAzUCNpJYT1jVWls7E2BQ1wZJqVbDFjhy2VoEV&busi_data=eyJncm91cENvZGUiOiIxMTA0NTk1NjcwIiwidG9rZW4iOiI3OWdKTFNnd21VWXhUbGFjOTlUVVI5QXlDVFZxem0wWm1PZksyK3YzMk5DbFEvM2tndVU3UWNmWmxYSUI3eTNNIiwidWluIjoiOTk3NjEwNTAifQ%3D%3D&data=sfLIPzULUVzbEcThxT7TpMYxoUBsp1k5jTLX60m4ny9U4bnlm0MMP1PO--6cRMlBznesd08peNXnuVGMo940ww&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener">
+              <img class="platform-icon" src="/logo/qq.png" alt="QQ">
+              前往添加QQ群
             </a>
           </div>
         </div>
