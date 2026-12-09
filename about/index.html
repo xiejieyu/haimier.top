@@ -163,6 +163,7 @@
     .person-card:hover { transform: translateY(-3px); }
 
     .person-photo {
+      position: relative;
       flex-shrink: 0;
       width: 210px;
       aspect-ratio: 3 / 4;
@@ -173,6 +174,25 @@
       background: var(--bg-alt);
     }
     .person-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .league-emblem {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(230,0,18,.35);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .league-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     .person-info { flex: 1; min-width: 0; }
     .person-info h3 { font-size: 1.7rem; font-weight: 800; color: var(--text); margin-bottom: .3rem; }
@@ -253,6 +273,7 @@
       .person-card { padding: 1.5rem; }
       .person-photo { width: 150px; }
       .person-info h3 { font-size: 1.4rem; }
+      .league-emblem { width: 22px; height: 22px; top: 6px; left: 6px; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-actions { justify-content: center; }
       .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
@@ -324,10 +345,13 @@
         <div class="person-card">
           <div class="person-photo">
             <img src="吕健泽.jpg" alt="吕健泽照片">
+            <span class="league-emblem" aria-label="中国共产主义青年团团徽">
+              <img src="团徽.png" alt="中国共产主义青年团团徽">
+            </span>
           </div>
           <div class="person-info">
             <h3>吕健泽</h3>
-            <div class="subtitle">吉林海米尔信息科技有限公司创始人</div>
+            <div class="subtitle">中国共产主义青年团团员、中国红十字会初级救护员</div>
             <p>2010年生人，吉林海米尔信息科技有限公司创始人，在公司的战略发展、重大决策中起到绝对性作用，深耕学习知识产权内容及信息科技内容，坚守为人民服务核心理念，控制公司的发展走向，深受各员工爱戴，艺名杰鱼记忆有点差（杰鱼），扎根自媒体，发展公司及其个人媒体理念、博主账号制作。</p>
           </div>
         </div>
@@ -350,28 +374,28 @@
           </ul>
         </div>
         <div class="footer-col">
-  <h4>业务</h4>
-  <ul>
-    <li><a href="/#biz-ip">知识产权服务</a></li>
-    <li><a href="/#biz-original">原创制作</a></li>
-    <li><a href="/#biz-office">办公服务</a></li>
-  </ul>
-</div>
-<div class="footer-col">
-  <h4>联系</h4>
-  <ul>
-    <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
-    <li><a href="/wechat">客服微信</a></li>
-  </ul>
-</div>
-<div class="footer-col">
-  <h4>关注</h4>
-  <ul>
-    <li><a href="https://www.douyin.com/user/MS4wLjABAAAA8g2JYC4JtgK7QkcAaRiGKqLsrr3slQzxeoavjynNXTQC73FrioUT5c5Turex_g6J?from_tab_name=main">抖音</a></li>
-    <li><a href="https://www.kuaishou.com/profile/3xuivzyiw6u5cew">快手</a></li>
-    <li><a href="https://www.xiaohongshu.com/user/profile/68f8297e000000003702f299">小红书</a></li>
-  </ul>
-</div>
+          <h4>业务</h4>
+          <ul>
+            <li><a href="/#biz-ip">知识产权服务</a></li>
+            <li><a href="/#biz-original">原创制作</a></li>
+            <li><a href="/#biz-office">办公服务</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <ul>
+            <li><a href="https://www.goofish.com/personal?spm=a21ybx.item.itemHeader.1.1eae3da6dvzTwP&userId=2223408708886" target="_blank">闲鱼店铺</a></li>
+            <li><a href="/wechat">客服微信</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>关注</h4>
+          <ul>
+            <li><a href="https://www.douyin.com/user/MS4wLjABAAAA8g2JYC4JtgK7QkcAaRiGKqLsrr3slQzxeoavjynNXTQC73FrioUT5c5Turex_g6J?from_tab_name=main">抖音</a></li>
+            <li><a href="https://www.kuaishou.com/profile/3xuivzyiw6u5cew">快手</a></li>
+            <li><a href="https://www.xiaohongshu.com/user/profile/68f8297e000000003702f299">小红书</a></li>
+          </ul>
+        </div>
       </div>
 
       <div class="footer-logo-wrap">
