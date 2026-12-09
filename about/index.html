@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="keywords" content="吉林海米尔,海米尔信科,关于我们,公司介绍,联系我们,吕健泽">
+  <meta name="keywords" content="吉林海米尔,海米尔信科,关于我们,公司介绍,联系我们,吕健泽,法律声明">
   <meta name="description" content="吉林海米尔信息科技有限公司 - 与创作者同行，让创作有迹可循。">
   <link rel="icon" type="image/x-icon" href="../海米尔信科白底logo_256x256.ico">
   <title>关于 - 吉林海米尔信息科技有限公司</title>
@@ -163,7 +163,6 @@
     .person-card:hover { transform: translateY(-3px); }
 
     .person-photo {
-      position: relative;
       flex-shrink: 0;
       width: 210px;
       aspect-ratio: 3 / 4;
@@ -175,31 +174,37 @@
     }
     .person-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .league-emblem {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 1px 4px rgba(230,0,18,.35);
-      z-index: 2;
-      pointer-events: none;
-    }
-    .league-emblem img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .person-info { flex: 1; min-width: 0; }
     .person-info h3 { font-size: 1.7rem; font-weight: 800; color: var(--text); margin-bottom: .3rem; }
     .person-info .subtitle {
       font-size: .98rem; color: var(--primary); font-weight: 600; margin-bottom: 1rem;
     }
     .person-info p { font-size: 1.02rem; color: var(--text-muted); line-height: 1.9; }
+
+    /* 法律声明 */
+    .legal-section {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 28px; padding: 2.5rem; box-shadow: var(--shadow);
+      margin-bottom: 3rem;
+    }
+    .legal-section h2 {
+      font-size: 1.6rem; font-weight: 700; color: var(--text);
+      margin-bottom: 1.5rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .legal-section h2::before {
+      content: ''; width: 6px; height: 26px; background: var(--primary); border-radius: 3px;
+    }
+    .legal-body { font-size: 1rem; color: var(--text-muted); line-height: 1.95; }
+    .legal-body p { margin-bottom: 1.1rem; }
+    .legal-body p:last-child { margin-bottom: 0; }
+    .legal-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--text);
+      margin: 1.8rem 0 .8rem; padding-left: .7rem;
+      border-left: 4px solid var(--primary); line-height: 1.5;
+    }
+    .legal-body h3:first-of-type { margin-top: .6rem; }
+    .legal-body a { color: var(--primary); text-decoration: none; word-break: break-all; }
+    .legal-body a:hover { text-decoration: underline; }
 
     .mega-footer {
       background: var(--footer-bg); color: var(--footer-text);
@@ -273,7 +278,7 @@
       .person-card { padding: 1.5rem; }
       .person-photo { width: 150px; }
       .person-info h3 { font-size: 1.4rem; }
-      .league-emblem { width: 22px; height: 22px; top: 6px; left: 6px; }
+      .legal-section { padding: 1.8rem 1.4rem; border-radius: 22px; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-actions { justify-content: center; }
       .back-to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
@@ -345,15 +350,44 @@
         <div class="person-card">
           <div class="person-photo">
             <img src="吕健泽.jpg" alt="吕健泽照片">
-            <span class="league-emblem" aria-label="中国共产主义青年团团徽">
-              <img src="团徽.png" alt="中国共产主义青年团团徽">
-            </span>
           </div>
           <div class="person-info">
             <h3>吕健泽</h3>
-            <div class="subtitle">中国共产主义青年团团员、中国红十字会初级救护员</div>
+            <div class="subtitle">吉林海米尔信息科技有限公司创始人</div>
             <p>2010年生人，吉林海米尔信息科技有限公司创始人，在公司的战略发展、重大决策中起到绝对性作用，深耕学习知识产权内容及信息科技内容，坚守为人民服务核心理念，控制公司的发展走向，深受各员工爱戴，艺名杰鱼记忆有点差（杰鱼），扎根自媒体，发展公司及其个人媒体理念、博主账号制作。</p>
           </div>
+        </div>
+      </section>
+
+      <!-- 法律声明 -->
+      <section class="legal-section slide-up">
+        <h2>法律声明</h2>
+
+        <div class="legal-body">
+          <p>本网站由吉林海米尔信息科技有限公司（以下简称“海米尔信科”）搭建制作。任何人士使用本网站前，请仔细阅读下列条款：</p>
+
+          <p>本网站的资料、信息及其他内容由海米尔信科提供。任何人进入本网站、阅读任何内容、从本网站下载任何材料或使用本网站提供的资料，即表示同意遵守这些条款。这些条款构成海米尔信科与您之间的协议。若不同意遵守这些条款，切勿使用本网站。海米尔信科保留未经通知随时更新下列条款的权利，这些更新将同样约束您。</p>
+
+          <h3>权利声明</h3>
+          <p>本网站的资料、信息、版面设计、图案、流程、声音、程序及其他内容的所有权、著作权及其他权利由海米尔信科所享有并予以保留。此种权利受《中华人民共和国民法典》《中华人民共和国著作权法》《中华人民共和国反不正当竞争法》《计算机软件保护条例》及其他法律、法规、规范性法律文件及相关国际条约的保护，任何对上述权利的侵犯均有可能导致承担民事、行政或刑事责任。</p>
+          <p>本网站由 DeepSeek AI 辅助开发搭建。网站代码、版面排版、动效设计及其他内容均由海米尔信科投入实质性人力进行指导、修改与编排，人类智力投入构成实质性贡献。相关开发过程记录（包括但不限于人工修改记录、版本迭代日志、设计稿等）将公示于“吉林海米尔官方网站－公告”页面（<a href="https://haimier.top/announcementList/" target="_blank" rel="noopener">https://haimier.top/announcementList/</a>）。根据《中华人民共和国著作权法》《计算机软件保护条例》，本网站代码的著作权由海米尔信科享有。</p>
+
+          <h3>免责条款</h3>
+          <p>对本网站的内容，我们已尽最大努力审核，但在法律允许的最大范围内，不提供任何形式的明示或默示的关于内容的正确性、及时性、有效性、稳定性、可用性、不侵犯他人权利等方面的保证；不保证服务器的稳定性，不保证您任何时候均可浏览、阅读、复制、使用本网站；不保证网站内容所包含的文字、图形、材料、链接、说明、陈述或其他事项的准确性或完整性，也不保证本网站的内容不存在打印、复制及其他输入方面的错误。海米尔信科可随时更改本网站内容，无须另作通知，但并不保证在内容变化时及时更新，也不保证在更新时通知您。</p>
+          <p>在法律允许的最大范围内，对于因使用本网站内容或无法进入本网站而导致的任何直接的、间接的、附带的、给第三人造成的损失（包括但不限于利润损失、信息数据丢失、财产毁坏等损失），本网站无须承担法律责任，不论是基于合同之诉、侵权之诉或其他诉讼理由。因海米尔信科故意或重大过失造成的损失，不适用本款免责约定。</p>
+          <p>通过本站点的链接仅为用户提供方便，链接的网站不在本站点的控制范围内。任何用户通过本站点的链接浏览其他网站，视为未浏览本站点，本站点对从链接网站收到的网络传送或任何其他形式的传输不承担任何责任，亦不对链接网站的内容、隐私政策或行为负责。</p>
+
+          <h3>保护用户隐私权</h3>
+          <p>我们尊重广大用户的隐私。未经用户同意，我们不搜集用户的个人信息。对于因服务需要而掌握的用户的电子邮件、信息及地址，我们承诺非经用户允许，不向任何第三方提供。</p>
+          <p>关于个人信息的收集类型、收集目的与使用方式、存储期限、Cookie 使用说明，以及用户查阅、复制、更正、删除个人信息和撤回同意等权利及行使方式，请参阅本网站另行公示的《隐私政策》。如本声明与《隐私政策》不一致，以《隐私政策》为准。</p>
+
+          <h3>终止条款</h3>
+          <p>协议在任何一方提出终止时即失效。您可随时停止使用本网站并销毁从本网站获得的字体、文件及一切相关材料，本协议自您停止使用之日起终止；海米尔信科亦有权在提前通知后终止本协议。</p>
+
+          <h3>其他</h3>
+          <p>因本网站引起的一切诉讼或争议均适用中华人民共和国法律，并由海米尔信科所在地有管辖权的人民法院管辖。如中华人民共和国法律的修改使上述任何条款成为非法，各方同意由海米尔信科对上述条款做出相应修改。</p>
+
+          <p>如您对本声明有任何疑问，可通过以下方式联系我们：<a href="mailto:us@haimier.top">us@haimier.top</a></p>
         </div>
       </section>
 
